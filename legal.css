@@ -363,6 +363,14 @@
   gap: 18px;
 }
 
+.smsform__logo{
+  width: 100px;
+  height: auto;
+  margin-right: auto;
+  margin-left: auto;
+  margin-bottom: 12px;
+}
+
 .field .opt {
   text-transform: none;
   letter-spacing: 0;

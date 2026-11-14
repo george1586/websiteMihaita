@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SMS Opt-In &amp; Terms — C&amp;I Media</title>
   <meta name="description"
-    content="Sign up for text messages from C&I Media and read the SMS program terms: what we send, how often, costs, and how to opt out with STOP or get help with HELP.">
+    content="Sign up for text messages from 436 ROOSEVELT INC and read the SMS program terms: what we send, how often, costs, and how to opt out with STOP or get help with HELP.">
   <link rel="canonical" href="https://c-and-i-media.com/sms-opt-in.html">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/trusted/favicon.png">
   <link rel="apple-touch-icon" href="assets/trusted/favlogo.png">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://c-and-i-media.com/sms-opt-in.html">
   <meta property="og:title" content="SMS Opt-In &amp; Terms — C&amp;I Media">
-  <meta property="og:description" content="Sign up for text messages from C&I Media and read the SMS program terms.">
+  <meta property="og:description" content="Sign up for text messages from 436 ROOSEVELT INC and read the SMS program terms.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +74,8 @@
           person agreed to and a timestamp. Until it is set, the form validates but does not send anything.
         -->
         <form class="smsform" id="smsForm" novalidate data-endpoint="">
+          <img class="smsform__logo" src="assets/trusted/logo.png" alt="C&amp;I Media" width="30" height="30"
+          decoding="async">
           <p class="smsform__title">Sign up for texts</p>
 
           <div class="smsform__row">
@@ -103,21 +105,19 @@
           <!-- honeypot: people never see or fill this -->
           <input class="sr-only" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <label class="consent" for="s-consent-service">
-            <input type="checkbox" id="s-consent-service" name="consent_service" value="yes">
-            <span class="consent__text" id="s-consent-service-text">
-              I agree to receive <strong>non-marketing text messages from C&amp;I Media</strong> at the number above
-              about my call bookings, enquiries and projects, such as confirmations, reminders and updates. Message
-              frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
-            </span>
-          </label>
-
           <label class="consent" for="s-consent-marketing">
             <input type="checkbox" id="s-consent-marketing" name="consent_marketing" value="yes">
             <span class="consent__text" id="s-consent-marketing-text">
               I agree to receive <strong>marketing text messages from C&amp;I Media</strong> at the number above,
               such as offers and news about our services. Messages may be sent using automated technology. Message
               frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+            </span>
+          </label>
+
+          <label class="consent" for="s-consent-service">
+            <input type="checkbox" id="s-consent-service" name="consent_service" value="yes">
+            <span class="consent__text" id="s-consent-service-text">
+              By checking this box, I accept the <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.
             </span>
           </label>
 
