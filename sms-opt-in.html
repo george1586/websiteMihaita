@@ -53,16 +53,17 @@
       <section class="optin" aria-labelledby="optinTitle">
         <div class="optin__copy">
           <p class="kicker">SMS updates</p>
-          <h1 class="display display--2" id="optinTitle">Get updates<br><span class="outline">by text.</span></h1>
+          <h1 class="display display--2" id="optinTitle">Get offers<br><span class="outline">by text.</span></h1>
           <p class="legal__intro">
-            Sign up to get text messages from C&amp;I Media about your call, your enquiry and, if you are a client,
-            your videos. Prefer our offers by text too? Tick the second box. Each box is optional and you can opt out
-            at any time.
+            Send us a message with the form. If you would also like C&amp;I Media&rsquo;s offers and news by text,
+            add your mobile number and tick the SMS box. Texts are optional, and you can opt out at any time.
           </p>
           <ul class="optin__points">
-            <li><span class="tick" aria-hidden="true">&#10003;</span> Call confirmations and reminders</li>
-            <li><span class="tick" aria-hidden="true">&#10003;</span> Replies to your enquiry and project updates</li>
-            <li><span class="tick" aria-hidden="true">&#10003;</span> Occasional offers, only if you opt in to them</li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span> Occasional offers and news about our services</li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span> Only if you tick the SMS box, which is never
+              pre-ticked</li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span> Message frequency varies. Message and data rates
+              may apply</li>
             <li><span class="tick" aria-hidden="true">&#10003;</span> Reply <span class="kw">STOP</span> to opt out,
               <span class="kw">HELP</span> for help</li>
           </ul>
@@ -72,11 +73,13 @@
           Set data-endpoint to the URL that should receive sign-ups (GoHighLevel or Zapier/Make webhook,
           Formspree, your own API...). It gets a POST of form fields, including the exact consent wording the
           person agreed to and a timestamp. Until it is set, the form validates but does not send anything.
+          A2P 10DLC: the SMS box and the mobile number are optional, so sending the form is never SMS consent.
+          Accepting the Terms & Privacy Policy is a separate box.
         -->
         <form class="smsform" id="smsForm" novalidate data-endpoint="">
           <img class="smsform__logo" src="assets/trusted/logo.png" alt="C&amp;I Media" width="30" height="30"
           decoding="async">
-          <p class="smsform__title">Sign up for texts</p>
+          <p class="smsform__title">Get in touch</p>
 
           <div class="smsform__row">
             <label class="field" for="s-first">
@@ -91,15 +94,20 @@
             </label>
           </div>
 
+          <label class="field" for="s-email">
+            <span>Email</span>
+            <input type="email" id="s-email" name="email" required autocomplete="email" placeholder="you@company.com">
+          </label>
+
           <label class="field" for="s-phone">
-            <span>Mobile number</span>
-            <input type="tel" id="s-phone" name="phone" required autocomplete="tel" inputmode="tel"
+            <span>Mobile number <span class="opt">(optional)</span></span>
+            <input type="tel" id="s-phone" name="phone" autocomplete="tel" inputmode="tel"
               placeholder="+1 (555) 123-4567">
           </label>
 
-          <label class="field" for="s-email">
-            <span>Email <span class="opt">(optional)</span></span>
-            <input type="email" id="s-email" name="email" autocomplete="email" placeholder="you@company.com">
+          <label class="field" for="s-message">
+            <span>Message <span class="opt">(optional)</span></span>
+            <textarea id="s-message" name="message" rows="3" placeholder="How can we help?"></textarea>
           </label>
 
           <!-- honeypot: people never see or fill this -->
@@ -108,27 +116,28 @@
           <label class="consent" for="s-consent-marketing">
             <input type="checkbox" id="s-consent-marketing" name="consent_marketing" value="yes">
             <span class="consent__text" id="s-consent-marketing-text">
-              I agree to receive <strong>marketing text messages from C&amp;I Media</strong> at the number above,
-              such as offers and news about our services. Messages may be sent using automated technology. Message
-              frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+              <strong>Optional:</strong> I agree to receive <strong>marketing text messages from C&amp;I Media
+                (436 Roosevelt Inc.)</strong> at the mobile number above, such as offers and news about our
+              services. Messages may be sent using automated technology. Consent is not a condition of purchase.
+              Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
             </span>
           </label>
 
-          <label class="consent" for="s-consent-service">
-            <input type="checkbox" id="s-consent-service" name="consent_service" value="yes">
-            <span class="consent__text" id="s-consent-service-text">
-              By checking this box, I accept the <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.
+          <label class="consent" for="s-terms">
+            <input type="checkbox" id="s-terms" name="accept_terms" value="yes" required>
+            <span class="consent__text" id="s-terms-text">
+              I accept the <a href="terms.html">Terms &amp; Conditions</a> and
+              <a href="privacy-policy.html">Privacy Policy</a>.
             </span>
           </label>
 
           <p class="smsform__fine">
-            Consent is not a condition of purchase. By submitting, you confirm that you are 18 or older and the
-            account holder or an authorised user of this number. See our <a href="privacy-policy.html">Privacy
-              Policy</a>, <a href="terms.html">Terms &amp; Conditions</a> and the <a href="#program">SMS terms</a>
-            below.
+            You can send this form without ticking the SMS box. We only text you if you tick it, and then you
+            confirm you are 18 or older and the account holder or an authorised user of the number. See the
+            <a href="#program">SMS terms</a> below.
           </p>
 
-          <button class="btn btn--accent btn--lg btn--block" type="submit">Sign me up</button>
+          <button class="btn btn--accent btn--lg btn--block" type="submit">Submit</button>
           <p class="form__status" id="smsStatus" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -138,7 +147,7 @@
         <p class="kicker">Legal</p>
         <h2 class="display display--2">SMS <span class="outline">Terms</span></h2>
         <p class="legal__meta">
-          <span><strong>Last updated:</strong> November 12, 2026</span>
+          <span><strong>Last updated:</strong> November 14, 2026</span>
           <span><strong>Program:</strong> C&amp;I Media text messages</span>
         </p>
         <p class="legal__intro">
@@ -171,25 +180,20 @@
           <section id="program">
             <h2>Program description</h2>
             <p>
-              C&amp;I Media sends text messages to people who opt in. There are two types, and you choose each one
-              separately:
+              C&amp;I Media (436 Roosevelt Inc.) sends recurring marketing text messages to people who opt in:
+              occasional offers and news about our done-for-you YouTube services, such as open onboarding spots
+              and invitations to book a strategy call.
             </p>
-            <ul>
-              <li><strong>Non-marketing messages:</strong> call confirmations and reminders, rescheduling notices,
-                replies to your enquiry, and project updates for clients (for example when a video is ready for
-                review).</li>
-              <li><strong>Marketing messages:</strong> occasional offers and news about C&amp;I Media&rsquo;s
-                services, sent only if you ticked the marketing box.</li>
-            </ul>
           </section>
 
           <section id="optin">
             <h2>How to opt in</h2>
             <p>
               You opt in by entering your mobile number in the <a href="#smsForm">form on this page</a>, or in
-              another C&amp;I Media form that shows the same SMS consent wording, and ticking one or both consent
-              boxes. The boxes are never pre-ticked, and you do not have to tick either one to book a call or buy
-              our services.
+              another C&amp;I Media form that shows the same SMS consent wording, and ticking the SMS consent box.
+              The box is never pre-ticked and is optional: you can send the form, book a call or buy our services
+              without ticking it. Accepting our Terms &amp; Conditions and Privacy Policy is a separate box and
+              does not sign you up for texts.
             </p>
             <p>
               After you opt in, we send a confirmation text. You can opt back in at any time after opting out by
@@ -200,8 +204,7 @@
           <section id="frequency">
             <h2>Message frequency</h2>
             <p>
-              Message frequency varies. Non-marketing messages depend on your bookings and projects; marketing
-              messages are occasional.
+              Message frequency varies. Our marketing messages are occasional.
             </p>
           </section>
 
@@ -239,16 +242,14 @@
             <h2>Sample messages</h2>
             <div class="msgs">
               <p class="msg"><span class="msg__tag">Opt-in confirmation</span>C&amp;I Media: Thanks for signing up
-                for text updates! Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to
-                opt out.</p>
-              <p class="msg"><span class="msg__tag">Call reminder</span>C&amp;I Media: Hi Sarah, reminder that your
-                strategy call with us starts tomorrow at 2:00 PM MT. The link is in your email. Reply STOP to opt
-                out.</p>
-              <p class="msg"><span class="msg__tag">Project update</span>C&amp;I Media: Your new video is edited and
-                ready for review. Check your email for the link. Reply STOP to opt out.</p>
-              <p class="msg"><span class="msg__tag">Marketing</span>C&amp;I Media: We have 2 onboarding spots open
+                for our offers by text! Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help,
+                STOP to opt out.</p>
+              <p class="msg"><span class="msg__tag">Offer</span>C&amp;I Media: We have 2 onboarding spots open
                 this month and your first video is still on us. Book: c-and-i-media.com/book.html Reply STOP to opt
                 out.</p>
+              <p class="msg"><span class="msg__tag">News</span>C&amp;I Media: Want a YouTube channel that brings you
+                clients while you only record? Book a strategy call this week: c-and-i-media.com/book.html Reply STOP
+                to opt out.</p>
               <p class="msg"><span class="msg__tag">Help reply</span>C&amp;I Media: For help, email
                 hello@c-and-i-media.com. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt
                 out.</p>

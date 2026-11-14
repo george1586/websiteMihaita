@@ -94,7 +94,7 @@ The form validates name and email in the browser and then shows a success messag
 
 - Swap the placeholder thumbnails in `#work` for real video stills and link each card to the channel.
 - Fill in the social links in the footer (currently `#`).
-- Set `data-endpoint` on `#smsForm` in `sms-opt-in.html` (GoHighLevel/Zapier/Make webhook or Formspree; it must allow cross-origin POSTs). The form sends name, phone, email, which boxes were ticked, the exact consent wording, a timestamp and the page URL.
+- Set `data-endpoint` on `#smsForm` in `sms-opt-in.html` (GoHighLevel/Zapier/Make webhook or Formspree; it must allow cross-origin POSTs). The form sends name, email, phone (optional), message, whether the SMS box was ticked, the exact wording of each box that was ticked, timestamps and the page URL. The SMS box and the phone number are optional on purpose (A2P 10DLC: sending the form must never count as SMS consent).
 - Have a lawyer review the legal pages before relying on them.
 - Add an `og:image` for link previews.
 - Point the form at a real endpoint (see above).

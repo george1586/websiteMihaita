@@ -452,7 +452,7 @@
   text-underline-offset: 2px;
 }
 
-.smsform.is-error-consent .consent {
+.consent.is-error {
   border-color: var(--accent);
 }
 

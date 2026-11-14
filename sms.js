@@ -1,6 +1,12 @@
 /* ==========================================================================
-   C&I Media — SMS opt-in form (sms-opt-in.html)
+   C&I Media — contact + SMS opt-in form (sms-opt-in.html)
    Validates the form and POSTs it to the URL in the form's data-endpoint.
+
+   A2P 10DLC rules this follows:
+   - The SMS box is optional. Sending the form is never treated as SMS consent;
+     only a ticked SMS box is.
+   - The mobile number is optional and only needed when the SMS box is ticked.
+   - Accepting the Terms & Privacy Policy is its own box and is not SMS consent.
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,10 +19,10 @@
   var endpoint = (form.getAttribute('data-endpoint') || '').trim();
   var CONTACT = 'hello@c-and-i-media.com';
 
-  var boxes = [
-    { input: document.getElementById('s-consent-service'), text: document.getElementById('s-consent-service-text') },
-    { input: document.getElementById('s-consent-marketing'), text: document.getElementById('s-consent-marketing-text') }
-  ];
+  var sms = document.getElementById('s-consent-marketing');
+  var smsText = document.getElementById('s-consent-marketing-text');
+  var terms = document.getElementById('s-terms');
+  var termsText = document.getElementById('s-terms-text');
 
   var setStatus = function (msg, isError) {
     status.textContent = msg;
@@ -26,69 +32,67 @@
   var clean = function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); };
 
   var markField = function (input, bad) {
-    var field = input.closest('.field');
-    if (field) field.classList.toggle('is-error', bad);
+    var wrap = input.closest('.field') || input.closest('.consent');
+    if (wrap) wrap.classList.toggle('is-error', bad);
     input.setAttribute('aria-invalid', bad ? 'true' : 'false');
   };
 
   var validate = function () {
-    var first = form.elements.first_name;
-    var last = form.elements.last_name;
-    var phone = form.elements.phone;
-    var email = form.elements.email;
+    var el = form.elements;
     var problems = [];
+    var message = 'Please check the highlighted fields.';
 
-    var nameOk = function (input) {
-      var ok = input.value.trim().length > 0;
+    var check = function (input, ok) {
       markField(input, !ok);
       if (!ok) problems.push(input);
     };
-    nameOk(first);
-    nameOk(last);
 
-    var digits = phone.value.replace(/\D/g, '');
-    var phoneOk = digits.length >= 10 && digits.length <= 15;
-    markField(phone, !phoneOk);
-    if (!phoneOk) problems.push(phone);
+    check(el.first_name, el.first_name.value.trim().length > 0);
+    check(el.last_name, el.last_name.value.trim().length > 0);
+    check(el.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim()));
 
-    var emailVal = email.value.trim();
-    var emailOk = !emailVal || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
-    markField(email, !emailOk);
-    if (!emailOk) problems.push(email);
+    // the number is optional, but if it is there (or texts were asked for) it has to be valid
+    var digits = el.phone.value.replace(/\D/g, '');
+    var phoneOk = digits.length === 0 ? !sms.checked : digits.length >= 10 && digits.length <= 15;
+    check(el.phone, phoneOk);
+    check(terms, terms.checked);
 
-    var consentOk = boxes.some(function (b) { return b.input.checked; });
-    form.classList.toggle('is-error-consent', !consentOk);
+    if (problems.length === 1) {
+      if (problems[0] === el.phone) {
+        message = digits.length
+          ? 'Please enter a valid mobile number, including the area code.'
+          : 'Add your mobile number to get texts, or untick the SMS box.';
+      } else if (problems[0] === terms) {
+        message = 'Please accept the Terms & Conditions and Privacy Policy.';
+      }
+    }
 
     if (problems.length) {
       problems[0].focus();
-      setStatus(!phoneOk && problems.length === 1
-        ? 'Please enter a valid mobile number, including the area code.'
-        : 'Please check the highlighted fields.', true);
-      return false;
-    }
-    if (!consentOk) {
-      boxes[0].input.focus();
-      setStatus('Tick at least one box to choose which text messages you want to receive.', true);
+      setStatus(message, true);
       return false;
     }
     return true;
   };
 
-  var showDone = function (firstName) {
+  var showDone = function (firstName, textsOn) {
     form.innerHTML =
       '<div class="smsform__done" role="status">' +
         '<span class="tick" aria-hidden="true">&#10003;</span>' +
         '<p class="smsform__title"></p>' +
-        '<p>You will get a confirmation text shortly. Reply STOP to any message to opt out, or HELP for help.</p>' +
+        '<p></p>' +
       '</div>';
-    form.querySelector('.smsform__title').textContent =
-      firstName ? 'Thanks, ' + firstName + '. You’re signed up.' : 'You’re signed up.';
+    var ps = form.querySelectorAll('p');
+    ps[0].textContent = firstName ? 'Thanks, ' + firstName + '.' : 'Thanks.';
+    ps[1].textContent = textsOn
+      ? 'We got your message and you are signed up for our offers by text. You will get a confirmation text shortly. Reply STOP to any message to opt out, or HELP for help.'
+      : 'We got your message and will reply by email.';
   };
 
   form.addEventListener('input', function (e) {
     var t = e.target;
-    if (t.matches('.field input')) markField(t, false);
-    if (t.type === 'checkbox') form.classList.remove('is-error-consent');
+    if (t.matches('.field input, .field textarea, .consent input')) markField(t, false);
+    if (t === sms && !sms.checked) markField(form.elements.phone, false);
     if (status.classList.contains('is-error')) setStatus('', false);
   });
 
@@ -97,26 +101,31 @@
     if (!validate()) return;
 
     var firstName = form.elements.first_name.value.trim();
+    var textsOn = sms.checked;
 
     // bots fill the hidden field; pretend it worked and send nothing
-    if (form.elements._gotcha.value) { showDone(firstName); return; }
+    if (form.elements._gotcha.value) { showDone(firstName, textsOn); return; }
 
     if (!endpoint) {
       console.warn('[sms-opt-in] No data-endpoint set on #smsForm, so nothing was sent.');
-      setStatus('Text sign-up is not connected yet. Please email ' + CONTACT + ' and we will add you.', true);
+      setStatus('This form is not connected yet. Please email ' + CONTACT + ' and we will get back to you.', true);
       return;
     }
 
+    var now = new Date().toISOString();
     var data = new URLSearchParams();
-    ['first_name', 'last_name', 'phone', 'email'].forEach(function (name) {
+    ['first_name', 'last_name', 'email', 'phone', 'message'].forEach(function (name) {
       data.append(name, form.elements[name].value.trim());
     });
     // keep a record of exactly what the person agreed to, and when
-    boxes.forEach(function (b) {
-      data.append(b.input.name, b.input.checked ? 'yes' : 'no');
-      if (b.input.checked) data.append(b.input.name + '_text', clean(b.text));
-    });
-    data.append('consented_at', new Date().toISOString());
+    data.append('consent_marketing_sms', textsOn ? 'yes' : 'no');
+    if (textsOn) {
+      data.append('consent_marketing_sms_text', clean(smsText));
+      data.append('sms_consented_at', now);
+    }
+    data.append('accept_terms', 'yes');
+    data.append('accept_terms_text', clean(termsText));
+    data.append('submitted_at', now);
     data.append('source_url', window.location.href);
 
     button.disabled = true;
@@ -130,11 +139,11 @@
     })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        showDone(firstName);
+        showDone(firstName, textsOn);
       })
       .catch(function () {
         button.disabled = false;
-        button.textContent = 'Sign me up';
+        button.textContent = 'Submit';
         setStatus('Something went wrong. Please try again, or email ' + CONTACT + '.', true);
       });
   });
