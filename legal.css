@@ -456,6 +456,44 @@
   border-color: var(--accent);
 }
 
+/* each consent box gets its own labelled group, so SMS consent and Terms acceptance read as separate actions */
+.consent-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.consent-group--terms {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* floated so it lays out as a normal flex item instead of sitting on the fieldset's top border */
+.consent-group__label {
+  float: left;
+  padding: 0;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.consent-group__label .opt,
+.consent-group__label .req {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.consent-group__label .req {
+  color: var(--muted);
+}
+
 .smsform__fine {
   font-size: .78rem;
   line-height: 1.6;

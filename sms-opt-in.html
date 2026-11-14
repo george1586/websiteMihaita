@@ -113,29 +113,39 @@
           <!-- honeypot: people never see or fill this -->
           <input class="sr-only" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <label class="consent" for="s-consent-marketing">
-            <input type="checkbox" id="s-consent-marketing" name="consent_marketing" value="yes">
-            <span class="consent__text" id="s-consent-marketing-text">
-              <strong>Optional:</strong> I agree to receive <strong>marketing text messages from C&amp;I Media
-                (436 Roosevelt Inc.)</strong> at the mobile number above, such as offers and news about our
-              services. Messages may be sent using automated technology. Consent is not a condition of purchase.
-              Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
-            </span>
-          </label>
+          <!-- 1. SMS consent: optional, never pre-ticked, never required to submit -->
+          <fieldset class="consent-group" aria-describedby="s-sms-fine">
+            <legend class="consent-group__label">Text messages <span class="opt">(optional)</span></legend>
 
-          <label class="consent" for="s-terms">
-            <input type="checkbox" id="s-terms" name="accept_terms" value="yes" required>
-            <span class="consent__text" id="s-terms-text">
-              I accept the <a href="terms.html">Terms &amp; Conditions</a> and
-              <a href="privacy-policy.html">Privacy Policy</a>.
-            </span>
-          </label>
+            <label class="consent" for="s-consent-marketing">
+              <input type="checkbox" id="s-consent-marketing" name="consent_marketing" value="yes">
+              <span class="consent__text" id="s-consent-marketing-text">
+                <strong>Optional:</strong> I agree to receive <strong>marketing text messages from C&amp;I Media
+                  (436 Roosevelt Inc.)</strong> at the mobile number above, such as offers and news about our
+                services. Messages may be sent using automated technology. Consent is not a condition of purchase.
+                Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+              </span>
+            </label>
 
-          <p class="smsform__fine">
-            You can send this form without ticking the SMS box. We only text you if you tick it, and then you
-            confirm you are 18 or older and the account holder or an authorised user of the number. See the
-            <a href="#program">SMS terms</a> below.
-          </p>
+            <p class="smsform__fine" id="s-sms-fine">
+              You can send this form without ticking the SMS box. We only text you if you tick it, and then you
+              confirm you are 18 or older and the account holder or an authorised user of the number. See the
+              <a href="#program">SMS terms</a> below.
+            </p>
+          </fieldset>
+
+          <!-- 2. Terms & Privacy Policy: a separate, required box. It is not SMS consent. -->
+          <fieldset class="consent-group consent-group--terms">
+            <legend class="consent-group__label">Terms &amp; Privacy Policy <span class="req">(required)</span></legend>
+
+            <label class="consent" for="s-terms">
+              <input type="checkbox" id="s-terms" name="accept_terms" value="yes" required>
+              <span class="consent__text" id="s-terms-text">
+                I accept the <a href="terms.html">Terms &amp; Conditions</a> and
+                <a href="privacy-policy.html">Privacy Policy</a>.
+              </span>
+            </label>
+          </fieldset>
 
           <button class="btn btn--accent btn--lg btn--block" type="submit">Submit</button>
           <p class="form__status" id="smsStatus" role="status" aria-live="polite"></p>
