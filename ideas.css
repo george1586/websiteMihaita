@@ -36,48 +36,6 @@
   margin-bottom: 18px;
 }
 
-.ideas__sub {
-  max-width: 60ch;
-  margin-inline: auto;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
-}
-
-/* ---------- target audience ---------- */
-.aud {
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
-  padding: clamp(20px, 3vw, 30px);
-  margin-bottom: 22px;
-}
-
-.aud__title {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 16px;
-}
-
-.aud__grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 2fr;
-  gap: 20px 32px;
-}
-
-.aud__grid dt {
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.aud__grid dd {
-  margin: 0;
-  color: var(--muted);
-}
-
 /* ---------- key ---------- */
 .key {
   display: flex;
@@ -307,10 +265,6 @@
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .idea {
-    grid-template-columns: 1fr;
-  }
-
-  .aud__grid {
     grid-template-columns: 1fr;
   }
 }
