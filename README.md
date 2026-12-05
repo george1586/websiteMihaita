@@ -13,6 +13,7 @@ The site is plain HTML, CSS and JavaScript. No framework, no build step, no depe
 | `styles.css` | Design tokens, layout, components and the responsive breakpoints. |
 | `script.js` | Small interactions: nav, reveals, process rail, video playlist, FAQ, form. |
 | `privacy-policy.html`, `terms.html`, `sms-opt-in.html` | Legal pages, linked from the "Legal" column in every footer. They share `legal.css`. |
+| `video-ideas-david-parrottino.html` | Client-specific page: top 3 video ideas for David Parrottino. Not linked from the site and marked `noindex`; share the URL directly. Styled by `ideas.css`. |
 | `sms.js` | The SMS opt-in form. It posts to the URL in the form's `data-endpoint` attribute (empty = sends nothing). |
 
 ## Run it locally
