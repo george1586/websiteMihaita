@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  CLIENT STORY PAGE: a short personal note, one scene per screen.
+
+  For a new client, copy this file to hello-<firstname>.html and change
+  everything marked ✎ (the name, their video, the notes, the titles and the
+  ideas). The YouTube id appears in three places: the link and the two
+  thumbnail rows. How the animation is driven (data-in, data-words,
+  data-draw, data-wait…) is explained at the top of story.js.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ✎ first name -->
+  <title>Hello, Daniel — C&amp;I Media</title>
+  <meta name="description" content="A short note from C&amp;I Media about your latest video, and what we would do with the next one.">
+  <!-- Made for one person: keep it out of search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Link preview when the URL is sent by text or DM. ✎ first name -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hello, Daniel.">
+  <meta property="og:description" content="I saw your video. Here is what we would do with the next one.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/trusted/favicon.png">
+  <link rel="apple-touch-icon" href="assets/trusted/favlogo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('js', 'story-on');
+    // Safety net: if story.js never runs, show the plain scrolling page instead.
+    setTimeout(function () {
+      if (!window.storyReady) document.documentElement.classList.remove('story-on');
+    }, 4000);
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="story.css">
+</head>
+
+<body class="story-page">
+
+  <header class="sbar" id="sbar">
+    <a class="brand" href="index.html" aria-label="C&amp;I Media home">
+      <img class="brand__logo" src="assets/trusted/logo.png" alt="C&amp;I Media" width="30" height="30"
+        decoding="async">
+    </a>
+    <ol class="sprog" id="sprog" aria-label="Story progress"></ol>
+    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">08</span></p>
+  </header>
+
+  <main class="story" id="story">
+    <div class="story__glow" aria-hidden="true"></div>
+
+    <!-- ============ 1 · HELLO ============ -->
+    <section class="scene" id="hello" data-glow="50 50 .1">
+      <div class="scene__inner">
+        <h1 class="hello display">
+          <span class="hello__line" data-draw="fill">Hello,</span>
+          <!-- ✎ first name -->
+          <span class="hello__line outline" data-draw="outline">Daniel.</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- ============ 2 · THE VIDEO ============ -->
+    <section class="scene" id="video" data-glow="50 74 .16">
+      <div class="scene__inner">
+        <h2 class="display s-lg" data-words>I saw your video.</h2>
+
+        <!-- ✎ their video: YouTube id (link + thumbnail) and its title -->
+        <figure class="vcard" data-in="pop" data-wait="150">
+          <a class="vcard__media" href="https://www.youtube.com/watch?v=rBD9xJswb5k" target="_blank" rel="noopener"
+            aria-label="Watch the video on YouTube">
+            <img src="https://i.ytimg.com/vi/rBD9xJswb5k/maxresdefault.jpg" data-yt alt="" width="1280" height="720"
+              decoding="async" fetchpriority="high">
+            <span class="vcard__play" aria-hidden="true"></span>
+            <span class="vcard__seen" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption class="vcard__cap">
+            <span class="vcard__title">How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</span>
+            <span class="vcard__meta"><span class="tick" aria-hidden="true">&#10003;</span> Watched all the way
+              through</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3 · THE TURN ============ -->
+    <section class="scene" id="better" data-glow="50 80 .2">
+      <div class="scene__inner">
+        <p class="display s-md s-muted" data-words>It&rsquo;s good. You clearly know your stuff.</p>
+        <h2 class="display">
+          <span class="better__lead s-lg" data-words data-wait="650">And I think we can make them</span>
+          <span class="better__big s-xl outline" data-draw="outline">Much better.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============ 4 · WHAT WE'D CHANGE ============ -->
+    <section class="scene" id="notes" data-glow="16 26 .11">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>Here&rsquo;s what I&rsquo;d change.</h2>
+
+        <!-- ✎ three notes on their video -->
+        <ol class="notes">
+          <li class="note" data-in="pop">
+            <span class="note__n">01</span>
+            <h3 class="note__t">The title</h3>
+            <p class="note__p">It tells people what the video is about. It should tell them what they walk away with.</p>
+          </li>
+          <li class="note" data-in="pop">
+            <span class="note__n">02</span>
+            <h3 class="note__t">The thumbnail</h3>
+            <p class="note__p">It says the same thing as the title. The best ones give a second reason to click.</p>
+          </li>
+          <li class="note" data-in="pop">
+            <span class="note__n">03</span>
+            <h3 class="note__t">The first 30 seconds</h3>
+            <p class="note__p">The payoff lands at 0:48. Most viewers decide whether to stay in the first 15.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 5 · SAME VIDEO, BETTER TITLE ============ -->
+    <section class="scene" id="title" data-glow="84 50 .14">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>Same video. <span class="outline">Better title.</span></h2>
+
+        <!-- ✎ their title vs ours (same YouTube id in both thumbnails) -->
+        <div class="compare">
+          <div class="crow crow--before" data-in>
+            <img class="crow__img" src="https://i.ytimg.com/vi/rBD9xJswb5k/mqdefault.jpg" alt="" width="320"
+              height="180" decoding="async">
+            <div class="crow__body">
+              <p class="crow__tag">Now</p>
+              <p class="crow__title"><s>How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</s></p>
+            </div>
+          </div>
+          <div class="crow crow--after" data-in="pop" data-wait="1450">
+            <img class="crow__img" src="https://i.ytimg.com/vi/rBD9xJswb5k/mqdefault.jpg" alt="" width="320"
+              height="180" decoding="async">
+            <div class="crow__body">
+              <p class="crow__tag">Ours</p>
+              <p class="crow__title">The Low-Budget Meta Ads Setup That Still Works After Andromeda</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6 · IDEAS ============ -->
+    <section class="scene" id="ideas" data-glow="50 20 .12">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>3 videos I&rsquo;d make <span class="outline">for you next.</span></h2>
+
+        <!-- ✎ the ideas, and the outlier score of the video each one is based on -->
+        <ol class="ilist">
+          <li class="irow" data-in>
+            <span class="irow__n">01</span>
+            <span class="irow__t">How I Analyze and Fix Inconsistent Meta Ads ROAS</span>
+            <span class="irow__x"><span data-count="30.1">30.1</span>x</span>
+          </li>
+          <li class="irow" data-in>
+            <span class="irow__n">02</span>
+            <span class="irow__t">Meta Sales + Catalog Ads: My Exact Setup</span>
+            <span class="irow__x"><span data-count="12.5">12.5</span>x</span>
+          </li>
+          <li class="irow" data-in>
+            <span class="irow__n">03</span>
+            <span class="irow__t">Why Meta Keeps Spending on Your Unprofitable Ads</span>
+            <span class="irow__x"><span data-count="4.9">4.9</span>x</span>
+          </li>
+        </ol>
+        <p class="inote" data-in><b>Outlier score</b> (the red number): how the video behind each idea did compared to its channel&rsquo;s other videos.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7 · WHO YOU'D BE WORKING WITH: a one-page CV ============ -->
+    <section class="scene scene--cv" id="cv" data-glow="50 88 .16">
+      <div class="scene__inner scene__inner--wide">
+        <p class="kicker" data-in>Who you&rsquo;d be working with</p>
+
+        <article class="cv" data-in="pop" data-step="260">
+          <div class="cv__side">
+            <img class="cv__photo" src="assets/story/portrait.jpg" alt="" width="400" height="400" decoding="async"
+              data-in>
+            <div class="cv__id" data-in>
+              <h2 class="cv__name">Ichim Mihnea</h2>
+              <p class="cv__role">C&amp;I Media &middot; Done-for-you YouTube</p>
+            </div>
+
+            <div class="cv__do" data-in>
+              <h3 class="cv__h">What we do</h3>
+              <p class="cv__lede">One video a week, done for you. You record, we handle the rest.</p>
+              <ul class="cv__skills">
+                <li>Ideas</li>
+                <li>Scripts</li>
+                <li>Editing</li>
+                <li>Thumbnails</li>
+                <li>SEO</li>
+                <li>Posting</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv__main">
+            <h3 class="cv__h" data-in>Clients &amp; results</h3>
+            <!-- ✎ each client's real result (XX = still to fill in). To make a number
+                 count up as it appears, write it like  +<span data-count="120">120</span>K -->
+            <ul class="cv__clients">
+              <li class="cvc" data-in data-step="110">
+                <img src="assets/trusted/cj_weber.jpg" alt="" width="38" height="38" decoding="async">
+                <b class="cvc__name">C.J. Weber</b>
+                <span class="cvc__res"><b>+XXK</b><small>views in XX days</small></span>
+              </li>
+              <li class="cvc" data-in data-step="110">
+                <img src="assets/trusted/arnau.jpg" alt="" width="38" height="38" decoding="async">
+                <b class="cvc__name">Arnau Ros</b>
+                <span class="cvc__res"><b>+XX</b><small>booked calls</small></span>
+              </li>
+              <li class="cvc" data-in data-step="110">
+                <img src="assets/trusted/andy.jpg" alt="" width="38" height="38" decoding="async">
+                <b class="cvc__name">Andy Elliott</b>
+                <span class="cvc__res"><b>+XXK</b><small>subscribers</small></span>
+              </li>
+              <li class="cvc" data-in data-step="110">
+                <img src="assets/trusted/bryan.jpg" alt="" width="38" height="38" decoding="async">
+                <b class="cvc__name">Bryan Ng</b>
+                <span class="cvc__res"><b>+XXK</b><small>views in XX days</small></span>
+              </li>
+              <li class="cvc" data-in data-step="110">
+                <img src="assets/trusted/lava.jpg" alt="" width="38" height="38" decoding="async">
+                <b class="cvc__name">Lava</b>
+                <span class="cvc__res"><b>+XX</b><small>booked calls</small></span>
+              </li>
+            </ul>
+
+            <div class="cv__benefit" data-in="pop" data-wait="150">
+              <h3 class="cv__h">The benefit</h3>
+              <p class="cv__promise">10 booked calls, or we keep working with you until you get them.</p>
+              <ul class="cv__perks">
+                <li><span class="tick" aria-hidden="true">&#10003;</span> First video free</li>
+                <li><span class="tick" aria-hidden="true">&#10003;</span> About 1&ndash;2 hours a week of your time</li>
+                <li><span class="tick" aria-hidden="true">&#10003;</span> First video ready within a week</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 8 · NEXT STEP ============ -->
+    <section class="scene scene--cta" id="next" data-glow="50 58 .22">
+      <div class="scene__inner">
+        <!-- ✎ first name -->
+        <p class="display s-md s-muted" data-words>So, Daniel.</p>
+        <h2 class="display s-lg" data-words>Let&rsquo;s make your next video <span class="outline">the best one
+            yet.</span></h2>
+        <div class="cta" data-in="pop" data-wait="200">
+          <a class="btn btn--accent btn--lg" href="book.html">Book a call</a>
+        </div>
+        <p class="guarantee" data-in><span class="tick" aria-hidden="true">&#10003;</span> First video free of charge
+        </p>
+        <p class="signoff" data-in data-wait="300">Talk soon,<br><b>C&amp;I Media</b></p>
+      </div>
+    </section>
+  </main>
+
+  <button class="snext" id="snext" type="button">
+    <span class="snext__label">Scroll to continue</span>
+    <span class="snext__chev" aria-hidden="true"><svg viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
+      </svg></span>
+  </button>
+
+  <script src="story.js"></script>
+</body>
+
+</html>
