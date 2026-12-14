@@ -242,8 +242,8 @@
 /* ---------- 2 · who we make videos for ---------- */
 /* more above the player here than in scene 3, so it is kept smaller */
 .vcard.ref {
-  width: min(620px, 100%, max(260px, calc((100vh - 600px) * 1.7778)));
-  width: min(620px, 100%, max(260px, calc((100svh - 600px) * 1.7778)));
+  width: min(620px, 100%, max(260px, calc((100vh - 500px) * 1.7778)));
+  width: min(620px, 100%, max(260px, calc((100svh - 500px) * 1.7778)));
 }
 
 .ref .chan {
@@ -277,9 +277,9 @@ button.vcard__media {
   inset: 0;
   z-index: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 8px;
   margin: 0;
   padding: clamp(70px, 9vh, 96px) clamp(16px, 3vw, 40px) clamp(70px, 9vh, 96px);
   list-style: none;
@@ -298,7 +298,7 @@ button.vcard__media {
 .rtile a {
   position: relative;
   display: block;
-  width: min(100%, 230px);
+  width: min(100%, 170px);
   aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
@@ -1297,13 +1297,14 @@ button.vcard__media {
   }
 
   .rwall {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(6, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 6px;
+    padding-inline: 10px;
   }
 
-  .rtile:nth-child(n+19) {
-    display: none;
+  .rtile a {
+    border-radius: 6px;
   }
 
   .notes {
