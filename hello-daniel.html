@@ -327,16 +327,16 @@
     <!-- ============ 9 · NEXT STEP ============ -->
     <section class="scene scene--cta" id="next" data-glow="50 58 .22">
       <div class="scene__inner">
-        <!-- ✎ first name -->
-        <p class="display s-md s-muted" data-words>So, Daniel.</p>
-        <h2 class="display s-lg" data-words>Let&rsquo;s make your next video <span class="outline">the best one
-            yet.</span></h2>
-        <div class="cta" data-in="pop" data-wait="200">
+        <h2 class="display s-md" data-words>Book a call with me, and we&rsquo;ll make a video <span class="outline">free of charge.</span></h2>
+        <!-- the VSL: same Wistia media as the home page -->
+        <figure class="vsl vsl--end" data-in="pop" data-wait="150">
+          <div class="vsl__frame">
+            <wistia-player media-id="msg6pk9q2r" aspect="1.7777777777777777"></wistia-player>
+          </div>
+        </figure>
+        <div class="cta" data-in data-wait="300">
           <a class="btn btn--accent btn--lg" href="book.html">Book a call</a>
         </div>
-        <p class="guarantee" data-in><span class="tick" aria-hidden="true">&#10003;</span> First video free of charge
-        </p>
-        <p class="signoff" data-in data-wait="300">Talk soon,<br><b>C&amp;I Media</b></p>
       </div>
     </section>
   </main>
@@ -349,6 +349,8 @@
   </button>
 
   <!-- ✎ the research data for page 3 -->
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://fast.wistia.com/embed/msg6pk9q2r.js" async type="module"></script>
   <script src="assets/clients/david-outliers.js"></script>
   <script>
     // Click-to-play YouTube: swap the thumbnail for the player, and take the
@@ -376,6 +378,16 @@
           }
         }).observe(scene, { attributes: true, attributeFilter: ['class'] });
       });
+    })();
+
+    // VSL: pause it when its scene is left.
+    (function () {
+      var p = document.querySelector('.vsl--end wistia-player');
+      var scene = p && p.closest('.scene');
+      if (!scene) return;
+      new MutationObserver(function () {
+        if (!scene.classList.contains('is-active') && typeof p.pause === 'function') p.pause();
+      }).observe(scene, { attributes: true, attributeFilter: ['class'] });
     })();
 
     // Research wall: every scored video, from window.RESEARCH. Videos grow as

@@ -1494,6 +1494,20 @@ button.vcard__media {
 }
 
 /* ---------- 8 · next step ---------- */
+/* the VSL on the last scene, sized so headline, video and button fit one screen */
+.vsl--end {
+  width: min(820px, 100%, max(260px, calc((100vh - 440px) * 1.7778)));
+  width: min(820px, 100%, max(260px, calc((100svh - 440px) * 1.7778)));
+  margin-inline: auto;
+}
+
+.vsl--end .vsl__frame {
+  box-shadow:
+    0 0 0 1px rgba(242, 242, 242, .04),
+    0 50px 140px -40px rgba(var(--accent-rgb), .5),
+    0 30px 60px -30px rgba(0, 0, 0, .8);
+}
+
 .scene__inner > .cta {
   margin-top: clamp(26px, 4.6vh, 44px);
 }
