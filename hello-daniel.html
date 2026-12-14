@@ -335,77 +335,67 @@
       </div>
     </section>
 
-    <!-- ============ 8 · WHO YOU'D BE WORKING WITH: a one-page CV ============ -->
-    <section class="scene scene--cv" id="cv" data-glow="50 88 .16">
+    <!-- ============ 8 · THE OFFER + THE WHOLE PROCESS ============ -->
+    <section class="scene" id="offer" data-glow="20 40 .16">
       <div class="scene__inner scene__inner--wide">
-        <p class="kicker" data-in>Who you&rsquo;d be working with</p>
+        <h2 class="display s-lg" data-words>So far, you&rsquo;ve seen <span class="outline">step one.</span></h2>
 
-        <article class="cv" data-in="pop" data-step="260">
-          <div class="cv__side">
-            <img class="cv__photo" src="assets/story/portrait.jpg" alt="" width="400" height="400" decoding="async"
-              data-in>
-            <div class="cv__id" data-in>
-              <h2 class="cv__name">Ichim Mihnea</h2>
-              <p class="cv__role">C&amp;I Media &middot; Done-for-you YouTube</p>
-            </div>
+        <!-- the whole process; only "Ideating" is what this page has covered -->
+        <ol class="flow" aria-label="Our process">
+          <li class="fstep fstep--done" data-in="pop" data-step="110">
+            <span class="fstep__dot"><span class="tick" aria-hidden="true">&#10003;</span></span>
+            <span class="fstep__n">01</span>
+            <b class="fstep__t">Ideating</b>
+            <span class="fstep__who">What you just saw</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">02</span>
+            <b class="fstep__t">Scripting</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep fstep--you" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">03</span>
+            <b class="fstep__t">Recording</b>
+            <span class="fstep__who">You, 1&ndash;2 hrs/week</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">04</span>
+            <b class="fstep__t">Editing</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">05</span>
+            <b class="fstep__t">Thumbnails</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">06</span>
+            <b class="fstep__t">SEO</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+        </ol>
 
-            <div class="cv__do" data-in>
-              <h3 class="cv__h">What we do</h3>
-              <p class="cv__lede">One video a week, done for you. You record, we handle the rest.</p>
-              <ul class="cv__skills">
-                <li>Ideas</li>
-                <li>Scripts</li>
-                <li>Editing</li>
-                <li>Thumbnails</li>
-                <li>SEO</li>
-                <li>Posting</li>
-              </ul>
-            </div>
+        <!-- the offer -->
+        <div class="offer" data-in="pop" data-wait="200">
+          <div class="offer__main">
+            <p class="offer__tag">Our offer</p>
+            <h3 class="offer__t">One video a week, done for you.</h3>
+            <p class="offer__p">You record, we handle the rest.</p>
           </div>
-
-          <div class="cv__main">
-            <h3 class="cv__h" data-in>Clients &amp; results</h3>
-            <!-- ✎ each client's real result (XX = still to fill in). To make a number
-                 count up as it appears, write it like  +<span data-count="120">120</span>K -->
-            <ul class="cv__clients">
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/cj_weber.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">C.J. Weber</b>
-                <span class="cvc__res"><b>+XXK</b><small>views in XX days</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/arnau.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Arnau Ros</b>
-                <span class="cvc__res"><b>+XX</b><small>booked calls</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/andy.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Andy Elliott</b>
-                <span class="cvc__res"><b>+XXK</b><small>subscribers</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/bryan.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Bryan Ng</b>
-                <span class="cvc__res"><b>+XXK</b><small>views in XX days</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/lava.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Lava</b>
-                <span class="cvc__res"><b>+XX</b><small>booked calls</small></span>
-              </li>
+          <div class="offer__side">
+            <p class="offer__promise">10 booked calls, or we keep working with you until you get them.</p>
+            <ul class="offer__perks">
+              <li><span class="tick" aria-hidden="true">&#10003;</span> First video free</li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span> About 1&ndash;2 hours a week of your time</li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span> First video ready within a week</li>
             </ul>
-
-            <div class="cv__benefit" data-in="pop" data-wait="150">
-              <h3 class="cv__h">The benefit</h3>
-              <p class="cv__promise">10 booked calls, or we keep working with you until you get them.</p>
-              <ul class="cv__perks">
-                <li><span class="tick" aria-hidden="true">&#10003;</span> First video free</li>
-                <li><span class="tick" aria-hidden="true">&#10003;</span> About 1&ndash;2 hours a week of your time</li>
-                <li><span class="tick" aria-hidden="true">&#10003;</span> First video ready within a week</li>
-              </ul>
-            </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 

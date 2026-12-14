@@ -974,7 +974,175 @@ button.vcard__media {
   font-weight: 600;
 }
 
-/* ---------- 7 · a one-page CV ---------- */
+/* ---------- 8 · the offer and the whole process ---------- */
+.flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene__inner > .flow {
+  margin-top: clamp(28px, 5vh, 52px);
+}
+
+/* the line that runs through the steps: red over the part we've covered */
+.flow::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0 12%, var(--border) 12% 100%);
+}
+
+.fstep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 14px;
+  color: var(--dim);
+}
+
+.fstep__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg);
+}
+
+.fstep__dot .tick {
+  width: 100%;
+  height: 100%;
+  flex-basis: auto;
+}
+
+.fstep__n {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.fstep__t {
+  font-family: var(--f-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1;
+  color: var(--muted);
+}
+
+.fstep__who {
+  font-size: .74rem;
+}
+
+.fstep--done {
+  color: var(--accent);
+}
+
+.fstep--done::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px 0;
+  z-index: -1;
+  border: 1px solid rgba(var(--accent-rgb), .6);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .02));
+  box-shadow: 0 30px 80px -40px rgba(var(--accent-rgb), .8);
+}
+
+.fstep--done .fstep__dot {
+  border-color: var(--accent);
+}
+
+.fstep--done .fstep__t {
+  color: var(--text);
+}
+
+.fstep--done .fstep__who {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.fstep--you .fstep__who {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 34px);
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background:
+    linear-gradient(180deg, rgba(242, 242, 242, .035), rgba(242, 242, 242, 0) 45%),
+    var(--surface);
+  box-shadow: 0 60px 140px -60px rgba(var(--accent-rgb), .5), 0 30px 60px -30px rgba(0, 0, 0, .8);
+}
+
+.scene__inner > .offer {
+  margin-top: clamp(24px, 4.4vh, 44px);
+}
+
+.offer__tag {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.offer__t {
+  margin-top: 8px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  line-height: 1;
+}
+
+.offer__p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.offer__promise {
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.4;
+}
+
+.offer__perks {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.offer__perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- (unused) a one-page CV ---------- */
 /* Sidebar (photo, name, what we do) + main column (clients, the benefit),
    like a classic two-column résumé. One column on phones. */
 .cv {
@@ -1630,6 +1798,19 @@ button.vcard__media {
   }
 
   .top5 {
+    grid-template-columns: 1fr;
+  }
+
+  .flow {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 22px;
+  }
+
+  .flow::before {
+    display: none;
+  }
+
+  .offer {
     grid-template-columns: 1fr;
   }
 
