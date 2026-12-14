@@ -170,71 +170,93 @@
       </div>
     </section>
 
-    <!-- ============ 3 · THE TURN ============ -->
-    <section class="scene" id="better" data-glow="50 80 .2">
-      <div class="scene__inner">
-        <p class="display s-md s-muted" data-words>It&rsquo;s good. You clearly know your stuff.</p>
-        <h2 class="display">
-          <span class="better__lead s-lg" data-words data-wait="650">And I think we can make them</span>
-          <span class="better__big s-xl outline" data-draw="outline">Much better.</span>
-        </h2>
-      </div>
-    </section>
-
-    <!-- ============ 4 · WHAT WE'D CHANGE ============ -->
-    <section class="scene" id="notes" data-glow="16 26 .11">
+    <!-- ============ 4 · HOW WE SCORE AN IDEA ============ -->
+    <section class="scene" id="method" data-glow="50 30 .14">
       <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>Here&rsquo;s what I&rsquo;d change.</h2>
+        <p class="kicker" data-in>How we find the best ideas</p>
+        <h2 class="display s-lg" data-words>We score <span class="outline">80+ videos</span> a day.</h2>
 
-        <!-- ✎ three notes on their video -->
-        <ol class="notes">
-          <li class="note" data-in="pop">
-            <span class="note__n">01</span>
-            <h3 class="note__t">The title</h3>
-            <p class="note__p">It tells people what the video is about. It should tell them what they walk away with.</p>
-          </li>
-          <li class="note" data-in="pop">
-            <span class="note__n">02</span>
-            <h3 class="note__t">The thumbnail</h3>
-            <p class="note__p">It says the same thing as the title. The best ones give a second reason to click.</p>
-          </li>
-          <li class="note" data-in="pop">
-            <span class="note__n">03</span>
-            <h3 class="note__t">The first 30 seconds</h3>
-            <p class="note__p">The payoff lands at 0:48. Most viewers decide whether to stay in the first 15.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 5 · SAME VIDEO, BETTER TITLE ============ -->
-    <section class="scene" id="title" data-glow="84 50 .14">
-      <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>Same video. <span class="outline">Better title.</span></h2>
-
-        <!-- ✎ their title vs ours (same YouTube id in both thumbnails) -->
-        <div class="compare">
-          <div class="crow crow--before" data-in>
-            <img class="crow__img" src="https://i.ytimg.com/vi/rBD9xJswb5k/mqdefault.jpg" alt="" width="320"
-              height="180" decoding="async">
-            <div class="crow__body">
-              <p class="crow__tag">Now</p>
-              <p class="crow__title"><s>How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</s></p>
+        <!-- the formula: performance × audience = true outlier -->
+        <div class="formula">
+          <div class="fpart" data-in="pop">
+            <span class="fpart__n">01</span>
+            <h3 class="fpart__t">Performance</h3>
+            <p class="fpart__p">Views compared to the channel&rsquo;s latest uploads. A video with 10&times; its usual views scores 10&times;.</p>
+          </div>
+          <span class="fop" aria-hidden="true" data-in>&times;</span>
+          <div class="fpart" data-in="pop">
+            <span class="fpart__n">02</span>
+            <h3 class="fpart__t">Audience</h3>
+            <p class="fpart__p">How qualified the viewers are. Beginners count for less, business owners with real ad spend count for more.</p>
+            <div class="fscale" aria-label="Audience multiplier from 0.5 to 1.5">
+              <span>0.5&times; <small>first-timers</small></span>
+              <span class="fscale__bar"></span>
+              <span>1.5&times; <small>$1M+/mo brands</small></span>
             </div>
           </div>
-          <div class="crow crow--after" data-in="pop" data-wait="1450">
-            <img class="crow__img" src="https://i.ytimg.com/vi/rBD9xJswb5k/mqdefault.jpg" alt="" width="320"
-              height="180" decoding="async">
-            <div class="crow__body">
-              <p class="crow__tag">Ours</p>
-              <p class="crow__title">The Low-Budget Meta Ads Setup That Still Works After Andromeda</p>
-            </div>
+          <span class="fop" aria-hidden="true" data-in>=</span>
+          <div class="fpart fpart--out" data-in="pop">
+            <span class="fpart__n">03</span>
+            <h3 class="fpart__t">True outlier</h3>
+            <p class="fpart__p">Ideas that pulled big views <em>and</em> the people who can actually become your clients.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6 · IDEAS ============ -->
+    <!-- ============ 5 · A PRACTICAL EXAMPLE ============ -->
+    <section class="scene" id="example" data-glow="80 50 .14">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>For example.</h2>
+
+        <!-- ✎ two real videos from the outlier sheet where the audience multiplier flips the ranking.
+             (A small length multiplier is part of the score too; it's shown as "length".) -->
+        <div class="exrows">
+          <div class="exrow" data-in>
+            <img class="exrow__img" src="https://i.ytimg.com/vi/SP8tTnhnbK4/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+            <div class="exrow__body">
+              <p class="exrow__title">Meta Rebuilt Its Ad System, Again (Andromeda, GEM and GenRecs)</p>
+              <p class="exrow__math"><b>36.7&times;</b> views <span>&times; 0.7 audience <small>(news, mixed viewers)</small> &times; 0.91 length</span></p>
+            </div>
+            <span class="exrow__x"><span data-count="23.4">23.4</span>&times;</span>
+          </div>
+          <div class="exrow exrow--win" data-in="pop" data-wait="900">
+            <img class="exrow__img" src="https://i.ytimg.com/vi/HiC0jfGbpyY/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+            <div class="exrow__body">
+              <p class="exrow__title">How I Run Ads For 7 &amp; 8 Figure Construction Companies</p>
+              <p class="exrow__math"><b>19.7&times;</b> views <span>&times; 1.4 audience <small>(7&ndash;8 figure owners)</small> &times; 1.12 length</span></p>
+            </div>
+            <span class="exrow__x"><span data-count="30.9">30.9</span>&times;</span>
+          </div>
+        </div>
+        <p class="exnote" data-in data-wait="300">Fewer views, <b>better idea</b>: the second one was watched by the people who hire you.</p>
+      </div>
+    </section>
+
+    <!-- ============ 6 · THE TOP OUTLIER ============ -->
+    <section class="scene" id="outlier" data-glow="50 60 .2">
+      <div class="scene__inner">
+        <p class="kicker" data-in>#1 in your niche right now</p>
+        <h2 class="display s-lg" data-words>The best outlier: <span class="outline">230&times;.</span></h2>
+
+        <!-- ✎ the top row of the outlier sheet -->
+        <figure class="vcard top" data-in="pop" data-wait="150">
+          <button class="vcard__media yt-lite" type="button" data-yt-id="g24eWTefErE"
+            aria-label="Play: Stop Making AI Ads Look Real (Do This Instead)">
+            <img src="https://i.ytimg.com/vi/g24eWTefErE/maxresdefault.jpg" data-yt alt="" width="1280" height="720"
+              decoding="async">
+            <span class="vcard__play" aria-hidden="true"></span>
+          </button>
+          <figcaption class="vcard__cap">
+            <span class="vcard__title">Stop Making AI Ads Look Real (Do This Instead)</span>
+            <span class="vcard__meta">Andrej Tumachowitsch &middot; 20,864 views &middot; Nov 6, 2026</span>
+            <span class="topmath"><b>174.6&times;</b> views &times; <b>1.1</b> audience &times; <b>1.2</b> length = <b class="topmath__x">230.47&times;</b></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 7 · IDEAS ============ -->
     <section class="scene" id="ideas" data-glow="50 20 .12">
       <div class="scene__inner scene__inner--wide">
         <h2 class="display s-lg" data-words>3 videos I&rsquo;d make <span class="outline">for you next.</span></h2>
@@ -261,7 +283,7 @@
       </div>
     </section>
 
-    <!-- ============ 7 · WHO YOU'D BE WORKING WITH: a one-page CV ============ -->
+    <!-- ============ 8 · WHO YOU'D BE WORKING WITH: a one-page CV ============ -->
     <section class="scene scene--cv" id="cv" data-glow="50 88 .16">
       <div class="scene__inner scene__inner--wide">
         <p class="kicker" data-in>Who you&rsquo;d be working with</p>
@@ -335,7 +357,7 @@
       </div>
     </section>
 
-    <!-- ============ 8 · NEXT STEP ============ -->
+    <!-- ============ 9 · NEXT STEP ============ -->
     <section class="scene scene--cta" id="next" data-glow="50 58 .22">
       <div class="scene__inner">
         <!-- ✎ first name -->
