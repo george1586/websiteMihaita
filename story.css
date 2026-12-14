@@ -205,68 +205,38 @@
   height: 40px;
 }
 
-/* the first scene shares the screen with the channel, so the hello is smaller */
+/* the first scene: their profile picture above the hello */
+.hello__pic {
+  display: block;
+  width: clamp(140px, min(34vw, 30vh), 260px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 7px var(--accent),
+    0 30px 90px -20px rgba(var(--accent-rgb), .75);
+}
+
+.hello__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s var(--ease);
+}
+
+.hello__pic:hover img {
+  transform: scale(1.05);
+}
+
 .scene--channel .hello {
-  font-size: clamp(3.4rem, min(22vw, 15.5vh), 10rem);
+  font-size: clamp(3.6rem, min(24vw, 19vh), 11rem);
 }
 
 .scene--channel .scene__inner > .hello {
-  margin-top: clamp(14px, 2.6vh, 26px);
-}
-
-/* their latest uploads, fanned out like a shelf */
-.shelf__label {
-  margin: 0 0 12px;
-  color: var(--dim);
-  font-size: .78rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.shelf__row,
-.shelf__tags {
-  display: flex;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.shelf__row li {
-  width: clamp(84px, 10vw, 128px);
-  margin: 0 -6px;
-}
-
-.shelf__row img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .9);
-  transition: transform .5s var(--ease);
-}
-
-.shelf__row li:nth-child(1) img { transform: rotate(-5deg) translateY(6px); }
-.shelf__row li:nth-child(2) img { transform: rotate(-1.5deg); }
-.shelf__row li:nth-child(3) img { transform: rotate(1.5deg); }
-.shelf__row li:nth-child(4) img { transform: rotate(5deg) translateY(6px); }
-.shelf__row li:hover img { transform: translateY(-6px) scale(1.06); }
-.shelf__row li:hover { position: relative; z-index: 1; }
-
-.shelf__tags {
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.shelf__tags li {
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-soft);
-  color: var(--muted);
-  font-size: .78rem;
+  margin-top: clamp(22px, 4vh, 40px);
 }
 
 /* ---------- 2 · who we make videos for ---------- */
@@ -1324,10 +1294,6 @@ button.vcard__media {
 
   .chan__meta {
     font-size: .74rem;
-  }
-
-  .shelf__row li:nth-child(4) {
-    display: none;
   }
 
   .rwall {
