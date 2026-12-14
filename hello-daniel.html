@@ -52,43 +52,116 @@
         decoding="async">
     </a>
     <ol class="sprog" id="sprog" aria-label="Story progress"></ol>
-    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">08</span></p>
+    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">09</span></p>
   </header>
 
   <main class="story" id="story">
     <div class="story__glow" aria-hidden="true"></div>
 
     <!-- ============ 1 · HELLO ============ -->
-    <section class="scene" id="hello" data-glow="50 50 .1">
+    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
       <div class="scene__inner">
+        <!-- ✎ their YouTube channel: profile picture, name, handle, numbers -->
+        <a class="chan" href="https://www.youtube.com/@David_Parrottino" target="_blank" rel="noopener"
+          data-in="pop" aria-label="David Parrottino on YouTube">
+          <img class="chan__pic" src="assets/clients/david-parrottino.jpg" alt="" width="160" height="160"
+            decoding="async" fetchpriority="high">
+          <span class="chan__id">
+            <b class="chan__name">David Parrottino</b>
+            <span class="chan__meta">@David_Parrottino &middot; 186 subscribers &middot; 68 videos</span>
+          </span>
+        </a>
+
         <h1 class="hello display">
           <span class="hello__line" data-draw="fill">Hello,</span>
           <!-- ✎ first name -->
           <span class="hello__line outline" data-draw="outline">Daniel.</span>
         </h1>
+
+        <!-- ✎ their latest uploads (YouTube ids) and the topics their channel is tagged with -->
+        <div class="shelf" data-in data-wait="300">
+          <p class="shelf__label">Latest on your channel</p>
+          <ul class="shelf__row">
+            <li><img src="https://i.ytimg.com/vi/yxfamcIIJIU/mqdefault.jpg" alt="" width="320" height="180" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/2vDEpVJbYic/mqdefault.jpg" alt="" width="320" height="180" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/-Jo0uyjRtsg/mqdefault.jpg" alt="" width="320" height="180" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/32nB0ruwhBA/mqdefault.jpg" alt="" width="320" height="180" decoding="async"></li>
+          </ul>
+          <ul class="shelf__tags">
+            <li>Meta Ads</li>
+            <li>Shopify</li>
+            <li>DTC Growth</li>
+            <li>ROAS</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 2 · THE VIDEO ============ -->
-    <section class="scene" id="video" data-glow="50 74 .16">
+    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
       <div class="scene__inner">
-        <h2 class="display s-lg" data-words>I saw your video.</h2>
+        <h2 class="display s-lg" data-words>We make videos for <span class="outline">Sam Piliero.</span></h2>
+        <p class="display s-md s-muted" data-words data-wait="200">He&rsquo;s in a similar niche.</p>
 
-        <!-- ✎ their video: YouTube id (link + thumbnail) and its title -->
-        <figure class="vcard" data-in="pop" data-wait="150">
-          <a class="vcard__media" href="https://www.youtube.com/watch?v=rBD9xJswb5k" target="_blank" rel="noopener"
-            aria-label="Watch the video on YouTube">
-            <img src="https://i.ytimg.com/vi/rBD9xJswb5k/maxresdefault.jpg" data-yt alt="" width="1280" height="720"
-              decoding="async" fetchpriority="high">
-            <span class="vcard__play" aria-hidden="true"></span>
-            <span class="vcard__seen" aria-hidden="true"><span></span></span>
+        <!-- ✎ the reference client: channel, profile picture, and the YouTube id of their latest upload.
+             The player only loads when clicked, and stops when the scene is left. -->
+        <figure class="vcard ref" data-in="pop" data-wait="150">
+          <a class="chan chan--sm" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener"
+            aria-label="Sam Piliero on YouTube">
+            <img class="chan__pic" src="assets/clients/sam-piliero.jpg" alt="" width="96" height="96" decoding="async">
+            <span class="chan__id">
+              <b class="chan__name">Sam Piliero</b>
+              <span class="chan__meta">@SamPiliero &middot; Latest upload</span>
+            </span>
           </a>
+          <button class="vcard__media yt-lite" type="button" data-yt-id="xKS7l2WTsl0"
+            aria-label="Play: 12 Years Of Brutal Facebook Ads Advice In 15 Minutes">
+            <img src="https://i.ytimg.com/vi/xKS7l2WTsl0/maxresdefault.jpg" alt="" width="1280" height="720"
+              decoding="async">
+            <span class="vcard__play" aria-hidden="true"></span>
+          </button>
           <figcaption class="vcard__cap">
-            <span class="vcard__title">How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</span>
-            <span class="vcard__meta"><span class="tick" aria-hidden="true">&#10003;</span> Watched all the way
-              through</span>
+            <span class="vcard__title">12 Years Of Brutal Facebook Ads Advice In 15 Minutes</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3 · THE RESEARCH ============ -->
+    <section class="scene scene--research" id="research" data-glow="50 50 .18">
+      <!-- ✎ the research behind the ideas: the best-performing videos in their niche
+           (from the Notion research page, ranked by views per day). They sit behind
+           the text and grow as the mouse comes near them. -->
+      <ul class="rwall" aria-hidden="true">
+          <li class="rtile" style="--x:17px;--y:-1px;--r:-4deg"><a href="https://www.youtube.com/watch?v=KcLi8kb8Idw" target="_blank" rel="noopener" tabindex="-1" title="3 Experts , 3 Ways to Scale Meta Ads (We Don&#x27;t Agree)"><img src="https://i.ytimg.com/vi/KcLi8kb8Idw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">8.1K views &middot; 2.7K/day</span></a></li>
+          <li class="rtile" style="--x:18px;--y:-13px;--r:-1deg"><a href="https://www.youtube.com/watch?v=zZvoYDiknkQ" target="_blank" rel="noopener" tabindex="-1" title="How to Test Meta Ads for Ecommerce (Andromeda 2.0)"><img src="https://i.ytimg.com/vi/zZvoYDiknkQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">325 views &middot; 325/day</span></a></li>
+          <li class="rtile" style="--x:-13px;--y:4px;--r:1deg"><a href="https://www.youtube.com/watch?v=xEWEZdfpjII" target="_blank" rel="noopener" tabindex="-1" title="How to Scale Meta Ads on a Low Budget (Andromeda)"><img src="https://i.ytimg.com/vi/xEWEZdfpjII/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">2K views &middot; 108/day</span></a></li>
+          <li class="rtile" style="--x:-12px;--y:4px;--r:-1deg"><a href="https://www.youtube.com/watch?v=sN0VXMpkGyQ" target="_blank" rel="noopener" tabindex="-1" title="The Best Meta Ads Campaign Structure for Ecommerce (Andromeda 2.0)"><img src="https://i.ytimg.com/vi/sN0VXMpkGyQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">6.7K views &middot; 449/day</span></a></li>
+          <li class="rtile" style="--x:-15px;--y:-12px;--r:-3deg"><a href="https://www.youtube.com/watch?v=yrVkUnVxcDE" target="_blank" rel="noopener" tabindex="-1" title="Facebook Ads Super Burst Just Launched!"><img src="https://i.ytimg.com/vi/yrVkUnVxcDE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">46.6K views &middot; 6.7K/day</span></a></li>
+          <li class="rtile" style="--x:-14px;--y:-7px;--r:-3deg"><a href="https://www.youtube.com/watch?v=w48REyaYIZg" target="_blank" rel="noopener" tabindex="-1" title="Give Me 15 Minutes and I&#x27;ll Make You Disgustingly Good at Meta Ads"><img src="https://i.ytimg.com/vi/w48REyaYIZg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">31.9K views &middot; 3.2K/day</span></a></li>
+          <li class="rtile" style="--x:5px;--y:-5px;--r:-1deg"><a href="https://www.youtube.com/watch?v=FOng8xo0u64" target="_blank" rel="noopener" tabindex="-1" title="My Meta Ads Strategy for Black Friday (copy &amp; scale)"><img src="https://i.ytimg.com/vi/FOng8xo0u64/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">6.4K views &middot; 207/day</span></a></li>
+          <li class="rtile" style="--x:17px;--y:13px;--r:-2deg"><a href="https://www.youtube.com/watch?v=7dd8uZEnpO4" target="_blank" rel="noopener" tabindex="-1" title="Copy this 3-Part Meta Ads Strategy, It&#x27;ll Blow Up your Business"><img src="https://i.ytimg.com/vi/7dd8uZEnpO4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">11.2K views &middot; 860/day</span></a></li>
+          <li class="rtile" style="--x:-15px;--y:-7px;--r:-4deg"><a href="https://www.youtube.com/watch?v=S7K_RybaTmw" target="_blank" rel="noopener" tabindex="-1" title="The REAL Secret to Winning with Meta Ads"><img src="https://i.ytimg.com/vi/S7K_RybaTmw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">16.4K views &middot; 1.3K/day</span></a></li>
+          <li class="rtile" style="--x:17px;--y:12px;--r:-2deg"><a href="https://www.youtube.com/watch?v=uYPL-L7h8XY" target="_blank" rel="noopener" tabindex="-1" title="Give Me 24 Minutes and I&#x27;ll Make you $1 Million with Meta Ads"><img src="https://i.ytimg.com/vi/uYPL-L7h8XY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">4.3K views &middot; 543/day</span></a></li>
+          <li class="rtile" style="--x:10px;--y:-5px;--r:-3deg"><a href="https://www.youtube.com/watch?v=FltoHqan_tI" target="_blank" rel="noopener" tabindex="-1" title="7 easy ways to break past scaling plateaus on meta ads"><img src="https://i.ytimg.com/vi/FltoHqan_tI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">1.4K views &middot; 85/day</span></a></li>
+          <li class="rtile" style="--x:16px;--y:-11px;--r:1deg"><a href="https://www.youtube.com/watch?v=QMM-0xZrz2Q" target="_blank" rel="noopener" tabindex="-1" title="The Guy Who Runs My Meta Ads: €2.5M Spent in 29 Days (Full Call)"><img src="https://i.ytimg.com/vi/QMM-0xZrz2Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">16.5K views &middot; 688/day</span></a></li>
+          <li class="rtile" style="--x:14px;--y:-8px;--r:-4deg"><a href="https://www.youtube.com/watch?v=UluhSbOzPVI" target="_blank" rel="noopener" tabindex="-1" title="How To Scale Meta Ads At Insane Profit Margins (Full 2027 Guide)"><img src="https://i.ytimg.com/vi/UluhSbOzPVI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">20.6K views &middot; 4.1K/day</span></a></li>
+          <li class="rtile" style="--x:-15px;--y:4px;--r:3deg"><a href="https://www.youtube.com/watch?v=4eTmzmDLkjA" target="_blank" rel="noopener" tabindex="-1" title="Breaking Facebook Ads News! HUGE Change!"><img src="https://i.ytimg.com/vi/4eTmzmDLkjA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">31.8K views &middot; 1.5K/day</span></a></li>
+          <li class="rtile" style="--x:-7px;--y:8px;--r:-1deg"><a href="https://www.youtube.com/watch?v=UtHMXkGbAMs" target="_blank" rel="noopener" tabindex="-1" title="How I Scale Facebook Ads to $100K/day on Black Friday"><img src="https://i.ytimg.com/vi/UtHMXkGbAMs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">1.9K views &middot; 130/day</span></a></li>
+          <li class="rtile" style="--x:15px;--y:1px;--r:2deg"><a href="https://www.youtube.com/watch?v=buYEtY0y8mU" target="_blank" rel="noopener" tabindex="-1" title="How I Made a Meta Ads Account Profitable with One CBO Campaign and How to Scale Further! - Part 3"><img src="https://i.ytimg.com/vi/buYEtY0y8mU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">468 views &middot; 94/day</span></a></li>
+          <li class="rtile" style="--x:2px;--y:-10px;--r:3deg"><a href="https://www.youtube.com/watch?v=pz2OpRD6X8c" target="_blank" rel="noopener" tabindex="-1" title="The New Era of Meta Has Just Begun (Andromeda 2.0)"><img src="https://i.ytimg.com/vi/pz2OpRD6X8c/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">28.8K views &middot; 9.6K/day</span></a></li>
+          <li class="rtile" style="--x:5px;--y:4px;--r:-4deg"><a href="https://www.youtube.com/watch?v=u57s5wmdl5s" target="_blank" rel="noopener" tabindex="-1" title="How to Scale Meta Ads on a Low Budget (Post-Andromeda)"><img src="https://i.ytimg.com/vi/u57s5wmdl5s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">102.4K views &middot; 5.1K/day</span></a></li>
+          <li class="rtile" style="--x:5px;--y:-11px;--r:-3deg"><a href="https://www.youtube.com/watch?v=wJTjW8DUj_8" target="_blank" rel="noopener" tabindex="-1" title="The BEST Facebook Ads Tutorial For Beginners in 2027"><img src="https://i.ytimg.com/vi/wJTjW8DUj_8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">434 views &middot; 434/day</span></a></li>
+          <li class="rtile" style="--x:0px;--y:-1px;--r:-2deg"><a href="https://www.youtube.com/watch?v=fjZP5WrV63A" target="_blank" rel="noopener" tabindex="-1" title="How to Scale Facebook Ads As Fast As Humanly Possible"><img src="https://i.ytimg.com/vi/fjZP5WrV63A/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">13.9K views &middot; 731/day</span></a></li>
+          <li class="rtile" style="--x:-13px;--y:-1px;--r:3deg"><a href="https://www.youtube.com/watch?v=lQFyWXxxTUU" target="_blank" rel="noopener" tabindex="-1" title="Scaling Meta Ads used to be hard until now..."><img src="https://i.ytimg.com/vi/lQFyWXxxTUU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">7.9K views &middot; 3.9K/day</span></a></li>
+          <li class="rtile" style="--x:13px;--y:7px;--r:3deg"><a href="https://www.youtube.com/watch?v=Yd75drklgsc" target="_blank" rel="noopener" tabindex="-1" title="Black Friday Ads Checklist 2026: 10 Checks Before You Scale Meta and Google Ads"><img src="https://i.ytimg.com/vi/Yd75drklgsc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">1.5K views &middot; 296/day</span></a></li>
+          <li class="rtile" style="--x:2px;--y:0px;--r:4deg"><a href="https://www.youtube.com/watch?v=aai-09t8bvg" target="_blank" rel="noopener" tabindex="-1" title="Your Meta Ads Starter Pack: 28 Winning Ads for 2027 (Full Free Course)"><img src="https://i.ytimg.com/vi/aai-09t8bvg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">3K views &middot; 274/day</span></a></li>
+          <li class="rtile" style="--x:18px;--y:-11px;--r:-1deg"><a href="https://www.youtube.com/watch?v=2oOLkRmM0ic" target="_blank" rel="noopener" tabindex="-1" title="How to Structure Meta Ads After Andromeda 2.0 (The Full System)"><img src="https://i.ytimg.com/vi/2oOLkRmM0ic/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="rtile__v">11.6K views &middot; 1.7K/day</span></a></li>
+      </ul>
+
+      <div class="scene__inner rtext">
+        <h2 class="display s-lg" data-words>We did research to find the <span class="outline">mathematically best</span> performing ideas in your niche.</h2>
+        <p class="rtext__note" data-in data-wait="300">50 &ldquo;scaling Meta ads&rdquo; videos from this month, ranked by views per day.</p>
       </div>
     </section>
 
@@ -281,6 +354,70 @@
       </svg></span>
   </button>
 
+  <script>
+    // Click-to-play YouTube: swap the thumbnail for the player, and take the
+    // player out again when its scene is left so it stops playing.
+    (function () {
+      document.querySelectorAll('.yt-lite').forEach(function (btn) {
+        var thumb = btn.innerHTML;
+        var scene = btn.closest('.scene');
+        btn.addEventListener('click', function () {
+          if (btn.querySelector('iframe')) return;
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt-id') + '?autoplay=1&rel=0&playsinline=1';
+          f.title = btn.getAttribute('aria-label');
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          btn.innerHTML = '';
+          btn.appendChild(f);
+          btn.classList.add('is-playing');
+        });
+        if (!scene) return;
+        new MutationObserver(function () {
+          if (!scene.classList.contains('is-active') && btn.classList.contains('is-playing')) {
+            btn.innerHTML = thumb;
+            btn.classList.remove('is-playing');
+          }
+        }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+      });
+    })();
+
+    // Research wall: videos grow as the mouse comes near them, like a dock.
+    (function () {
+      var wall = document.querySelector('.rwall');
+      if (!wall || !window.matchMedia('(hover: hover)').matches) return;
+      var scene = wall.closest('.scene');
+      var tiles = Array.prototype.slice.call(wall.querySelectorAll('.rtile'));
+      var R = 300;        // how far (px) from the mouse a video starts to grow
+      var GROW = 1.1;     // extra size of the video right under the mouse
+      var raf = 0, mx = 0, my = 0;
+
+      function update() {
+        raf = 0;
+        tiles.forEach(function (t) {
+          var r = t.getBoundingClientRect(); // the <li> is never transformed, so this stays put
+          var d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
+          var k = Math.max(0, 1 - d / R);
+          k = k * k;
+          t.style.setProperty('--s', (1 + GROW * k).toFixed(3));
+          t.style.setProperty('--o', (.3 + .7 * k).toFixed(3));
+          t.style.zIndex = k > 0 ? Math.round(k * 100) + 1 : '';
+        });
+      }
+      function reset() {
+        tiles.forEach(function (t) {
+          t.style.removeProperty('--s');
+          t.style.removeProperty('--o');
+          t.style.zIndex = '';
+        });
+      }
+      scene.addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(update);
+      });
+      scene.addEventListener('pointerleave', reset);
+    })();
+  </script>
   <script src="story.js"></script>
 </body>
 
