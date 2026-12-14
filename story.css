@@ -246,10 +246,69 @@
   width: min(620px, 100%, max(260px, calc((100svh - 500px) * 1.7778)));
 }
 
-.ref .chan {
+/* the caption under the player, laid out like a video on YouTube */
+.ytc__len {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .8);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ytc__row {
   display: flex;
-  width: max-content;
-  max-width: 100%;
+  gap: 12px;
+  padding: 14px 2px 0;
+  text-align: left;
+}
+
+.ytc__pic {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.ytc__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ytc__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ytc__title {
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.ytc__chan,
+.ytc__meta {
+  color: var(--dim);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.ytc__chan {
+  margin-top: 4px;
+  text-decoration: none;
+}
+
+.ytc__chan:hover {
+  color: var(--text);
 }
 
 button.vcard__media {

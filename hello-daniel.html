@@ -82,25 +82,27 @@
         <!-- ✎ their niche -->
         <h2 class="display s-lg" data-words>Videos we made in the <span class="outline">Meta ads niche.</span></h2>
 
-        <!-- ✎ the reference client: channel, profile picture, and the YouTube id of their latest upload.
+        <!-- ✎ the reference client: a video of theirs (YouTube id), its title, views and age, and their profile picture.
              The player only loads when clicked, and stops when the scene is left. -->
         <figure class="vcard ref" data-in="pop" data-wait="150">
-          <a class="chan chan--sm" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener"
-            aria-label="Sam Piliero on YouTube">
-            <img class="chan__pic" src="assets/clients/sam-piliero.jpg" alt="" width="96" height="96" decoding="async">
-            <span class="chan__id">
-              <b class="chan__name">Sam Piliero</b>
-              <span class="chan__meta">@SamPiliero &middot; Latest upload</span>
-            </span>
-          </a>
           <button class="vcard__media yt-lite" type="button" data-yt-id="xKS7l2WTsl0"
             aria-label="Play: 12 Years Of Brutal Facebook Ads Advice In 15 Minutes">
             <img src="https://i.ytimg.com/vi/xKS7l2WTsl0/maxresdefault.jpg" alt="" width="1280" height="720"
               decoding="async">
             <span class="vcard__play" aria-hidden="true"></span>
+            <span class="ytc__len">15:39</span>
           </button>
-          <figcaption class="vcard__cap">
-            <span class="vcard__title">12 Years Of Brutal Facebook Ads Advice In 15 Minutes</span>
+          <!-- laid out like a video on YouTube: avatar, title, channel, views · age -->
+          <figcaption class="ytc__row">
+            <a class="ytc__pic" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener"
+              aria-label="Sam Piliero on YouTube">
+              <img src="assets/clients/sam-piliero.jpg" alt="" width="96" height="96" decoding="async">
+            </a>
+            <span class="ytc__body">
+              <span class="ytc__title">12 Years Of Brutal Facebook Ads Advice In 15 Minutes</span>
+              <a class="ytc__chan" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener">Sam Piliero</a>
+              <span class="ytc__meta">5.7K views &middot; 1 week ago</span>
+            </span>
           </figcaption>
         </figure>
       </div>
