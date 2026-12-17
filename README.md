@@ -16,6 +16,10 @@ The site is plain HTML, CSS and JavaScript. No framework, no build step, no depe
 | `video-ideas-david-parrottino.html` | Client-specific page: top 3 video ideas for David Parrottino. Not linked from the site and marked `noindex`; share the URL directly. Styled by `ideas.css`. |
 | `hello-daniel.html` | Client story page (draft): a personal note told one full-screen scene at a time ("Hello, Daniel." → "I saw your video" → … → book a call). Not linked from the site and marked `noindex`. For a new client, copy it to `hello-<firstname>.html` and change everything marked ✎. Runs on `story.css` and `story.js`; the markup conventions (`data-in`, `data-words`, `data-draw`, `data-wait`, …) are explained at the top of `story.js`. Add `#<scene-id>` to the URL to open a given scene. |
 | `sms.js` | The SMS opt-in form. It posts to the URL in the form's `data-endpoint` attribute (empty = sends nothing). |
+| `robots.txt` | Tells AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot…) and SEO scrapers to stay out. Google, Bing and link-preview bots stay allowed. |
+| `vercel.json` | Vercel firewall rule: refuses (403) requests whose user-agent is a known AI crawler, for bots that ignore `robots.txt`. `robots.txt` itself stays reachable. Keep its bot list in step with `robots.txt`. |
+
+**Analytics:** every page loads Vercel Web Analytics (the two `<script>` lines at the end of `<head>`). It is cookie-free and counts visitors per page. Turn it on in the Vercel project's **Analytics** tab; it only works on the deployed site, so locally the script 404s and that's harmless. Add the same two lines to any new page.
 
 ## Run it locally
 
