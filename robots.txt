@@ -1,0 +1,64 @@
+# robots.txt for c-and-i-media.com
+#
+# AI crawlers and SEO scrapers: no access to any page.
+# Search engines (Google, Bing, DuckDuckGo...) stay allowed so the site still shows up in search.
+# Well-behaved bots obey this file. Bots that ignore it are refused by the firewall rule in vercel.json.
+
+# --- AI model training & AI search ---
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Google-CloudVertexBot
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: TikTokSpider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: Timpibot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: webzio-extended
+User-agent: PanguBot
+User-agent: Kangaroo Bot
+User-agent: iaskspider
+User-agent: ICC-Crawler
+User-agent: VelenPublicWebCrawler
+User-agent: FriendlyCrawler
+User-agent: Scrapy
+# --- SEO / backlink scrapers ---
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: serpstatbot
+User-agent: Barkrowler
+User-agent: MegaIndex
+Disallow: /
+
+# --- Everyone else (normal search engines, link previews in Slack/iMessage/WhatsApp/LinkedIn) ---
+User-agent: *
+Allow: /

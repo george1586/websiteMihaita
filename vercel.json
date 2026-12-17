@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "^/(?!robots\\.txt$).*",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|anthropic-ai|GoogleOther|Google-CloudVertexBot|PerplexityBot|Perplexity-User|CCBot|Bytespider|TikTokSpider|Amazonbot|meta-externalagent|meta-externalfetcher|FacebookBot|cohere-ai|cohere-training-data-crawler|MistralAI-User|DuckAssistBot|YouBot|AI2Bot|Ai2Bot|Diffbot|ImagesiftBot|img2dataset|Timpibot|omgili|webzio-extended|PanguBot|Kangaroo Bot|iaskspider|ICC-Crawler|VelenPublicWebCrawler|FriendlyCrawler|Scrapy).*"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/relay/static/(.*)$",
+      "dest": "https://eu-assets.i.posthog.com/static/$1"
+    },
+    {
+      "src": "^/relay/array/(.*)$",
+      "dest": "https://eu-assets.i.posthog.com/array/$1"
+    },
+    {
+      "src": "^/relay/(.*)$",
+      "dest": "https://eu.i.posthog.com/$1"
+    }
+  ]
+}
