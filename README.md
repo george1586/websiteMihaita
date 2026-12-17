@@ -15,6 +15,7 @@ The site is plain HTML, CSS and JavaScript. No framework, no build step, no depe
 | `privacy-policy.html`, `terms.html`, `sms-opt-in.html` | Legal pages, linked from the "Legal" column in every footer. They share `legal.css`. |
 | `video-ideas-david-parrottino.html` | Client-specific page: top 3 video ideas for David Parrottino. Not linked from the site and marked `noindex`; share the URL directly. Styled by `ideas.css`. |
 | `hello-daniel.html` | Client story page (draft): a personal note told one full-screen scene at a time ("Hello, Daniel." → "I saw your video" → … → book a call). Not linked from the site and marked `noindex`. For a new client, copy it to `hello-<firstname>.html` and change everything marked ✎. Runs on `story.css` and `story.js`; the markup conventions (`data-in`, `data-words`, `data-draw`, `data-wait`, …) are explained at the top of `story.js`. Add `#<scene-id>` to the URL to open a given scene. |
+| `hello-adam.html` | Client story page for Adam Saltarelli (Local SEO niche), built from `hello-daniel.html`. Research data in `assets/clients/adam-outliers.js` (513 videos from 11 local SEO channels, titles only). Not linked from the site and marked `noindex`. |
 | `sms.js` | The SMS opt-in form. It posts to the URL in the form's `data-endpoint` attribute (empty = sends nothing). |
 
 ## Run it locally

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  CLIENT STORY PAGE: a short personal note, one scene per screen.
+
+  For a new client, copy this file to hello-<firstname>.html and change
+  everything marked ✎ (the name, their video, the notes, the titles and the
+  ideas). The YouTube id appears in three places: the link and the two
+  thumbnail rows. How the animation is driven (data-in, data-words,
+  data-draw, data-wait…) is explained at the top of story.js.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ✎ first name -->
+  <title>Hello, Adam — C&amp;I Media</title>
+  <meta name="description" content="A short note from C&amp;I Media about your latest video, and what we would do with the next one.">
+  <!-- Made for one person: keep it out of search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Link preview when the URL is sent by text or DM. ✎ first name -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hello, Adam.">
+  <meta property="og:description" content="I saw your video. Here is what we would do with the next one.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/trusted/favicon.png">
+  <link rel="apple-touch-icon" href="assets/trusted/favlogo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('js', 'story-on');
+    // Safety net: if story.js never runs, show the plain scrolling page instead.
+    setTimeout(function () {
+      if (!window.storyReady) document.documentElement.classList.remove('story-on');
+    }, 4000);
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="story.css">
+</head>
+
+<body class="story-page">
+
+  <header class="sbar" id="sbar">
+    <a class="brand" href="index.html" aria-label="C&amp;I Media home">
+      <img class="brand__logo" src="assets/trusted/logo.png" alt="C&amp;I Media" width="30" height="30"
+        decoding="async">
+    </a>
+    <ol class="sprog" id="sprog" aria-label="Story progress"></ol>
+    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">10</span></p>
+  </header>
+
+  <main class="story" id="story">
+    <div class="story__glow" aria-hidden="true"></div>
+
+    <!-- ============ 1 · HELLO ============ -->
+    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
+      <div class="scene__inner">
+        <!-- ✎ their YouTube profile picture -->
+        <a class="hello__pic" href="https://www.youtube.com/@SaltarelliWebStudio" target="_blank" rel="noopener"
+          data-in="pop" aria-label="Adam Saltarelli on YouTube">
+          <img src="assets/clients/adam.jpg" alt="" width="320" height="320" decoding="async"
+            fetchpriority="high">
+        </a>
+
+        <!-- ✎ the name's colors, picked from their profile picture (here: the violet glow behind them) -->
+        <h1 class="hello display" style="--name-ink: #DCD0FF; --name-line: #9A7BFF;">
+          <span class="hello__line" data-draw="fill">Hello,</span>
+          <!-- ✎ first name -->
+          <span class="hello__line outline" data-draw="outline">Adam.</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
+      <div class="scene__inner">
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
+
+        <!-- ✎ the reference client: a video of theirs (YouTube id), its title, views and age, and their profile picture.
+             The player only loads when clicked, and stops when the scene is left. -->
+        <figure class="vcard ref" data-in="pop" data-wait="150">
+          <button class="vcard__media yt-lite" type="button" data-yt-id="xKS7l2WTsl0"
+            aria-label="Play: 12 Years Of Brutal Facebook Ads Advice In 15 Minutes">
+            <img src="https://i.ytimg.com/vi/xKS7l2WTsl0/maxresdefault.jpg" alt="" width="1280" height="720"
+              decoding="async">
+            <span class="vcard__play" aria-hidden="true"></span>
+            <span class="ytc__len">15:39</span>
+          </button>
+          <!-- laid out like a video on YouTube: avatar, title, channel, views · age -->
+          <figcaption class="ytc__row">
+            <a class="ytc__pic" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener"
+              aria-label="Sam Piliero on YouTube">
+              <img src="assets/clients/sam-piliero.jpg" alt="" width="96" height="96" decoding="async">
+            </a>
+            <span class="ytc__body">
+              <span class="ytc__title">12 Years Of Brutal Facebook Ads Advice In 15 Minutes</span>
+              <a class="ytc__chan" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener">Sam Piliero</a>
+              <span class="ytc__meta">5.7K views &middot; 1 week ago</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3 · THE RESEARCH ============ -->
+    <section class="scene scene--research" id="research" data-glow="50 50 .18">
+      <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
+           loaded from assets/clients/adam-outliers.js (one row per video). They sit
+           behind the text, grow as the mouse comes near, and show their outlier
+           score when hovered. -->
+      <ul class="rwall" aria-hidden="true"></ul>
+      <div class="rtip" id="rtip" aria-hidden="true"></div>
+
+      <div class="scene__inner rtext">
+        <h2 class="display s-lg" data-words>We did research to find the mathematically best performing ideas in your niche.</h2>
+      </div>
+    </section>
+
+    <!-- ============ 4 · HOW WE SCORE AN IDEA ============ -->
+    <section class="scene" id="method" data-glow="50 30 .14">
+      <div class="scene__inner scene__inner--wide">
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>We scored over 500 videos in the Local SEO niche.</h2>
+
+        <!-- the formula: performance × audience = true outlier -->
+        <div class="formula">
+          <div class="fpart" data-in="pop">
+            <h3 class="fpart__t">Performance</h3>
+            <p class="fpart__p">Views compared to the channel&rsquo;s average.</p>
+          </div>
+          <span class="fop" aria-hidden="true" data-in>&times;</span>
+          <div class="fpart" data-in="pop">
+            <h3 class="fpart__t">Audience</h3>
+            <p class="fpart__p">How qualified the viewers are. Freelancers learning to sell SEO count for less, local business owners count for more.</p>
+            <div class="fscale" aria-label="Audience multiplier from 0.5 to 1.5">
+              <span>0.5&times; <small>SEO freelancers</small></span>
+              <span class="fscale__bar"></span>
+              <span>1.5&times; <small>$1M+ trade businesses</small></span>
+            </div>
+          </div>
+          <span class="fop" aria-hidden="true" data-in>=</span>
+          <div class="fpart fpart--out" data-in="pop">
+            <h3 class="fpart__t">True outlier</h3>
+            <p class="fpart__p">Ideas that pulled big views <em>and</em> the people who can actually become your clients.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5 · A PRACTICAL EXAMPLE ============ -->
+    <section class="scene" id="example" data-glow="80 50 .14">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>For example.</h2>
+
+        <!-- ✎ two real videos from the outlier sheet where the audience multiplier flips the ranking.
+             (A small length multiplier is part of the score too; it's shown as "length".) -->
+        <div class="exrows">
+          <div class="exrow" data-in>
+            <img class="exrow__img" src="https://i.ytimg.com/vi/cyTYOWnpg-M/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+            <div class="exrow__body">
+              <p class="exrow__title">GMB SEO Course 2025 | Learn Google Business Profile SEO and Earn Online</p>
+              <p class="exrow__math"><b>21.1&times;</b> views <span>&times; 0.5 audience <small>(freelancers learning SEO)</small> &times; 1.09 length</span></p>
+            </div>
+            <span class="exrow__x"><span data-count="11.5">11.5</span>&times;</span>
+          </div>
+          <div class="exrow exrow--win" data-in="pop" data-wait="900">
+            <img class="exrow__img" src="https://i.ytimg.com/vi/k-ZQYq4MW0E/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+            <div class="exrow__body">
+              <p class="exrow__title">Will Google&rsquo;s New Rules End Most Businesses?</p>
+              <p class="exrow__math"><b>11.9&times;</b> views <span>&times; 1.2 audience <small>(local business owners)</small> &times; 1.16 length</span></p>
+            </div>
+            <span class="exrow__x"><span data-count="16.6">16.6</span>&times;</span>
+          </div>
+        </div>
+        <p class="exnote" data-in data-wait="300">Fewer views, <b>better idea</b>: the second one was watched by the people who hire you.</p>
+      </div>
+    </section>
+
+    <!-- ============ 6 · THE TOP 5 OUTLIERS ============ -->
+    <section class="scene" id="outlier" data-glow="50 60 .2">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>The top 5 <span class="outline">outliers.</span></h2>
+
+        <!-- ✎ the top 5 rows of the outlier sheet: #1 plays here, the rest link to YouTube -->
+        <div class="top5">
+          <figure class="vcard top" data-in="pop" data-wait="150">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="6fQnw39Lgg4"
+              aria-label="Play: Google Trends Just Got Dangerous for Local SEO — Here’s How I’d Use It">
+              <img src="https://i.ytimg.com/vi/6fQnw39Lgg4/maxresdefault.jpg" data-yt alt="" width="1280" height="720"
+                decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="top__badge">#1 &middot; 19.79&times;</span>
+            </button>
+            <figcaption class="vcard__cap">
+              <span class="vcard__title">Google Trends Just Got Dangerous for Local SEO &mdash; Here&rsquo;s How I&rsquo;d Use It</span>
+              <span class="topmath"><b>17.3&times;</b> views &times; <b>1.1</b> audience &times; <b>1.04</b> length <span class="topmath__eq">= <b class="topmath__x">19.79&times;</b></span></span>
+            </figcaption>
+          </figure>
+
+          <ol class="olist">
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=0QZ4riX_GVs" target="_blank" rel="noopener">
+                <span class="orow__n">02</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/0QZ4riX_GVs/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">Spy Your Competitor&rsquo;s Google Categories Before You Touch Yours</span>
+                  <span class="topmath orow__math"><b>13.3&times;</b> views &times; <b>1.2</b> audience &times; <b>1.11</b> length <span class="topmath__eq">= <b class="topmath__x">17.72&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=KUeW3zzF49A" target="_blank" rel="noopener">
+                <span class="orow__n">03</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/KUeW3zzF49A/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">Claude&rsquo;s Watermarks Just Broke SEO</span>
+                  <span class="topmath orow__math"><b>25.1&times;</b> views &times; <b>0.7</b> audience &times; <b>0.97</b> length <span class="topmath__eq">= <b class="topmath__x">17.04&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=k-ZQYq4MW0E" target="_blank" rel="noopener">
+                <span class="orow__n">04</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/k-ZQYq4MW0E/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">Will Google&rsquo;s New Rules End Most Businesses?</span>
+                  <span class="topmath orow__math"><b>11.9&times;</b> views &times; <b>1.2</b> audience &times; <b>1.16</b> length <span class="topmath__eq">= <b class="topmath__x">16.56&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=t8S-CTZxDe4" target="_blank" rel="noopener">
+                <span class="orow__n">05</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/t8S-CTZxDe4/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">How to Use Your NEW (Google Business Home) to Outrank 99% of Local Businesses on Google And ChatGPT</span>
+                  <span class="topmath orow__math"><b>9.5&times;</b> views &times; <b>1.2</b> audience &times; <b>1.13</b> length <span class="topmath__eq">= <b class="topmath__x">12.88&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7 · IDEAS ============ -->
+    <section class="scene" id="ideas" data-glow="50 20 .12">
+      <div class="scene__inner scene__inner--wide">
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>The 3 best proven concepts <span class="outline">in the Local SEO niche.</span></h2>
+
+        <!-- ✎ the ideas, and the outlier score of the video each one is based on -->
+        <ol class="ilist">
+          <li class="irow" data-in>
+            <span class="irow__n">01</span>
+            <span class="irow__t">Google Trends Shows When Your Town Needs an Electrician</span>
+            <span class="irow__x"><span data-count="19.8">19.8</span>x</span>
+          </li>
+          <li class="irow" data-in>
+            <span class="irow__n">02</span>
+            <span class="irow__t">Copy the Google Categories of the Business Beating You on Maps</span>
+            <span class="irow__x"><span data-count="17.7">17.7</span>x</span>
+          </li>
+          <li class="irow" data-in>
+            <span class="irow__n">03</span>
+            <span class="irow__t">Google&rsquo;s New Rules Could Hide Your Business (Fix This First)</span>
+            <span class="irow__x"><span data-count="16.6">16.6</span>x</span>
+          </li>
+        </ol>
+        <p class="inote" data-in><b>Outlier score</b> (the red number): how the video behind each idea did compared to its channel&rsquo;s other videos.</p>
+      </div>
+    </section>
+
+    <!-- ============ 8 · THE WORDS THAT WIN ============ -->
+    <section class="scene" id="words" data-glow="70 30 .16">
+      <div class="scene__inner scene__inner--wide">
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>Phrases in the best performing titles</h2>
+
+        <!-- ✎ words and phrases from the titles of all the scored videos (assets/clients/*-outliers.js),
+             ranked by the median outlier score of the videos that use them. Each one is used by
+             at least 4 videos from at least 3 different channels. The title is the best video using it. -->
+        <ol class="wlist">
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;99%&rdquo;</span>
+            <span class="wrow__x"><span data-count="5.0">5.0</span>x</span>
+            <span class="wrow__m">How to Use Your NEW (Google Business Home) to Outrank 99%&hellip;</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Google Business Profiles&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.9">2.9</span>x</span>
+            <span class="wrow__m">Google Business Profiles Secret Beta Update</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;#1 on Google&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.9">2.9</span>x</span>
+            <span class="wrow__m">Can A Service Area Business Rank #1 On Google?</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Roofing&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.0">2.0</span>x</span>
+            <span class="wrow__m">How to Identify Your Ideal Roofing Customers</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Local businesses&rdquo;</span>
+            <span class="wrow__x"><span data-count="1.9">1.9</span>x</span>
+            <span class="wrow__m">Outrank 99% of Local Businesses on Google And ChatGPT</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Secrets&rdquo;</span>
+            <span class="wrow__x"><span data-count="1.7">1.7</span>x</span>
+            <span class="wrow__m">6 Crazy Google Business Profile Secrets Almost Nobody Knows</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Steal&rdquo;</span>
+            <span class="wrow__x"><span data-count="1.7">1.7</span>x</span>
+            <span class="wrow__m">How To Steal Your Competitors&rsquo; Bad Reviews Legally</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Plan&rdquo;</span>
+            <span class="wrow__x"><span data-count="1.7">1.7</span>x</span>
+            <span class="wrow__m">Your 2027 Contractor Marketing Plan (How To Get Ready)</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 9 · THE OFFER + THE WHOLE PROCESS ============ -->
+    <section class="scene" id="offer" data-glow="20 40 .16">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>choosing the idea is only 15% of the process</h2>
+
+        <!-- the whole process; only "Ideating" is what this page has covered -->
+        <ol class="flow" aria-label="Our process">
+          <li class="fstep fstep--done" data-in="pop" data-step="110">
+            <span class="fstep__dot"><span class="tick" aria-hidden="true">&#10003;</span></span>
+            <span class="fstep__n">01</span>
+            <b class="fstep__t">Ideating</b>
+            <span class="fstep__who">What you just saw</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">02</span>
+            <b class="fstep__t">Scripting</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep fstep--you" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">03</span>
+            <b class="fstep__t">Recording</b>
+            <span class="fstep__who">You, 1&ndash;2 hrs/week</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">04</span>
+            <b class="fstep__t">Editing</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">05</span>
+            <b class="fstep__t">Thumbnails</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">06</span>
+            <b class="fstep__t">SEO</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 10 · NEXT STEP ============ -->
+    <section class="scene scene--cta" id="next" data-glow="50 58 .22">
+      <div class="scene__inner">
+        <h2 class="display s-md" data-words>Book a call with me, and we&rsquo;ll make a video <span class="outline">free of charge.</span></h2>
+        <!-- the VSL: same Wistia media as the home page -->
+        <figure class="vsl vsl--end" data-in="pop" data-wait="150">
+          <div class="vsl__frame">
+            <wistia-player media-id="msg6pk9q2r" aspect="1.7777777777777777"></wistia-player>
+          </div>
+        </figure>
+        <div class="cta" data-in data-wait="300">
+          <a class="btn btn--accent btn--lg" href="book.html">Book a call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="snext" id="snext" type="button">
+    <span class="snext__label">Scroll to continue</span>
+    <span class="snext__chev" aria-hidden="true"><svg viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
+      </svg></span>
+  </button>
+
+  <!-- ✎ the research data for page 3 -->
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://fast.wistia.com/embed/msg6pk9q2r.js" async type="module"></script>
+  <script src="assets/clients/adam-outliers.js"></script>
+  <script>
+    // Click-to-play YouTube: swap the thumbnail for the player, and take the
+    // player out again when its scene is left so it stops playing.
+    (function () {
+      document.querySelectorAll('.yt-lite').forEach(function (btn) {
+        var thumb = btn.innerHTML;
+        var scene = btn.closest('.scene');
+        btn.addEventListener('click', function () {
+          if (btn.querySelector('iframe')) return;
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt-id') + '?autoplay=1&rel=0&playsinline=1';
+          f.title = btn.getAttribute('aria-label');
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          btn.innerHTML = '';
+          btn.appendChild(f);
+          btn.classList.add('is-playing');
+        });
+        if (!scene) return;
+        new MutationObserver(function () {
+          if (!scene.classList.contains('is-active') && btn.classList.contains('is-playing')) {
+            btn.innerHTML = thumb;
+            btn.classList.remove('is-playing');
+          }
+        }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+      });
+    })();
+
+    // VSL: pause it when its scene is left.
+    (function () {
+      var p = document.querySelector('.vsl--end wistia-player');
+      var scene = p && p.closest('.scene');
+      if (!scene) return;
+      new MutationObserver(function () {
+        if (!scene.classList.contains('is-active') && typeof p.pause === 'function') p.pause();
+      }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+    })();
+
+    // Research wall: every scored video, from window.RESEARCH. Videos grow as
+    // the mouse comes near them, like a dock, and the one under the mouse shows
+    // its outlier score in a card that follows the cursor.
+    (function () {
+      var wall = document.querySelector('.rwall');
+      var data = window.RESEARCH;
+      if (!wall || !data || !data.length) return;
+      var scene = wall.closest('.scene');
+      var tip = document.getElementById('rtip');
+      var count = scene.querySelector('.rcount');
+      if (count) count.textContent = data.length;
+
+      var esc = function (t) {
+        return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+      };
+      var fmt = function (n) { return n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n); };
+      var x2 = function (n) { return (+n).toFixed(2).replace(/0$/, '').replace(/\.0$/, ''); };
+
+      // Shuffle a copy so the wall mixes strong and weak videos (rank is kept).
+      var order = data.map(function (row, i) { return i; });
+      var seed = 7;
+      for (var i = order.length - 1; i > 0; i--) {
+        seed = (seed * 9301 + 49297) % 233280;
+        var j = Math.floor(seed / 233280 * (i + 1));
+        var t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      var html = '';
+      order.forEach(function (i) {
+        var r = data[i];
+        var top = r[3] >= 10 ? ' rtile--hot' : '';
+        html += '<li class="rtile' + top + '" data-i="' + i + '"><a href="https://www.youtube.com/watch?v=' + r[0] +
+          '" target="_blank" rel="noopener" tabindex="-1"><img src="https://i.ytimg.com/vi/' + r[0] +
+          '/default.jpg" alt="" width="120" height="90" decoding="async"></a></li>';
+      });
+      wall.innerHTML = html;
+
+      // Fit the grid to the screen: as many 16:9 tiles as there are videos.
+      function layout() {
+        var w = wall.clientWidth, h = wall.clientHeight;
+        var cols = Math.max(4, Math.round(Math.sqrt(data.length * (w / h) * (9 / 16))));
+        wall.style.setProperty('--cols', cols);
+        wall.style.setProperty('--rows', Math.ceil(data.length / cols));
+        centers = null;
+      }
+      var tiles = Array.prototype.slice.call(wall.children);
+      var centers = null;
+      function measure() {
+        centers = tiles.map(function (t) {
+          var r = t.getBoundingClientRect(); // the <li> is never transformed, so this stays put
+          return [r.left + r.width / 2, r.top + r.height / 2];
+        });
+      }
+      layout();
+      window.addEventListener('resize', layout);
+      new MutationObserver(function () { centers = null; if (scene.classList.contains('is-active')) layout(); })
+        .observe(scene, { attributes: true, attributeFilter: ['class'] });
+
+      // The outlier card for one video
+      function showTip(li, x, y) {
+        var r = data[+li.getAttribute('data-i')];
+        tip.innerHTML =
+          '<img src="https://i.ytimg.com/vi/' + r[0] + '/mqdefault.jpg" alt="" width="320" height="180">' +
+          '<div class="rtip__body">' +
+          '<p class="rtip__rank">#' + (+li.getAttribute('data-i') + 1) + ' of ' + data.length + '</p>' +
+          '<p class="rtip__title">' + esc(r[1]) + '</p>' +
+          '<p class="rtip__meta">' + esc(r[2]) + ' &middot; ' + fmt(r[7]) + ' views</p>' +
+          '<p class="rtip__x">' + x2(r[3]) + '&times; <small>true outlier</small></p>' +
+          '<p class="rtip__math"><b>' + x2(r[4]) + '&times;</b> views vs latest uploads &times; <b>' + x2(r[5]) +
+          '</b> audience &times; <b>' + x2(r[6]) + '</b> length</p></div>';
+        tip.classList.add('is-on');
+        placeTip(x, y);
+      }
+      function placeTip(x, y) {
+        var w = tip.offsetWidth, h = tip.offsetHeight, pad = 18;
+        var left = x + pad + w > innerWidth ? x - pad - w : x + pad;
+        var top = Math.min(Math.max(8, y - h / 2), innerHeight - h - 8);
+        tip.style.transform = 'translate(' + Math.max(8, left) + 'px,' + top + 'px)';
+      }
+      var current = null;
+      wall.addEventListener('pointerover', function (e) {
+        var li = e.target.closest('.rtile');
+        if (!li || li === current) return;
+        current = li;
+        showTip(li, e.clientX, e.clientY);
+      });
+      wall.addEventListener('pointerleave', function () { current = null; tip.classList.remove('is-on'); });
+
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      var R = 170, GROW = 2.2, raf = 0, mx = 0, my = 0;
+      function update() {
+        raf = 0;
+        if (!centers) measure();
+        tiles.forEach(function (t, i) {
+          var d = Math.hypot(centers[i][0] - mx, centers[i][1] - my);
+          var k = Math.max(0, 1 - d / R);
+          k = k * k;
+          if (!k && !t.style.zIndex) return;
+          t.style.setProperty('--s', (1 + GROW * k).toFixed(3));
+          t.style.setProperty('--o', (.3 + .7 * k).toFixed(3));
+          t.style.zIndex = k > 0 ? Math.round(k * 100) + 1 : '';
+        });
+        if (current) placeTip(mx, my);
+      }
+      scene.addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(update);
+      });
+      scene.addEventListener('pointerleave', function () {
+        tiles.forEach(function (t) {
+          t.style.removeProperty('--s');
+          t.style.removeProperty('--o');
+          t.style.zIndex = '';
+        });
+        current = null;
+        tip.classList.remove('is-on');
+      });
+    })();
+  </script>
+  <script src="story.js"></script>
+</body>
+
+</html>
