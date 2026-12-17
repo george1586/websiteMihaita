@@ -175,16 +175,9 @@ section {
   color: var(--accent);
 }
 
-/* Outlined emphasis: the one display flourish on the page. */
+/* Emphasis: the one display flourish on the page, in solid accent. */
 .outline {
   color: var(--accent);
-}
-
-@supports (-webkit-text-stroke: 1px #000) {
-  .outline {
-    color: transparent;
-    -webkit-text-stroke: clamp(1px, .022em, 2.2px) var(--accent);
-  }
 }
 
 .kicker {
@@ -1270,8 +1263,7 @@ section {
   font-size: clamp(1.3rem, 2.2vw, 1.8rem);
   line-height: 1;
   letter-spacing: .02em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--dim);
+  color: var(--dim);
 }
 
 .yt--you .yt__avatar {
