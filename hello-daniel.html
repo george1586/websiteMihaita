@@ -55,16 +55,24 @@
         decoding="async">
     </a>
     <ol class="sprog" id="sprog" aria-label="Story progress"></ol>
-    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">08</span></p>
+    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">10</span></p>
   </header>
 
   <main class="story" id="story">
     <div class="story__glow" aria-hidden="true"></div>
 
     <!-- ============ 1 · HELLO ============ -->
-    <section class="scene" id="hello" data-glow="50 50 .1">
+    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
       <div class="scene__inner">
-        <h1 class="hello display">
+        <!-- ✎ their YouTube profile picture -->
+        <a class="hello__pic" href="https://www.youtube.com/@David_Parrottino" target="_blank" rel="noopener"
+          data-in="pop" aria-label="David Parrottino on YouTube">
+          <img src="assets/clients/david-parrottino.jpg" alt="" width="320" height="320" decoding="async"
+            fetchpriority="high">
+        </a>
+
+        <!-- ✎ the name's colors, picked from their profile picture (here: the sunset behind them) -->
+        <h1 class="hello display" style="--name-ink: #F2DBAF; --name-line: #E8B87A;">
           <span class="hello__line" data-draw="fill">Hello,</span>
           <!-- ✎ first name -->
           <span class="hello__line outline" data-draw="outline">Daniel.</span>
@@ -72,97 +80,184 @@
       </div>
     </section>
 
-    <!-- ============ 2 · THE VIDEO ============ -->
-    <section class="scene" id="video" data-glow="50 74 .16">
+    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
       <div class="scene__inner">
-        <h2 class="display s-lg" data-words>I saw your video.</h2>
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>Videos we made in the <span class="outline">Meta ads niche.</span></h2>
 
-        <!-- ✎ their video: YouTube id (link + thumbnail) and its title -->
-        <figure class="vcard" data-in="pop" data-wait="150">
-          <a class="vcard__media" href="https://www.youtube.com/watch?v=rBD9xJswb5k" target="_blank" rel="noopener"
-            aria-label="Watch the video on YouTube">
-            <img src="https://i.ytimg.com/vi/rBD9xJswb5k/maxresdefault.jpg" data-yt alt="" width="1280" height="720"
-              decoding="async" fetchpriority="high">
+        <!-- ✎ the reference client: a video of theirs (YouTube id), its title, views and age, and their profile picture.
+             The player only loads when clicked, and stops when the scene is left. -->
+        <figure class="vcard ref" data-in="pop" data-wait="150">
+          <button class="vcard__media yt-lite" type="button" data-yt-id="xKS7l2WTsl0"
+            aria-label="Play: 12 Years Of Brutal Facebook Ads Advice In 15 Minutes">
+            <img src="https://i.ytimg.com/vi/xKS7l2WTsl0/maxresdefault.jpg" alt="" width="1280" height="720"
+              decoding="async">
             <span class="vcard__play" aria-hidden="true"></span>
-            <span class="vcard__seen" aria-hidden="true"><span></span></span>
-          </a>
-          <figcaption class="vcard__cap">
-            <span class="vcard__title">How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</span>
-            <span class="vcard__meta"><span class="tick" aria-hidden="true">&#10003;</span> Watched all the way
-              through</span>
+            <span class="ytc__len">15:39</span>
+          </button>
+          <!-- laid out like a video on YouTube: avatar, title, channel, views · age -->
+          <figcaption class="ytc__row">
+            <a class="ytc__pic" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener"
+              aria-label="Sam Piliero on YouTube">
+              <img src="assets/clients/sam-piliero.jpg" alt="" width="96" height="96" decoding="async">
+            </a>
+            <span class="ytc__body">
+              <span class="ytc__title">12 Years Of Brutal Facebook Ads Advice In 15 Minutes</span>
+              <a class="ytc__chan" href="https://www.youtube.com/@SamPiliero" target="_blank" rel="noopener">Sam Piliero</a>
+              <span class="ytc__meta">5.7K views &middot; 1 week ago</span>
+            </span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============ 3 · THE TURN ============ -->
-    <section class="scene" id="better" data-glow="50 80 .2">
-      <div class="scene__inner">
-        <p class="display s-md s-muted" data-words>It&rsquo;s good. You clearly know your stuff.</p>
-        <h2 class="display">
-          <span class="better__lead s-lg" data-words data-wait="650">And I think we can make them</span>
-          <span class="better__big s-xl outline" data-draw="outline">Much better.</span>
-        </h2>
+    <!-- ============ 3 · THE RESEARCH ============ -->
+    <section class="scene scene--research" id="research" data-glow="50 50 .18">
+      <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
+           loaded from assets/clients/david-outliers.js (one row per video). They sit
+           behind the text, grow as the mouse comes near, and show their outlier
+           score when hovered. -->
+      <ul class="rwall" aria-hidden="true"></ul>
+      <div class="rtip" id="rtip" aria-hidden="true"></div>
+
+      <div class="scene__inner rtext">
+        <h2 class="display s-lg" data-words>We did research to find the mathematically best performing ideas in your niche.</h2>
       </div>
     </section>
 
-    <!-- ============ 4 · WHAT WE'D CHANGE ============ -->
-    <section class="scene" id="notes" data-glow="16 26 .11">
+    <!-- ============ 4 · HOW WE SCORE AN IDEA ============ -->
+    <section class="scene" id="method" data-glow="50 30 .14">
       <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>Here&rsquo;s what I&rsquo;d change.</h2>
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>We scored over 500 videos in the Meta Ads niche.</h2>
 
-        <!-- ✎ three notes on their video -->
-        <ol class="notes">
-          <li class="note" data-in="pop">
-            <span class="note__n">01</span>
-            <h3 class="note__t">The title</h3>
-            <p class="note__p">It tells people what the video is about. It should tell them what they walk away with.</p>
-          </li>
-          <li class="note" data-in="pop">
-            <span class="note__n">02</span>
-            <h3 class="note__t">The thumbnail</h3>
-            <p class="note__p">It says the same thing as the title. The best ones give a second reason to click.</p>
-          </li>
-          <li class="note" data-in="pop">
-            <span class="note__n">03</span>
-            <h3 class="note__t">The first 30 seconds</h3>
-            <p class="note__p">The payoff lands at 0:48. Most viewers decide whether to stay in the first 15.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 5 · SAME VIDEO, BETTER TITLE ============ -->
-    <section class="scene" id="title" data-glow="84 50 .14">
-      <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>Same video. <span class="outline">Better title.</span></h2>
-
-        <!-- ✎ their title vs ours (same YouTube id in both thumbnails) -->
-        <div class="compare">
-          <div class="crow crow--before" data-in>
-            <img class="crow__img" src="https://i.ytimg.com/vi/rBD9xJswb5k/mqdefault.jpg" alt="" width="320"
-              height="180" decoding="async">
-            <div class="crow__body">
-              <p class="crow__tag">Now</p>
-              <p class="crow__title"><s>How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</s></p>
+        <!-- the formula: performance × audience = true outlier -->
+        <div class="formula">
+          <div class="fpart" data-in="pop">
+            <h3 class="fpart__t">Performance</h3>
+            <p class="fpart__p">Views compared to the channel&rsquo;s average.</p>
+          </div>
+          <span class="fop" aria-hidden="true" data-in>&times;</span>
+          <div class="fpart" data-in="pop">
+            <h3 class="fpart__t">Audience</h3>
+            <p class="fpart__p">How qualified the viewers are. Beginners count for less, business owners with real ad spend count for more.</p>
+            <div class="fscale" aria-label="Audience multiplier from 0.5 to 1.5">
+              <span>0.5&times; <small>first-timers</small></span>
+              <span class="fscale__bar"></span>
+              <span>1.5&times; <small>$1M+/mo brands</small></span>
             </div>
           </div>
-          <div class="crow crow--after" data-in="pop" data-wait="1450">
-            <img class="crow__img" src="https://i.ytimg.com/vi/rBD9xJswb5k/mqdefault.jpg" alt="" width="320"
-              height="180" decoding="async">
-            <div class="crow__body">
-              <p class="crow__tag">Ours</p>
-              <p class="crow__title">The Low-Budget Meta Ads Setup That Still Works After Andromeda</p>
-            </div>
+          <span class="fop" aria-hidden="true" data-in>=</span>
+          <div class="fpart fpart--out" data-in="pop">
+            <h3 class="fpart__t">True outlier</h3>
+            <p class="fpart__p">Ideas that pulled big views <em>and</em> the people who can actually become your clients.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6 · IDEAS ============ -->
+    <!-- ============ 5 · A PRACTICAL EXAMPLE ============ -->
+    <section class="scene" id="example" data-glow="80 50 .14">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>For example.</h2>
+
+        <!-- ✎ two real videos from the outlier sheet where the audience multiplier flips the ranking.
+             (A small length multiplier is part of the score too; it's shown as "length".) -->
+        <div class="exrows">
+          <div class="exrow" data-in>
+            <img class="exrow__img" src="https://i.ytimg.com/vi/SP8tTnhnbK4/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+            <div class="exrow__body">
+              <p class="exrow__title">Meta Rebuilt Its Ad System, Again (Andromeda, GEM and GenRecs)</p>
+              <p class="exrow__math"><b>36.7&times;</b> views <span>&times; 0.7 audience <small>(news, mixed viewers)</small> &times; 0.91 length</span></p>
+            </div>
+            <span class="exrow__x"><span data-count="23.4">23.4</span>&times;</span>
+          </div>
+          <div class="exrow exrow--win" data-in="pop" data-wait="900">
+            <img class="exrow__img" src="https://i.ytimg.com/vi/HiC0jfGbpyY/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+            <div class="exrow__body">
+              <p class="exrow__title">How I Run Ads For 7 &amp; 8 Figure Construction Companies</p>
+              <p class="exrow__math"><b>19.7&times;</b> views <span>&times; 1.4 audience <small>(7&ndash;8 figure owners)</small> &times; 1.12 length</span></p>
+            </div>
+            <span class="exrow__x"><span data-count="30.9">30.9</span>&times;</span>
+          </div>
+        </div>
+        <p class="exnote" data-in data-wait="300">Fewer views, <b>better idea</b>: the second one was watched by the people who hire you.</p>
+      </div>
+    </section>
+
+    <!-- ============ 6 · THE TOP 5 OUTLIERS ============ -->
+    <section class="scene" id="outlier" data-glow="50 60 .2">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>The top 5 <span class="outline">outliers.</span></h2>
+
+        <!-- ✎ the top 5 rows of the outlier sheet: #1 plays here, the rest link to YouTube -->
+        <div class="top5">
+          <figure class="vcard top" data-in="pop" data-wait="150">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="g24eWTefErE"
+              aria-label="Play: Stop Making AI Ads Look Real (Do This Instead)">
+              <img src="https://i.ytimg.com/vi/g24eWTefErE/maxresdefault.jpg" data-yt alt="" width="1280" height="720"
+                decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="top__badge">#1 &middot; 230.47&times;</span>
+            </button>
+            <figcaption class="vcard__cap">
+              <span class="vcard__title">Stop Making AI Ads Look Real (Do This Instead)</span>
+              <span class="topmath"><b>174.6&times;</b> views &times; <b>1.1</b> audience &times; <b>1.2</b> length <span class="topmath__eq">= <b class="topmath__x">230.47&times;</b></span></span>
+            </figcaption>
+          </figure>
+
+          <ol class="olist">
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=sN0VXMpkGyQ" target="_blank" rel="noopener">
+                <span class="orow__n">02</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/sN0VXMpkGyQ/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">The Best Meta Ads Campaign Structure for Ecommerce (Andromeda 2.0)</span>
+                  <span class="topmath orow__math"><b>38.5&times;</b> views &times; <b>1.1</b> audience &times; <b>0.93</b> length <span class="topmath__eq">= <b class="topmath__x">39.39&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=HiC0jfGbpyY" target="_blank" rel="noopener">
+                <span class="orow__n">03</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/HiC0jfGbpyY/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">How I Run Ads For 7 &amp; 8 Figure Construction Companies</span>
+                  <span class="topmath orow__math"><b>19.7&times;</b> views &times; <b>1.4</b> audience &times; <b>1.12</b> length <span class="topmath__eq">= <b class="topmath__x">30.89&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=sW7riW434Mg" target="_blank" rel="noopener">
+                <span class="orow__n">04</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/sW7riW434Mg/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">How I Analyze, Optimize, and Scale Meta Ads in 2026</span>
+                  <span class="topmath orow__math"><b>18.6&times;</b> views &times; <b>1.3</b> audience &times; <b>1.15</b> length <span class="topmath__eq">= <b class="topmath__x">27.81&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+            <li class="orow" data-in data-step="120">
+              <a href="https://www.youtube.com/watch?v=SP8tTnhnbK4" target="_blank" rel="noopener">
+                <span class="orow__n">05</span>
+                <img class="orow__img" src="https://i.ytimg.com/vi/SP8tTnhnbK4/mqdefault.jpg" alt="" width="320" height="180" decoding="async">
+                <span class="orow__body">
+                  <span class="orow__title">Meta Rebuilt Its Ad System, Again (Andromeda, GEM and GenRecs)</span>
+                  <span class="topmath orow__math"><b>36.7&times;</b> views &times; <b>0.7</b> audience &times; <b>0.91</b> length <span class="topmath__eq">= <b class="topmath__x">23.38&times;</b></span></span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7 · IDEAS ============ -->
     <section class="scene" id="ideas" data-glow="50 20 .12">
       <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>3 videos I&rsquo;d make <span class="outline">for you next.</span></h2>
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>The 3 best proven concepts <span class="outline">in the Meta Ads niche.</span></h2>
 
         <!-- ✎ the ideas, and the outlier score of the video each one is based on -->
         <ol class="ilist">
@@ -186,93 +281,120 @@
       </div>
     </section>
 
-    <!-- ============ 7 · WHO YOU'D BE WORKING WITH: a one-page CV ============ -->
-    <section class="scene scene--cv" id="cv" data-glow="50 88 .16">
+    <!-- ============ 8 · THE WORDS THAT WIN ============ -->
+    <section class="scene" id="words" data-glow="70 30 .16">
       <div class="scene__inner scene__inner--wide">
-        <p class="kicker" data-in>Who you&rsquo;d be working with</p>
+        <!-- ✎ their niche -->
+        <h2 class="display s-lg" data-words>Phrases in the best performing titles</h2>
 
-        <article class="cv" data-in="pop" data-step="260">
-          <div class="cv__side">
-            <img class="cv__photo" src="assets/story/portrait.jpg" alt="" width="400" height="400" decoding="async"
-              data-in>
-            <div class="cv__id" data-in>
-              <h2 class="cv__name">Ichim Mihnea</h2>
-              <p class="cv__role">C&amp;I Media &middot; Done-for-you YouTube</p>
-            </div>
-
-            <div class="cv__do" data-in>
-              <h3 class="cv__h">What we do</h3>
-              <p class="cv__lede">One video a week, done for you. You record, we handle the rest.</p>
-              <ul class="cv__skills">
-                <li>Ideas</li>
-                <li>Scripts</li>
-                <li>Editing</li>
-                <li>Thumbnails</li>
-                <li>SEO</li>
-                <li>Posting</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="cv__main">
-            <h3 class="cv__h" data-in>Clients &amp; results</h3>
-            <!-- ✎ each client's real result (XX = still to fill in). To make a number
-                 count up as it appears, write it like  +<span data-count="120">120</span>K -->
-            <ul class="cv__clients">
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/cj_weber.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">C.J. Weber</b>
-                <span class="cvc__res"><b>+XXK</b><small>views in XX days</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/arnau.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Arnau Ros</b>
-                <span class="cvc__res"><b>+XX</b><small>booked calls</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/andy.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Andy Elliott</b>
-                <span class="cvc__res"><b>+XXK</b><small>subscribers</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/bryan.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Bryan Ng</b>
-                <span class="cvc__res"><b>+XXK</b><small>views in XX days</small></span>
-              </li>
-              <li class="cvc" data-in data-step="110">
-                <img src="assets/trusted/lava.jpg" alt="" width="38" height="38" decoding="async">
-                <b class="cvc__name">Lava</b>
-                <span class="cvc__res"><b>+XX</b><small>booked calls</small></span>
-              </li>
-            </ul>
-
-            <div class="cv__benefit" data-in="pop" data-wait="150">
-              <h3 class="cv__h">The benefit</h3>
-              <p class="cv__promise">10 booked calls, or we keep working with you until you get them.</p>
-              <ul class="cv__perks">
-                <li><span class="tick" aria-hidden="true">&#10003;</span> First video free</li>
-                <li><span class="tick" aria-hidden="true">&#10003;</span> About 1&ndash;2 hours a week of your time</li>
-                <li><span class="tick" aria-hidden="true">&#10003;</span> First video ready within a week</li>
-              </ul>
-            </div>
-          </div>
-        </article>
+        <!-- ✎ words and phrases from the titles of all the scored videos (assets/clients/*-outliers.js),
+             ranked by the median outlier score of the videos that use them. Each one is used by
+             at least 4 videos from at least 3 different channels. The title is the best video using it. -->
+        <ol class="wlist">
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Low budget&rdquo;</span>
+            <span class="wrow__x"><span data-count="6.6">6.6</span>x</span>
+            <span class="wrow__m">How to Scale Facebook Ads on a Low Budget (Post-Andromeda)</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Campaign structure&rdquo;</span>
+            <span class="wrow__x"><span data-count="4.5">4.5</span>x</span>
+            <span class="wrow__m">The Best Meta Ads Campaign Structure for Ecommerce</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Has officially changed&rdquo;</span>
+            <span class="wrow__x"><span data-count="4.1">4.1</span>x</span>
+            <span class="wrow__m">Claude Has Officially Changed Facebook Ads Forever</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Meta Ads MCP&rdquo;</span>
+            <span class="wrow__x"><span data-count="3.4">3.4</span>x</span>
+            <span class="wrow__m">Meta Ads MCP: Manage Your Facebook Ads from Claude</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;WhatsApp&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.9">2.9</span>x</span>
+            <span class="wrow__m">New WhatsApp Message Campaign Structure 2026</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Test&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.9">2.9</span>x</span>
+            <span class="wrow__m">Test Meta Ads On Email Sign-Ups, Not Sales</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;Andromeda 2.0&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.4">2.4</span>x</span>
+            <span class="wrow__m">How to Structure Meta Ads After Andromeda 2.0</span>
+          </li>
+          <li class="wrow" data-in>
+            <span class="wrow__p">&ldquo;A new era&rdquo;</span>
+            <span class="wrow__x"><span data-count="2.2">2.2</span>x</span>
+            <span class="wrow__m">New Ad Structure 2027: A New Era Has Begun in Meta Ads!</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============ 8 · NEXT STEP ============ -->
+    <!-- ============ 9 · THE OFFER + THE WHOLE PROCESS ============ -->
+    <section class="scene" id="offer" data-glow="20 40 .16">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-lg" data-words>choosing the idea is only 15% of the process</h2>
+
+        <!-- the whole process; only "Ideating" is what this page has covered -->
+        <ol class="flow" aria-label="Our process">
+          <li class="fstep fstep--done" data-in="pop" data-step="110">
+            <span class="fstep__dot"><span class="tick" aria-hidden="true">&#10003;</span></span>
+            <span class="fstep__n">01</span>
+            <b class="fstep__t">Ideating</b>
+            <span class="fstep__who">What you just saw</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">02</span>
+            <b class="fstep__t">Scripting</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep fstep--you" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">03</span>
+            <b class="fstep__t">Recording</b>
+            <span class="fstep__who">You, 1&ndash;2 hrs/week</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">04</span>
+            <b class="fstep__t">Editing</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">05</span>
+            <b class="fstep__t">Thumbnails</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">06</span>
+            <b class="fstep__t">SEO</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 10 · NEXT STEP ============ -->
     <section class="scene scene--cta" id="next" data-glow="50 58 .22">
       <div class="scene__inner">
-        <!-- ✎ first name -->
-        <p class="display s-md s-muted" data-words>So, Daniel.</p>
-        <h2 class="display s-lg" data-words>Let&rsquo;s make your next video <span class="outline">the best one
-            yet.</span></h2>
-        <div class="cta" data-in="pop" data-wait="200">
+        <h2 class="display s-md" data-words>Book a call with me, and we&rsquo;ll make a video <span class="outline">free of charge.</span></h2>
+        <!-- the VSL: same Wistia media as the home page -->
+        <figure class="vsl vsl--end" data-in="pop" data-wait="150">
+          <div class="vsl__frame">
+            <wistia-player media-id="msg6pk9q2r" aspect="1.7777777777777777"></wistia-player>
+          </div>
+        </figure>
+        <div class="cta" data-in data-wait="300">
           <a class="btn btn--accent btn--lg" href="book.html">Book a call</a>
         </div>
-        <p class="guarantee" data-in><span class="tick" aria-hidden="true">&#10003;</span> First video free of charge
-        </p>
-        <p class="signoff" data-in data-wait="300">Talk soon,<br><b>C&amp;I Media</b></p>
       </div>
     </section>
   </main>
@@ -284,6 +406,166 @@
       </svg></span>
   </button>
 
+  <!-- ✎ the research data for page 3 -->
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://fast.wistia.com/embed/msg6pk9q2r.js" async type="module"></script>
+  <script src="assets/clients/david-outliers.js"></script>
+  <script>
+    // Click-to-play YouTube: swap the thumbnail for the player, and take the
+    // player out again when its scene is left so it stops playing.
+    (function () {
+      document.querySelectorAll('.yt-lite').forEach(function (btn) {
+        var thumb = btn.innerHTML;
+        var scene = btn.closest('.scene');
+        btn.addEventListener('click', function () {
+          if (btn.querySelector('iframe')) return;
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt-id') + '?autoplay=1&rel=0&playsinline=1';
+          f.title = btn.getAttribute('aria-label');
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          btn.innerHTML = '';
+          btn.appendChild(f);
+          btn.classList.add('is-playing');
+        });
+        if (!scene) return;
+        new MutationObserver(function () {
+          if (!scene.classList.contains('is-active') && btn.classList.contains('is-playing')) {
+            btn.innerHTML = thumb;
+            btn.classList.remove('is-playing');
+          }
+        }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+      });
+    })();
+
+    // VSL: pause it when its scene is left.
+    (function () {
+      var p = document.querySelector('.vsl--end wistia-player');
+      var scene = p && p.closest('.scene');
+      if (!scene) return;
+      new MutationObserver(function () {
+        if (!scene.classList.contains('is-active') && typeof p.pause === 'function') p.pause();
+      }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+    })();
+
+    // Research wall: every scored video, from window.RESEARCH. Videos grow as
+    // the mouse comes near them, like a dock, and the one under the mouse shows
+    // its outlier score in a card that follows the cursor.
+    (function () {
+      var wall = document.querySelector('.rwall');
+      var data = window.RESEARCH;
+      if (!wall || !data || !data.length) return;
+      var scene = wall.closest('.scene');
+      var tip = document.getElementById('rtip');
+      var count = scene.querySelector('.rcount');
+      if (count) count.textContent = data.length;
+
+      var esc = function (t) {
+        return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+      };
+      var fmt = function (n) { return n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n); };
+      var x2 = function (n) { return (+n).toFixed(2).replace(/0$/, '').replace(/\.0$/, ''); };
+
+      // Shuffle a copy so the wall mixes strong and weak videos (rank is kept).
+      var order = data.map(function (row, i) { return i; });
+      var seed = 7;
+      for (var i = order.length - 1; i > 0; i--) {
+        seed = (seed * 9301 + 49297) % 233280;
+        var j = Math.floor(seed / 233280 * (i + 1));
+        var t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      var html = '';
+      order.forEach(function (i) {
+        var r = data[i];
+        var top = r[3] >= 10 ? ' rtile--hot' : '';
+        html += '<li class="rtile' + top + '" data-i="' + i + '"><a href="https://www.youtube.com/watch?v=' + r[0] +
+          '" target="_blank" rel="noopener" tabindex="-1"><img src="https://i.ytimg.com/vi/' + r[0] +
+          '/default.jpg" alt="" width="120" height="90" decoding="async"></a></li>';
+      });
+      wall.innerHTML = html;
+
+      // Fit the grid to the screen: as many 16:9 tiles as there are videos.
+      function layout() {
+        var w = wall.clientWidth, h = wall.clientHeight;
+        var cols = Math.max(4, Math.round(Math.sqrt(data.length * (w / h) * (9 / 16))));
+        wall.style.setProperty('--cols', cols);
+        wall.style.setProperty('--rows', Math.ceil(data.length / cols));
+        centers = null;
+      }
+      var tiles = Array.prototype.slice.call(wall.children);
+      var centers = null;
+      function measure() {
+        centers = tiles.map(function (t) {
+          var r = t.getBoundingClientRect(); // the <li> is never transformed, so this stays put
+          return [r.left + r.width / 2, r.top + r.height / 2];
+        });
+      }
+      layout();
+      window.addEventListener('resize', layout);
+      new MutationObserver(function () { centers = null; if (scene.classList.contains('is-active')) layout(); })
+        .observe(scene, { attributes: true, attributeFilter: ['class'] });
+
+      // The outlier card for one video
+      function showTip(li, x, y) {
+        var r = data[+li.getAttribute('data-i')];
+        tip.innerHTML =
+          '<img src="https://i.ytimg.com/vi/' + r[0] + '/mqdefault.jpg" alt="" width="320" height="180">' +
+          '<div class="rtip__body">' +
+          '<p class="rtip__rank">#' + (+li.getAttribute('data-i') + 1) + ' of ' + data.length + '</p>' +
+          '<p class="rtip__title">' + esc(r[1]) + '</p>' +
+          '<p class="rtip__meta">' + esc(r[2]) + ' &middot; ' + fmt(r[7]) + ' views</p>' +
+          '<p class="rtip__x">' + x2(r[3]) + '&times; <small>true outlier</small></p>' +
+          '<p class="rtip__math"><b>' + x2(r[4]) + '&times;</b> views vs latest uploads &times; <b>' + x2(r[5]) +
+          '</b> audience &times; <b>' + x2(r[6]) + '</b> length</p></div>';
+        tip.classList.add('is-on');
+        placeTip(x, y);
+      }
+      function placeTip(x, y) {
+        var w = tip.offsetWidth, h = tip.offsetHeight, pad = 18;
+        var left = x + pad + w > innerWidth ? x - pad - w : x + pad;
+        var top = Math.min(Math.max(8, y - h / 2), innerHeight - h - 8);
+        tip.style.transform = 'translate(' + Math.max(8, left) + 'px,' + top + 'px)';
+      }
+      var current = null;
+      wall.addEventListener('pointerover', function (e) {
+        var li = e.target.closest('.rtile');
+        if (!li || li === current) return;
+        current = li;
+        showTip(li, e.clientX, e.clientY);
+      });
+      wall.addEventListener('pointerleave', function () { current = null; tip.classList.remove('is-on'); });
+
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      var R = 170, GROW = 2.2, raf = 0, mx = 0, my = 0;
+      function update() {
+        raf = 0;
+        if (!centers) measure();
+        tiles.forEach(function (t, i) {
+          var d = Math.hypot(centers[i][0] - mx, centers[i][1] - my);
+          var k = Math.max(0, 1 - d / R);
+          k = k * k;
+          if (!k && !t.style.zIndex) return;
+          t.style.setProperty('--s', (1 + GROW * k).toFixed(3));
+          t.style.setProperty('--o', (.3 + .7 * k).toFixed(3));
+          t.style.zIndex = k > 0 ? Math.round(k * 100) + 1 : '';
+        });
+        if (current) placeTip(mx, my);
+      }
+      scene.addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(update);
+      });
+      scene.addEventListener('pointerleave', function () {
+        tiles.forEach(function (t) {
+          t.style.removeProperty('--s');
+          t.style.removeProperty('--o');
+          t.style.zIndex = '';
+        });
+        current = null;
+        tip.classList.remove('is-on');
+      });
+    })();
+  </script>
   <script src="story.js"></script>
 </body>
 

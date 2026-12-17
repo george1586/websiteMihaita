@@ -81,7 +81,7 @@ Everything is a CSS custom property at the top of `styles.css`:
 | `--border` | `#363230` | Card and table borders |
 | `--text` / `--muted` / `--dim` | `#F2F2F2` / `#B5ADAA` / `#928A87` | Text hierarchy |
 | `--accent` | `#EE4452` | Red accent, buttons, active states |
-| `--f-display` | Antonio | Headlines (uppercase, outlined variant via `.outline`) |
+| `--f-display` | Antonio | Headlines (uppercase, solid accent emphasis via `.outline`) |
 | `--f-sans` | Plus Jakarta Sans | Body copy |
 
 Fonts load from Google Fonts. Breakpoints are at 1080px, 900px (mobile nav, single-column layouts, slim process rail) and 640px (phone tweaks).
