@@ -13,6 +13,18 @@
       "mitigate": {
         "action": "deny"
       }
+    },
+    {
+      "src": "^/relay/static/(.*)$",
+      "dest": "https://eu-assets.i.posthog.com/static/$1"
+    },
+    {
+      "src": "^/relay/array/(.*)$",
+      "dest": "https://eu-assets.i.posthog.com/array/$1"
+    },
+    {
+      "src": "^/relay/(.*)$",
+      "dest": "https://eu.i.posthog.com/$1"
     }
   ]
 }

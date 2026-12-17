@@ -253,10 +253,21 @@
     clearTimeout(readyTimer);
     root.classList.remove('is-ready');
 
+    var was = cur;
     if (from) leave(from);
     cur = i;
     enter(scenes[i], from ? T.base : T.first);
     syncUI();
+
+    // Tells posthog.js which scene is on screen (to see where people stop).
+    try {
+      document.dispatchEvent(new CustomEvent('story:scene', { detail: {
+        number: i + 1,
+        id: scenes[i].id || '',
+        total: total,
+        move: was < 0 ? 'start' : i === was + 1 ? 'next' : i < was ? 'back' : 'jump'
+      } }));
+    } catch (e) { /* very old browser */ }
     return true;
   }
 

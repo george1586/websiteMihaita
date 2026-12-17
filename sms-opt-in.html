@@ -24,6 +24,8 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="legal.css">
+  <!-- PostHog: heatmaps, click maps, session recordings. Settings and project token live in posthog.js. -->
+  <script src="posthog.js"></script>
   <!-- Vercel Web Analytics: counts visits per page, no cookies. Turn it on in the Vercel project > Analytics tab. -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -87,30 +89,30 @@
           <div class="smsform__row">
             <label class="field" for="s-first">
               <span>First name</span>
-              <input type="text" id="s-first" name="first_name" required autocomplete="given-name"
+              <input class="ph-no-capture" type="text" id="s-first" name="first_name" required autocomplete="given-name"
                 placeholder="First name">
             </label>
             <label class="field" for="s-last">
               <span>Last name</span>
-              <input type="text" id="s-last" name="last_name" required autocomplete="family-name"
+              <input class="ph-no-capture" type="text" id="s-last" name="last_name" required autocomplete="family-name"
                 placeholder="Last name">
             </label>
           </div>
 
           <label class="field" for="s-email">
             <span>Email</span>
-            <input type="email" id="s-email" name="email" required autocomplete="email" placeholder="you@company.com">
+            <input class="ph-no-capture" type="email" id="s-email" name="email" required autocomplete="email" placeholder="you@company.com">
           </label>
 
           <label class="field" for="s-phone">
             <span>Mobile number <span class="opt">(optional)</span></span>
-            <input type="tel" id="s-phone" name="phone" autocomplete="tel" inputmode="tel"
+            <input class="ph-no-capture" type="tel" id="s-phone" name="phone" autocomplete="tel" inputmode="tel"
               placeholder="+1 (555) 123-4567">
           </label>
 
           <label class="field" for="s-message">
             <span>Message <span class="opt">(optional)</span></span>
-            <textarea id="s-message" name="message" rows="3" placeholder="How can we help?"></textarea>
+            <textarea class="ph-no-capture" id="s-message" name="message" rows="3" placeholder="How can we help?"></textarea>
           </label>
 
           <!-- honeypot: people never see or fill this -->

@@ -24,6 +24,8 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="legal.css">
+  <!-- PostHog: heatmaps, click maps, session recordings. Settings and project token live in posthog.js. -->
+  <script src="posthog.js"></script>
   <!-- Vercel Web Analytics: counts visits per page, no cookies. Turn it on in the Vercel project > Analytics tab. -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -137,6 +139,10 @@
                 the pages you view, the page that referred you, and the date and time of your visit.</li>
               <li><strong>Video viewing data</strong> from our embedded video player (for example whether a video
                 was played and how much of it was watched).</li>
+              <li><strong>How you use the Site</strong>: where you click, how far you scroll, which parts of a page
+                you reach, and recordings of your visit (mouse movement, clicks, scrolling and what was on screen).
+                Anything you type into a form is hidden in these recordings and is never sent to our analytics
+                provider. See <a href="#cookies">section 7</a>.</li>
               <li><strong>Cookies and local storage</strong>, described in <a href="#cookies">section 7</a>.</li>
             </ul>
 
@@ -220,7 +226,7 @@
             <p><strong>We do not sell or rent your personal information.</strong> We share it only as follows:</p>
             <ul>
               <li><strong>Service providers</strong> that help us run our business and act on our behalf: website
-                hosting and visitor statistics (Vercel), forms (Typeform), scheduling (Calendly), video hosting (Wistia), web fonts (Google Fonts),
+                hosting and visitor statistics (Vercel), website analytics and session recordings (PostHog), forms (Typeform), scheduling (Calendly), video hosting (Wistia), web fonts (Google Fonts),
                 email and text messaging platforms, payment processing, accounting, and the project-management and
                 file-sharing tools we use to deliver client work. They may use your information only to provide
                 their services to us.</li>
@@ -260,6 +266,15 @@
                 nothing on your device. A visitor is recognised only by a temporary value calculated from the
                 request, which is discarded after 24 hours, so we cannot identify you or follow you across other
                 websites.</li>
+              <li><strong>How the Site is used.</strong> We use PostHog to see how visitors move through our pages:
+                where people click, how far they scroll, which part of a page they stop at, and recordings of
+                visits (mouse movement, clicks, scrolling and what was on screen). What you type into forms is
+                masked in the browser and never sent to PostHog. PostHog stores a random visitor ID in a
+                first-party cookie and in local storage (both named <code>ph_&hellip;_posthog</code>, kept for up
+                to a year) so that later visits from the same browser can be linked. We use this only to improve
+                the Site and our outreach, never for advertising. To turn it off for your browser,
+                <a href="privacy-policy.html?notrack">open this link</a>; it stays off until you clear your
+                browser&rsquo;s data.</li>
             </ul>
             <p>
               We do not use advertising cookies or cross-site tracking pixels on the Site. If we add advertising
@@ -345,7 +360,8 @@
               <a href="https://www.typeform.com/privacy-policy/" rel="noopener" target="_blank">Typeform</a>,
               <a href="https://calendly.com/privacy" rel="noopener" target="_blank">Calendly</a>,
               <a href="https://wistia.com/privacy" rel="noopener" target="_blank">Wistia</a>,
-              <a href="https://vercel.com/legal/privacy-policy" rel="noopener" target="_blank">Vercel</a> and
+              <a href="https://vercel.com/legal/privacy-policy" rel="noopener" target="_blank">Vercel</a>,
+              <a href="https://posthog.com/privacy" rel="noopener" target="_blank">PostHog</a> and
               <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google</a> (including
               Google Fonts and YouTube). We are not responsible for how they handle your information, so please
               read their policies.

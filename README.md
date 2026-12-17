@@ -17,9 +17,13 @@ The site is plain HTML, CSS and JavaScript. No framework, no build step, no depe
 | `hello-daniel.html` | Client story page (draft): a personal note told one full-screen scene at a time ("Hello, Daniel." → "I saw your video" → … → book a call). Not linked from the site and marked `noindex`. For a new client, copy it to `hello-<firstname>.html` and change everything marked ✎. Runs on `story.css` and `story.js`; the markup conventions (`data-in`, `data-words`, `data-draw`, `data-wait`, …) are explained at the top of `story.js`. Add `#<scene-id>` to the URL to open a given scene. |
 | `sms.js` | The SMS opt-in form. It posts to the URL in the form's `data-endpoint` attribute (empty = sends nothing). |
 | `robots.txt` | Tells AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot…) and SEO scrapers to stay out. Google, Bing and link-preview bots stay allowed. |
-| `vercel.json` | Vercel firewall rule: refuses (403) requests whose user-agent is a known AI crawler, for bots that ignore `robots.txt`. `robots.txt` itself stays reachable. Keep its bot list in step with `robots.txt`. |
+| `vercel.json` | 1) Vercel firewall rule: refuses (403) requests whose user-agent is a known AI crawler, for bots that ignore `robots.txt`. `robots.txt` itself stays reachable. Keep its bot list in step with `robots.txt`. 2) The `/relay/…` routes pass PostHog traffic through our own domain so ad blockers don't drop it. |
+| `posthog.js` | PostHog: heatmaps, click maps, scroll maps, session recordings, and scene tracking on story pages. The project token and region are at the top. |
 
-**Analytics:** every page loads Vercel Web Analytics (the two `<script>` lines at the end of `<head>`). It is cookie-free and counts visitors per page. Turn it on in the Vercel project's **Analytics** tab; it only works on the deployed site, so locally the script 404s and that's harmless. Add the same two lines to any new page.
+**Analytics:** the end of every page's `<head>` loads two things. Copy both into any new page.
+
+- **PostHog** (`<script src="posthog.js">`) records heatmaps, clicks, scroll depth and session recordings. On story pages, `story.js` fires a `story:scene` event each time a scene comes on screen, and `posthog.js` sends it as `story_scene_viewed` with `story_page`, `scene` (e.g. `03 ideas`), `scene_number`, `furthest_scene_number`, `reached_end` and `move`. The last one of a visit is where the visitor stopped. Typed form text is masked, and the SMS form's personal fields carry `ph-no-capture` so recordings blank them out completely. It doesn't run on localhost. To keep your own visits out of the numbers, open any page once with `?notrack` on each device (undo with `?track`).
+- **Vercel Web Analytics** (the two `va` lines) gives cookie-free visitor counts per page. It is on in the Vercel project's **Analytics** tab. It only works on the deployed site, so the script 404s locally and that's harmless.
 
 ## Run it locally
 
