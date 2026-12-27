@@ -240,10 +240,102 @@
 }
 
 /* ---------- 2 · who we make videos for ---------- */
-/* more above the player here than in scene 3, so it is kept smaller */
-.vcard.ref {
-  width: min(620px, 100%, max(260px, calc((100vh - 500px) * 1.7778)));
-  width: min(620px, 100%, max(260px, calc((100svh - 500px) * 1.7778)));
+/* three of one client's videos side by side; stacked as rows on phones */
+.refs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.scene__inner > .refs {
+  margin-top: clamp(28px, 5vh, 52px);
+}
+
+.vcard.refs__v {
+  width: 100%;
+  margin: 0;
+}
+
+.refs .vcard__play {
+  width: 54px;
+  height: 54px;
+}
+
+.refs .ytc__title {
+  font-size: .98rem;
+}
+
+/* a client shown by profile picture only */
+.refpic {
+  display: block;
+  width: min(300px, 62vw, 42vh);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 50px 120px -40px rgba(var(--accent-rgb), .55);
+}
+
+.scene__inner > .refpic {
+  margin-top: clamp(28px, 5vh, 52px);
+}
+
+.refpic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .refs {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .vcard.refs__v {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* the video being watched gets the full width */
+  .vcard.refs__v:has(.is-playing) {
+    grid-template-columns: 1fr;
+  }
+
+  .refs .vcard__media {
+    border-radius: var(--r);
+  }
+
+  .refs .vcard__play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .refs .vcard__play::after {
+    width: 12px;
+    height: 14px;
+  }
+
+  .refs .ytc__row {
+    padding: 0;
+  }
+
+  .refs .ytc__pic {
+    display: none;
+  }
+
+  .refs .ytc__title {
+    font-size: .88rem;
+  }
+
+  .refs .ytc__chan,
+  .refs .ytc__meta {
+    font-size: .78rem;
+  }
 }
 
 /* the caption under the player, laid out like a video on YouTube */
