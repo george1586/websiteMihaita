@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Post-booking page: where the calendar on the hello pages sends people once they have booked. -->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You&rsquo;re booked — C&amp;I Media</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/trusted/favicon.png">
+  <link rel="apple-touch-icon" href="assets/trusted/favlogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .done { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 40px 20px; text-align: center; background: radial-gradient(60% 60% at 50% 45%, rgba(var(--accent-rgb), .24), transparent 70%); }
+    .done__tick { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 2.2rem; line-height: 1; }
+    .done h1 { margin: 0; font-size: clamp(3.2rem, 11vw, 8rem); line-height: 1; }
+    .done p { margin: 24px 0 36px; color: var(--muted); font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.45; }
+  </style>
+  <!-- PostHog: heatmaps, click maps, session recordings. Settings and project token live in posthog.js. -->
+  <script src="posthog.js"></script>
+  <!-- Vercel Web Analytics: counts visits per page, no cookies. Turn it on in the Vercel project > Analytics tab. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+  <main class="done">
+    <div>
+      <div class="done__tick" aria-hidden="true">&#10003;</div>
+      <h1 class="display">You&rsquo;re <span class="outline">booked.</span></h1>
+      <p>The invite is on its way to your inbox.<br>See you on the call.</p>
+      <a class="btn btn--accent btn--lg" href="index.html">See our work</a>
+    </div>
+  </main>
+</body>
+
+</html>

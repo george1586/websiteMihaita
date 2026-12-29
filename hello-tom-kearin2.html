@@ -2,13 +2,10 @@
 <html lang="en">
 
 <!--
-  CLIENT STORY PAGE: a short personal note, one scene per screen.
-
-  For a new client, copy this file to hello-<firstname>.html and change
-  everything marked ✎ (the name, their video, the notes, the titles and the
-  ideas). The YouTube id appears in three places: the link and the two
-  thumbnail rows. How the animation is driven (data-in, data-words,
-  data-draw, data-wait…) is explained at the top of story.js.
+  CLIENT STORY PAGE: a short personal note, one scene per screen (the standard
+  8-slide version). Built by "niche site runs/template/build.py" from page.html:
+  change the design there and rebuild, not in one page. How the animation is
+  driven (data-in, data-words, data-draw, data-wait...) is explained at the top of story.js.
 -->
 
 <head>
@@ -30,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://calendly.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -118,7 +116,13 @@
     .wcard b { display: block; padding-right: 36px; color: var(--text); font-family: var(--f-display); font-size: 2.7rem; line-height: 1.1; text-transform: uppercase; }
     .wcard a { display: block; margin-top: 16px; color: var(--text); font-weight: 600; text-decoration: none; }
     .wcard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 10px; object-fit: cover; border-radius: 10px; }
-    .btn--book { padding: 22px 52px; font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+    /* Booking: the calendar fills the slide under the heading */
+    .scene--book { position: relative; overflow: hidden !important; padding-bottom: 84px; }
+    .scene--book .scene__inner { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-block: 0; }
+    .scene__inner > .cal { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1000px; margin: 22px auto 0 !important; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-lg); background: #1f1f1f; }
+    .cal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .cal__wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: 1.1rem; }
+    .cal__wait a { color: var(--text); text-decoration: underline; }
 
     /* Title formats: pick one, see its best videos */
     .fpick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -136,6 +140,8 @@
 
     @media (max-width: 760px) {
       .tfull { bottom: 84px; }
+      .scene--book { padding: 76px 10px 72px; }
+      .scene__inner > .cal { margin-top: 14px !important; }
       .ttile { border-radius: 8px; }
       .topen { justify-content: flex-start; }
       .topen__top button { padding: 9px 13px; font-size: .92rem; }
@@ -204,7 +210,7 @@
             fetchpriority="high">
         </a>
 
-        <!-- ✎ the name's colors, picked from their profile picture (here: its dominant colour) -->
+        <!-- ✎ the name's colors, picked from their profile picture -->
         <h1 class="hello display" style="--name-ink: #E9CAC4; --name-line: #CD887A;">
           <span class="hello__line" data-draw="fill">Hello,</span>
           <!-- ✎ first name -->
@@ -335,11 +341,12 @@
     </section>
 
     <!-- ============ 8 · NEXT STEP ============ -->
-    <section class="scene scene--cta" id="next" data-glow="50 55 .24">
-      <div class="scene__inner">
-        <h2 class="display s-xl" data-words>Your first video <span class="outline">is free.</span></h2>
-        <div class="cta" data-in="pop" data-wait="150">
-          <a class="btn btn--accent btn--lg btn--book" href="book.html">Book a call</a>
+    <section class="scene scene--cta scene--book" id="next" data-glow="50 55 .24">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-tool" data-words>Your first video <span class="outline">is free.</span></h2>
+        <!-- Calendly, loaded one slide early. A finished booking goes to booked.html -->
+        <div class="cal" id="cal" data-stay data-url="https://calendly.com/mihnea17/ikim-channel-review" data-done="booked.html">
+          <p class="cal__wait" id="calWait">Loading times&hellip;</p>
         </div>
       </div>
     </section>
@@ -530,12 +537,14 @@
 
       // Squarified layout: fill the short side row by row, keeping boxes near square.
       function squarify(items, W, H) {
-        var total = items.reduce(function (s, t) { return s + t.views; }, 0), scale = W * H / total;
+        // Every box gets at least 0.8% of the space, so the smallest topics can still be seen and tapped.
+        var floor = items.reduce(function (s, t) { return s + t.views; }, 0) * .008, size = function (t) { return Math.max(t.views, floor); };
+        var scale = W * H / items.reduce(function (s, t) { return s + size(t); }, 0);
         var x = 0, y = 0, w = W, h = H, out = [], i = 0;
         while (i < items.length) {
           var side = Math.min(w, h), row = [], sum = 0, worst = Infinity;
           while (i < items.length) {
-            var a = items[i].views * scale, s = sum + a;
+            var a = size(items[i]) * scale, s = sum + a;
             var big = Math.max(a, row.length ? row[0].a : a), small = a;
             var ratio = Math.max(side * side * big / (s * s), s * s / (side * side * small));
             if (ratio > worst) break;
@@ -980,6 +989,43 @@
         pick.appendChild(b);
       });
       show(0);
+    })();
+  </script>
+  <script>
+    // Booking: Calendly inside the last slide. It loads when the slide before it opens, so the
+    // calendar is ready in time, and a finished booking moves on to the page in data-done.
+    (function () {
+      var box = document.getElementById('cal'), wait = document.getElementById('calWait');
+      if (!box) return;
+      var url = box.getAttribute('data-url'), started = false;
+      function link() { wait.innerHTML = '<span>Not loading? <a href="' + url + '" target="_blank" rel="noopener">Open the calendar</a></span>'; }
+      function start() {
+        if (started) return;
+        started = true;
+        var f = document.createElement('iframe');
+        f.title = 'Pick a time';
+        f.src = url + '?embed_domain=' + encodeURIComponent(location.hostname) + '&embed_type=Inline&hide_gdpr_banner=1&hide_event_type_details=1' +
+          '&background_color=1f1f1f&text_color=f2f2f2&primary_color=ee4452&utm_source=website&utm_medium=hello-page';
+        // Calendly's own scrollbar is white: push it just outside the box (phones have none).
+        var m = document.createElement('div'); m.style.cssText = 'position:absolute;width:60px;height:60px;overflow:scroll;visibility:hidden';
+        box.appendChild(m); f.style.width = 'calc(100% + ' + (m.offsetWidth - m.clientWidth) + 'px)'; m.remove();
+        box.appendChild(f);
+        setTimeout(function () { if (wait) link(); }, 12000);
+      }
+      window.addEventListener('message', function (e) {
+        if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+        if (e.data.event === 'calendly.event_type_viewed' && wait) { wait.remove(); wait = null; }
+        if (e.data.event === 'calendly.event_scheduled') location.href = box.getAttribute('data-done');
+      });
+      ['offer', 'next'].forEach(function (id) {
+        var s = document.getElementById(id);
+        if (!s) return;
+        new MutationObserver(function () { if (s.classList.contains('is-active')) start(); }).observe(s, { attributes: true, attributeFilter: ['class'] });
+      });
+      // The plain scrolling page (story.js not running) has no active slide: load when it comes near.
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting && !document.documentElement.classList.contains('story-on')) start();
+      }, { rootMargin: '600px' }).observe(box);
     })();
   </script>
   <script src="story.js"></script>
