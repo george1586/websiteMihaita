@@ -50,20 +50,32 @@
     /* Topic map: box size = total views, color = views vs the channel's usual */
     .tmap { position: relative; padding: 0 6px 6px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #1b1b1d; text-align: left; overflow: hidden; }
     .scene__inner > .tmap { margin-top: clamp(20px, 3.4vh, 34px); }
-    .tmap__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 0 8px; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .tmap__back { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text); font: inherit; white-space: nowrap; letter-spacing: 0; text-transform: none; cursor: pointer; }
-    .tmap__back[hidden] { display: none; }
-    .tmap__hint { color: var(--dim); font-weight: 600; letter-spacing: 0; text-transform: none; }
-    .tmap__back:not([hidden]) { display: block; }
-    .tmap__hint:has(+ .tmap__back:not([hidden])) { display: none; }
-    .tmap__area { position: relative; height: clamp(300px, 54vh, 560px); }
-    .ttile { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 4px; border: 0; border-radius: 4px; color: #fff; font-family: var(--f-sans); text-align: center; line-height: 1.15; overflow: hidden; cursor: pointer; transition: filter .15s; }
-    .ttile:hover, .ttile:focus-visible { filter: brightness(1.22); outline: 2px solid #fff; outline-offset: -2px; z-index: 1; }
+    .scene--topics { position: relative; overflow: hidden !important; }
+    .topics__head { position: relative; z-index: 2; margin-top: 0; pointer-events: none; }
+    .topics__head .tkey { margin-top: 12px; }
+    .tfull { position: absolute; left: clamp(8px, 1.2vw, 20px); right: clamp(8px, 1.2vw, 20px); bottom: 92px; }
+    .ttile { --c: 62, 74, 90; position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 4px; border: 0; border-radius: 12px; background: rgb(var(--c)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 40px -18px rgba(var(--c), .9); color: #fff; font-family: var(--f-sans); text-align: center; line-height: 1.12; overflow: hidden; cursor: pointer; transition: box-shadow .3s; }
+    .ttile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; filter: grayscale(1) contrast(1.1); transition: opacity .4s, filter .4s, transform .8s var(--ease-out); }
+    .ttile::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 50%, rgba(var(--c), .8), rgba(var(--c), .25) 70%, rgba(8, 8, 12, .4)); transition: opacity .4s; }
+    .ttile > b, .ttile > span { position: relative; z-index: 1; text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
     .ttile b { font-weight: 700; }
-    .ttile span { font-size: .82em; font-weight: 500; }
-    .ttile small { display: inline-block; white-space: nowrap; color: rgba(255, 255, 255, .62); font-size: max(9px, .62em); font-weight: 500; }
-    .tmap__vids { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-content: center; padding: 10px; overflow-y: auto; background: #1b1b1d; }
-    .tmap__vids[hidden] { display: none; }
+    .ttile span { margin-top: .15em; font-size: .78em; font-weight: 600; }
+    .ttile small { display: inline-block; white-space: nowrap; color: rgba(255, 255, 255, .68); font-size: max(9px, .55em); font-weight: 500; }
+    .ttile:hover, .ttile:focus-visible { z-index: 1; outline: none; box-shadow: inset 0 0 0 2px #fff, 0 0 50px -6px rgba(var(--c), 1); }
+    .ttile:hover img, .ttile:focus-visible img { opacity: .8; filter: none; transform: scale(1.07); }
+    @keyframes tile-in { from { opacity: 0; transform: scale(.72) translateY(30px); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .story-on .is-active .ttile { animation: tile-in .75s var(--ease-pop) calc(var(--base, 0ms) + 250ms + var(--i) * 45ms) backwards; }
+    }
+    .topen { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3vh, 30px); padding: clamp(14px, 3vw, 44px); border-radius: 16px; background: radial-gradient(90% 120% at 0 0, rgba(var(--c), .85), rgba(var(--c), .25) 55%, transparent), #111115; clip-path: inset(var(--from) round 12px); visibility: hidden; transition: clip-path .5s var(--ease-out), visibility 0s .5s; }
+    .topen.is-on { clip-path: inset(0 round 16px); visibility: visible; transition-delay: 0s; }
+    .topen__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: min(1280px, 132vh); margin: 0 auto; color: rgba(255, 255, 255, .75); text-align: left; }
+    .topen__top b { display: block; color: #fff; font-family: var(--f-display); font-size: clamp(1.7rem, 4vw, 3.2rem); line-height: 1.05; text-transform: uppercase; }
+    .topen__top button { flex: none; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: rgba(0, 0, 0, .3); color: #fff; font: 600 .9rem var(--f-sans); cursor: pointer; }
+    .topen__top button:hover { border-color: #fff; }
+    .topen__vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); width: 100%; max-width: min(1280px, 132vh); margin: 0 auto; text-align: left; }
+    .topen .tvid img { transition: transform .35s var(--ease-out), box-shadow .35s; }
+    .topen .tvid:hover img { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 50px -14px #000; }
     .tvid { color: var(--text); text-decoration: none; }
     .tvid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); }
     .tvid b { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.3; }
@@ -115,7 +127,7 @@
     .fstat { margin: 0 0 16px; color: var(--muted); }
     .fstat b { margin-right: 6px; color: var(--text); font-family: var(--f-display); font-size: 1.9rem; line-height: 1; }
     .fvids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; min-height: clamp(210px, 34vh, 290px); align-content: start; }
-    .fvids .tvid b, .tmap__vids .tvid b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    .fvids .tvid b, .topen .tvid b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
     .scene__inner > .steps { margin-top: clamp(28px, 5vh, 52px); }
@@ -126,8 +138,17 @@
     .steps .is-you span { color: var(--text); }
 
     @media (max-width: 760px) {
-      .tmap__area { height: clamp(300px, 52vh, 480px); }
-      .tmap__vids { grid-template-columns: 1fr; gap: 12px; align-content: start; }
+      .tfull { bottom: 84px; }
+      .ttile { border-radius: 8px; }
+      .topen { justify-content: flex-start; }
+      .topen__top button { padding: 8px 13px; font-size: .78rem; }
+      .topen { gap: 12px; }
+      .topen__top { font-size: .8rem; line-height: 1.35; }
+      .topen__top b { font-size: 1.45rem; }
+      .topen__vids { grid-template-columns: 1fr; gap: 10px; }
+      .topen .tvid { grid-template-columns: 36% 1fr; }
+      .topen .tvid b { -webkit-line-clamp: 2; }
+      .topen .tvid span { font-size: .78rem; }
       .tvid { display: grid; grid-template-columns: 42% 1fr; column-gap: 12px; align-content: center; }
       .tvid img { grid-row: 1 / span 2; }
       .tvid b { margin: 0; align-self: end; font-size: .9rem; }
@@ -246,16 +267,13 @@
     </section>
 
     <!-- ============ 4 · TOPIC MAP ============ -->
-    <section class="scene" id="topics" data-glow="50 60 .14">
-      <div class="scene__inner scene__inner--wide">
+    <section class="scene scene--topics" id="topics" data-glow="50 60 .14">
+      <!-- ✎ topics: assets/clients/niche-life-coaching-topics.js -->
+      <div class="scene__inner scene__inner--wide topics__head" id="topicsHead">
         <h2 class="display s-md" data-words>What people watch <span class="outline">in your niche.</span></h2>
-        <!-- ✎ their niche. Topics: assets/clients/niche-life-coaching-topics.js -->
-        <div class="tmap" data-stay data-in="pop">
-          <div class="tmap__bar"><span id="tmapName">Mindset Coaching</span><span class="tmap__hint">Click a topic</span><button class="tmap__back" id="tmapBack" type="button" hidden>&larr; All topics</button></div>
-          <div class="tmap__area" id="tmapArea"><div class="tmap__vids" id="tmapVids" hidden></div></div>
-        </div>
         <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below average <i></i> Above average</span></p>
       </div>
+      <div class="tfull" id="tfull"><div class="topen" id="topen" data-stay></div></div>
     </section>
 
     <!-- ============ 5 · WORD MAP ============ -->
@@ -478,28 +496,27 @@
   </script>
   <script src="assets/clients/niche-life-coaching-topics.js"></script>
   <script>
-    // Topic map: a squarified treemap of window.TOPICS. Box area = total views of the
+    // Topic map: a full-screen squarified treemap of window.TOPICS. Box area = total views of the
     // topic's videos. The % = the median video's views vs its channel's usual views.
     (function () {
-      var area = document.getElementById('tmapArea'), vids = document.getElementById('tmapVids');
-      var back = document.getElementById('tmapBack'), nameEl = document.getElementById('tmapName');
+      var area = document.getElementById('tfull'), panel = document.getElementById('topen'), head = document.getElementById('topicsHead');
       if (!area || !window.RESEARCH || !window.TOPICS) return;
-      var scene = area.closest('.scene'), niche = nameEl.textContent, GAP = 3;
+      var scene = area.closest('.scene'), GAP = 6;
       var byId = {};
       window.RESEARCH.forEach(function (r) { byId[r[0]] = r; });
       var topics = window.TOPICS.map(function (t) {
         var rows = t[1].map(function (id) { return byId[id]; }).filter(Boolean);
         var m = rows.map(function (r) { return r[4]; }).sort(function (a, b) { return a - b; });
         var h = m.length >> 1, med = m.length % 2 ? m[h] : (m[h - 1] + m[h]) / 2;
-        return { name: t[0], rows: rows, pct: Math.round((med - 1) * 100), views: rows.reduce(function (s, r) { return s + r[7]; }, 0) };
+        return { name: t[0], rows: rows.sort(function (a, b) { return b[7] - a[7]; }), pct: Math.round((med - 1) * 100), views: rows.reduce(function (s, r) { return s + r[7]; }, 0) };
       }).sort(function (a, b) { return b.views - a.views; });
 
       var fmt = function (n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n); };
       var pct = function (p) { return (p > 0 ? '+' : p < 0 ? '\u2212' : '') + Math.abs(p) + '%'; };
-      var LOW = [163, 58, 58], MID = [75, 86, 96], HIGH = [26, 127, 67];
+      var LOW = [176, 42, 52], MID = [62, 74, 90], HIGH = [14, 128, 70];
       function color(p) {
         var to = p < 0 ? LOW : HIGH, k = Math.min(1, Math.abs(p) / 50);
-        return 'rgb(' + MID.map(function (v, i) { return Math.round(v + (to[i] - v) * k); }).join(',') + ')';
+        return MID.map(function (v, i) { return Math.round(v + (to[i] - v) * k); }).join(',');
       }
       function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -544,78 +561,114 @@
       }
       function hideTip() { tip.classList.remove('is-on'); }
 
-      var tiles = topics.map(function (t) {
+      var tiles = topics.map(function (t, i) {
         var b = el('button', 'ttile');
         b.type = 'button';
-        b.style.background = color(t.pct);
+        b.style.setProperty('--c', color(t.pct)); b.style.setProperty('--i', i);
         b.setAttribute('aria-label', t.name + ': ' + pct(t.pct) + ' vs usual views, ' + fmt(t.views) + ' views, ' + t.rows.length + ' videos');
         b.appendChild(el('b', '', t.name));
         var val = el('span', '', pct(t.pct) + ' ');
         val.appendChild(el('small', '', t.pct > 0 ? 'above average' : t.pct < 0 ? 'below average' : 'average'));
         b.appendChild(val);
-        b.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') showTip(t, e.clientX, e.clientY); });
+        b.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && val.style.display === 'none') showTip(t, e.clientX, e.clientY); });
         b.addEventListener('pointerleave', hideTip);
         b.addEventListener('focus', function () {
-          if (!b.matches(':focus-visible')) return;
+          if (!b.matches(':focus-visible') || val.style.display !== 'none') return;
           var r = b.getBoundingClientRect(); showTip(t, r.left, r.top + r.height / 2);
         });
         b.addEventListener('blur', hideTip);
         b.addEventListener('click', function () { open(t); });
-        area.insertBefore(b, vids);
+        // The topic's most watched video, tinted in the box's color
+        var img = el('img'); img.alt = ''; img.decoding = 'async';
+        img.src = 'https://i.ytimg.com/vi/' + t.rows[0][0] + '/mqdefault.jpg';
+        b.appendChild(img);
+        area.insertBefore(b, panel);
         return b;
       });
 
+      // Swap in the sharp picture, where YouTube has one.
+      function sharpen(img) {
+        if (img._hd) return;
+        img._hd = new Image();
+        img._hd.onload = function () { if (this.naturalWidth > 400) img.src = this.src; };
+        img._hd.src = img.src.replace('mqdefault', 'maxresdefault');
+      }
+
       function layout() {
+        area.style.top = head.offsetTop + head.offsetHeight + 18 + 'px';
         var W = area.clientWidth, H = area.clientHeight;
         if (!W || !H) return;
         squarify(topics, W, H).forEach(function (r) {
-          var b = tiles[topics.indexOf(r.t)], name = b.firstChild, val = b.lastChild;
+          var b = tiles[topics.indexOf(r.t)], name = b.children[0], val = b.children[1], img = b.children[2];
           var w = Math.max(4, r.w - GAP), h = Math.max(4, r.h - GAP);
+          if (w > 330) sharpen(img);
           b.style.left = r.x + GAP / 2 + 'px'; b.style.top = r.y + GAP / 2 + 'px';
           b.style.width = w + 'px'; b.style.height = h + 'px';
           // The biggest text that fits; a box too small for its name shows it on hover.
           // If "above average" doesn't fit, it is dropped before the name is.
-          var note = val.lastChild, max = Math.max(11, Math.floor(Math.min(26, Math.sqrt(w * h) / 7.5)));
+          var note = val.lastChild, max = Math.max(11, Math.floor(Math.min(46, Math.sqrt(w * h) / 7.5)));
           name.style.display = val.style.display = '';
+          var fits = function (size) {
+            b.style.fontSize = size + 'px';
+            return name.scrollWidth <= w - 6 && name.offsetWidth <= w - 6 && val.offsetWidth <= w - 6 && name.offsetHeight + val.offsetHeight <= h - 8;
+          };
           for (var pass = 0; pass < 2; pass++) {
             note.style.display = pass ? 'none' : '';
-            for (var size = max; size >= 11; size--) {
-              b.style.fontSize = size + 'px';
-              if (name.scrollWidth <= w - 6 && name.offsetWidth <= w - 6 && val.offsetWidth <= w - 6 && name.offsetHeight + val.offsetHeight <= h - 6) return;
-            }
+            if (!fits(11)) continue;
+            var lo = 11, hi = max; // halve the range each time: 5 tries instead of 35
+            while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid - 1; }
+            b.style.fontSize = lo + 'px';
+            return;
           }
           name.style.display = val.style.display = 'none';
         });
       }
 
+      // The clicked box grows until it fills the slide, then shrinks back when closed.
+      var last = null;
+      function origin(b) {
+        var x = b.offsetLeft, y = b.offsetTop;
+        panel.style.setProperty('--from', y + 'px ' + (area.clientWidth - x - b.offsetWidth) + 'px ' + (area.clientHeight - y - b.offsetHeight) + 'px ' + x + 'px');
+      }
       function open(t) {
         hideTip();
-        vids.textContent = '';
-        t.rows.slice().sort(function (a, b) { return b[7] - a[7]; }).slice(0, 3).forEach(function (r) {
+        last = tiles[topics.indexOf(t)];
+        panel.textContent = '';
+        panel.style.setProperty('--c', color(t.pct));
+        panel.style.transition = 'none'; origin(last); void panel.offsetWidth; panel.style.transition = '';
+        var top = el('div', 'topen__top'), info = el('div'), back = el('button', '', '\u2190 All topics');
+        info.appendChild(el('b', '', t.name));
+        info.appendChild(document.createTextNode(pct(t.pct) + ' ' + (t.pct > 0 ? 'above average' : t.pct < 0 ? 'below average' : 'average') + ', ' + fmt(t.views) + ' views'));
+        back.type = 'button'; back.addEventListener('click', function () { close(true); });
+        top.appendChild(info); top.appendChild(back); panel.appendChild(top);
+        var vids = el('div', 'topen__vids');
+        t.rows.slice(0, 3).forEach(function (r) {
           var a = el('a', 'tvid');
           a.href = 'https://www.youtube.com/watch?v=' + r[0]; a.target = '_blank'; a.rel = 'noopener';
           var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + r[0] + '/mqdefault.jpg'; img.alt = ''; img.width = 320; img.height = 180;
+          if (area.clientWidth > 1000) sharpen(img);
           a.appendChild(img);
           a.appendChild(el('b', '', r[1]));
           a.appendChild(el('span', '', fmt(r[7]) + ' views'));
           vids.appendChild(a);
         });
-        nameEl.textContent = t.name + ' ' + pct(t.pct);
-        vids.hidden = false; back.hidden = false; vids.scrollTop = 0;
+        panel.appendChild(vids);
+        panel.classList.add('is-on');
         tiles.forEach(function (b) { b.tabIndex = -1; });
-        last = tiles[topics.indexOf(t)];
         back.focus({ preventScroll: true });
       }
-      var last = null;
       function close(refocus) {
-        vids.hidden = true; back.hidden = true; nameEl.textContent = niche;
+        if (!panel.classList.contains('is-on')) return;
+        origin(last);
+        panel.classList.remove('is-on');
         tiles.forEach(function (b) { b.tabIndex = 0; });
-        if (refocus && last) last.focus({ preventScroll: true });
+        if (refocus) last.focus({ preventScroll: true });
       }
-      back.addEventListener('click', function () { close(true); });
+      panel.addEventListener('click', function (e) { if (!e.target.closest('a, button')) close(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
 
       layout();
-      if (window.ResizeObserver) new ResizeObserver(layout).observe(area); else window.addEventListener('resize', layout);
+      if (window.ResizeObserver) new ResizeObserver(layout).observe(scene); else window.addEventListener('resize', layout);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
       new MutationObserver(function () {
         if (scene.classList.contains('is-active')) layout(); else { hideTip(); close(false); }
