@@ -120,7 +120,8 @@
     .scene--book { position: relative; overflow: hidden !important; padding-bottom: 84px; }
     .scene--book .scene__inner { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-block: 0; }
     .scene__inner > .cal { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1000px; margin: 22px auto 0 !important; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-lg); background: #1f1f1f; }
-    .cal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .cal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s; }
+    .cal.is-ready iframe { opacity: 1; }
     .cal__wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: 1.1rem; }
     .cal__wait a { color: var(--text); text-decoration: underline; }
 
@@ -321,7 +322,7 @@
     <section class="scene scene--cta scene--book" id="next" data-glow="50 55 .24">
       <div class="scene__inner scene__inner--wide">
         <h2 class="display s-tool" data-words>Your first video <span class="outline">is free.</span></h2>
-        <!-- Calendly, loaded one slide early. A finished booking goes to booked.html -->
+        <!-- Calendly, loaded two slides early. A finished booking goes to booked.html -->
         <div class="cal" id="cal" data-stay data-url="https://calendly.com/mihnea17/ikim-channel-review" data-done="booked.html">
           <p class="cal__wait" id="calWait">Loading times&hellip;</p>
         </div>
@@ -969,7 +970,7 @@
     })();
   </script>
   <script>
-    // Booking: Calendly inside the last slide. It loads when the slide before it opens, so the
+    // Booking: Calendly inside the last slide. It starts loading two slides early, so the
     // calendar is ready in time, and a finished booking moves on to the page in data-done.
     (function () {
       var box = document.getElementById('cal'), wait = document.getElementById('calWait');
@@ -987,14 +988,14 @@
         var m = document.createElement('div'); m.style.cssText = 'position:absolute;width:60px;height:60px;overflow:scroll;visibility:hidden';
         box.appendChild(m); f.style.width = 'calc(100% + ' + (m.offsetWidth - m.clientWidth) + 'px)'; m.remove();
         box.appendChild(f);
-        setTimeout(function () { if (wait) link(); }, 12000);
+        setTimeout(function () { if (wait) { link(); box.classList.add('is-ready'); } }, 15000);
       }
       window.addEventListener('message', function (e) {
         if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
-        if (e.data.event === 'calendly.event_type_viewed' && wait) { wait.remove(); wait = null; }
+        if (e.data.event === 'calendly.event_type_viewed' && wait) { wait.remove(); wait = null; box.classList.add('is-ready'); }
         if (e.data.event === 'calendly.event_scheduled') location.href = box.getAttribute('data-done');
       });
-      ['offer', 'next'].forEach(function (id) {
+      ['formats', 'offer', 'next'].forEach(function (id) {
         var s = document.getElementById(id);
         if (!s) return;
         new MutationObserver(function () { if (s.classList.contains('is-active')) start(); }).observe(s, { attributes: true, attributeFilter: ['class'] });
