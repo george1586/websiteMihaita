@@ -70,6 +70,7 @@
     .ttile:hover, .ttile:focus-visible { filter: brightness(1.22); outline: 2px solid #fff; outline-offset: -2px; z-index: 1; }
     .ttile b { font-weight: 700; }
     .ttile span { font-size: .82em; font-weight: 500; }
+    .ttile small { display: inline-block; white-space: nowrap; color: rgba(255, 255, 255, .62); font-size: max(9px, .62em); font-weight: 500; }
     .tmap__vids { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-content: center; padding: 10px; overflow-y: auto; background: #1b1b1d; }
     .tmap__vids[hidden] { display: none; }
     .tvid { color: var(--text); text-decoration: none; }
@@ -258,7 +259,7 @@
           <div class="tmap__bar"><span id="tmapName">Mindset Coaching</span><span class="tmap__hint">Click a topic</span><button class="tmap__back" id="tmapBack" type="button" hidden>&larr; All topics</button></div>
           <div class="tmap__area" id="tmapArea"><div class="tmap__vids" id="tmapVids" hidden></div></div>
         </div>
-        <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below usual <i></i> Above usual</span></p>
+        <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below average <i></i> Above average</span></p>
       </div>
     </section>
 
@@ -592,7 +593,9 @@
         b.style.background = color(t.pct);
         b.setAttribute('aria-label', t.name + ': ' + pct(t.pct) + ' vs usual views, ' + fmt(t.views) + ' views, ' + t.rows.length + ' videos');
         b.appendChild(el('b', '', t.name));
-        b.appendChild(el('span', '', pct(t.pct)));
+        var val = el('span', '', pct(t.pct) + ' ');
+        val.appendChild(el('small', '', t.pct > 0 ? 'above average' : t.pct < 0 ? 'below average' : 'average'));
+        b.appendChild(val);
         b.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') showTip(t, e.clientX, e.clientY); });
         b.addEventListener('pointerleave', hideTip);
         b.addEventListener('focus', function () {
@@ -614,11 +617,15 @@
           b.style.left = r.x + GAP / 2 + 'px'; b.style.top = r.y + GAP / 2 + 'px';
           b.style.width = w + 'px'; b.style.height = h + 'px';
           // The biggest text that fits; a box too small for its name shows it on hover.
+          // If "above average" doesn't fit, it is dropped before the name is.
+          var note = val.lastChild, max = Math.max(11, Math.floor(Math.min(26, Math.sqrt(w * h) / 7.5)));
           name.style.display = val.style.display = '';
-          var size = Math.min(26, Math.sqrt(w * h) / 7.5);
-          for (size = Math.max(11, Math.floor(size)); size >= 11; size--) {
-            b.style.fontSize = size + 'px';
-            if (name.scrollWidth <= w - 6 && name.offsetWidth <= w - 6 && name.offsetHeight + val.offsetHeight <= h - 6) return;
+          for (var pass = 0; pass < 2; pass++) {
+            note.style.display = pass ? 'none' : '';
+            for (var size = max; size >= 11; size--) {
+              b.style.fontSize = size + 'px';
+              if (name.scrollWidth <= w - 6 && name.offsetWidth <= w - 6 && val.offsetWidth <= w - 6 && name.offsetHeight + val.offsetHeight <= h - 6) return;
+            }
           }
           name.style.display = val.style.display = 'none';
         });
