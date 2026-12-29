@@ -117,6 +117,8 @@
     .wcard b { display: block; padding-right: 36px; color: var(--text); font-family: var(--f-display); font-size: 2.1rem; line-height: 1.1; text-transform: uppercase; }
     .wcard a { display: block; margin-top: 16px; color: var(--text); font-weight: 600; text-decoration: none; }
     .wcard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 10px; object-fit: cover; border-radius: 10px; }
+    .btn--book { padding: 22px 52px; font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+
     /* Title formats: pick one, see its best videos */
     .fpick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .fpick button { padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: #1b1b1d; color: var(--text); font: 600 .98rem ui-monospace, Consolas, Menlo, monospace; cursor: pointer; }
@@ -129,13 +131,6 @@
     .fvids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; min-height: clamp(210px, 34vh, 290px); align-content: start; }
     .fvids .tvid b, .topen .tvid b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
-    .scene__inner > .steps { margin-top: clamp(28px, 5vh, 52px); }
-    .steps li { padding: 28px 18px; border: 1px solid var(--border); border-radius: var(--r-lg); }
-    .steps b { display: block; font-family: var(--f-display); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; text-transform: uppercase; }
-    .steps span { display: block; margin-top: 8px; color: var(--muted); }
-    .steps .is-you { border-color: var(--accent); background: rgba(var(--accent-rgb), .12); }
-    .steps .is-you span { color: var(--text); }
 
     @media (max-width: 760px) {
       .tfull { bottom: 84px; }
@@ -172,8 +167,6 @@
       .wcard img { margin: 0; border-radius: 6px; }
       .wcard a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
       .refs .views { margin: 0; text-align: left; }
-      .steps { grid-template-columns: 1fr; gap: 12px; }
-      .steps li { padding: 18px; }
     }
   </style>
   <!-- PostHog: heatmaps, click maps, session recordings. Settings and project token live in posthog.js. -->
@@ -302,29 +295,58 @@
     </section>
 
     <!-- ============ 7 · THE PROCESS ============ -->
-    <section class="scene" id="offer" data-glow="50 40 .16">
+    <section class="scene" id="offer" data-glow="20 40 .16">
       <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>You record. <span class="outline">We do the rest.</span></h2>
-        <ol class="steps">
-          <li data-in="pop"><b>We write</b><span>The script</span></li>
-          <li class="is-you" data-in="pop"><b>You record</b><span>1&ndash;2 hours a week</span></li>
-          <li data-in="pop"><b>We finish</b><span>Editing, thumbnail, SEO</span></li>
+        <h2 class="display s-lg" data-words>choosing the idea is only 15% of the process</h2>
+
+        <!-- the whole process; only "Ideating" is what this page has covered -->
+        <ol class="flow" aria-label="Our process">
+          <li class="fstep fstep--done" data-in="pop" data-step="110">
+            <span class="fstep__dot"><span class="tick" aria-hidden="true">&#10003;</span></span>
+            <span class="fstep__n">01</span>
+            <b class="fstep__t">Ideating</b>
+            <span class="fstep__who">What you just saw</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">02</span>
+            <b class="fstep__t">Scripting</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep fstep--you" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">03</span>
+            <b class="fstep__t">Recording</b>
+            <span class="fstep__who">You, 1&ndash;2 hrs/week</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">04</span>
+            <b class="fstep__t">Editing</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">05</span>
+            <b class="fstep__t">Thumbnails</b>
+            <span class="fstep__who">We do it</span>
+          </li>
+          <li class="fstep" data-in data-step="110">
+            <span class="fstep__dot"></span>
+            <span class="fstep__n">06</span>
+            <b class="fstep__t">SEO</b>
+            <span class="fstep__who">We do it</span>
+          </li>
         </ol>
       </div>
     </section>
 
     <!-- ============ 8 · NEXT STEP ============ -->
-    <section class="scene scene--cta" id="next" data-glow="50 58 .22">
+    <section class="scene scene--cta" id="next" data-glow="50 55 .24">
       <div class="scene__inner">
-        <h2 class="display s-md" data-words>Your first video <span class="outline">is free.</span></h2>
-        <!-- the VSL: same Wistia media as the home page -->
-        <figure class="vsl vsl--end" data-in="pop" data-wait="150">
-          <div class="vsl__frame">
-            <wistia-player media-id="msg6pk9q2r" aspect="1.7777777777777777"></wistia-player>
-          </div>
-        </figure>
-        <div class="cta" data-in data-wait="300">
-          <a class="btn btn--accent btn--lg" href="book.html">Book a call</a>
+        <h2 class="display s-xl" data-words>Your first video <span class="outline">is free.</span></h2>
+        <div class="cta" data-in="pop" data-wait="150">
+          <a class="btn btn--accent btn--lg btn--book" href="book.html">Book a call</a>
         </div>
       </div>
     </section>
@@ -338,8 +360,6 @@
   </button>
 
   <!-- ✎ the research data for page 3 -->
-  <script src="https://fast.wistia.com/player.js" async></script>
-  <script src="https://fast.wistia.com/embed/msg6pk9q2r.js" async type="module"></script>
   <script src="assets/clients/niche-life-coaching-outliers.js"></script>
   <script>
     // Click-to-play YouTube: swap the thumbnail for the player, and take the
@@ -367,16 +387,6 @@
           }
         }).observe(scene, { attributes: true, attributeFilter: ['class'] });
       });
-    })();
-
-    // VSL: pause it when its scene is left.
-    (function () {
-      var p = document.querySelector('.vsl--end wistia-player');
-      var scene = p && p.closest('.scene');
-      if (!scene) return;
-      new MutationObserver(function () {
-        if (!scene.classList.contains('is-active') && typeof p.pause === 'function') p.pause();
-      }).observe(scene, { attributes: true, attributeFilter: ['class'] });
     })();
 
     // Research wall: every scored video, from window.RESEARCH. Videos grow as
