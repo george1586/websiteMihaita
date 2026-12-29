@@ -950,10 +950,13 @@
       if (!pick || !window.RESEARCH || !window.FORMATS) return;
       var byId = {};
       window.RESEARCH.forEach(function (r) { byId[r[0]] = r; });
+      // A format needs at least 3 real examples to be shown.
+      var formats = window.FORMATS.filter(function (f) { return f[1].filter(function (id) { return byId[id]; }).length >= 3; });
+      if (!formats.length) return;
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
       function show(i) {
         Array.prototype.forEach.call(pick.children, function (b, k) { b.setAttribute('aria-pressed', k === i); });
-        var rows = window.FORMATS[i][1].map(function (id) { return byId[id]; }).filter(Boolean).sort(function (a, b) { return b[4] - a[4]; });
+        var rows = formats[i][1].map(function (id) { return byId[id]; }).filter(Boolean).sort(function (a, b) { return b[4] - a[4]; });
         var h = rows.length >> 1, med = rows.length % 2 ? rows[h][4] : (rows[h - 1][4] + rows[h][4]) / 2, p = Math.round((med - 1) * 100);
         stat.textContent = '';
         stat.appendChild(el('b', (p > 0 ? '+' : '') + p + '%'));
@@ -967,7 +970,7 @@
           box.appendChild(a);
         });
       }
-      window.FORMATS.forEach(function (f, i) {
+      formats.forEach(function (f, i) {
         var b = el('button'); b.type = 'button';
         f[0].split(/(\[[^\]]+\])/).forEach(function (s) { if (s) b.appendChild(s[0] === '[' ? el('em', s) : document.createTextNode(s)); });
         b.addEventListener('click', function () { show(i); });
