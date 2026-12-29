@@ -56,9 +56,65 @@
     .card__x small { color: var(--muted); font-family: var(--f-sans); font-size: .85rem; font-weight: 600; }
     .card__t { padding: 10px 18px 20px; font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.3; }
 
-    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
-    .scene__inner > .chips { margin-top: clamp(28px, 5vh, 52px); }
-    .chips li { padding: 14px 26px; border: 1px solid var(--border); border-radius: 999px; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.5rem); line-height: 1.1; text-transform: uppercase; }
+    /* Topic map: box size = total views, color = views vs the channel's usual */
+    .tmap { position: relative; padding: 0 6px 6px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #1b1b1d; text-align: left; overflow: hidden; }
+    .scene__inner > .tmap { margin-top: clamp(20px, 3.4vh, 34px); }
+    .tmap__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 0 8px; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .tmap__back { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text); font: inherit; white-space: nowrap; letter-spacing: 0; text-transform: none; cursor: pointer; }
+    .tmap__back[hidden] { display: none; }
+    .tmap__hint { color: var(--dim); font-weight: 600; letter-spacing: 0; text-transform: none; }
+    .tmap__back:not([hidden]) { display: block; }
+    .tmap__hint:has(+ .tmap__back:not([hidden])) { display: none; }
+    .tmap__area { position: relative; height: clamp(300px, 54vh, 560px); }
+    .ttile { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 4px; border: 0; border-radius: 4px; color: #fff; font-family: var(--f-sans); text-align: center; line-height: 1.15; overflow: hidden; cursor: pointer; transition: filter .15s; }
+    .ttile:hover, .ttile:focus-visible { filter: brightness(1.22); outline: 2px solid #fff; outline-offset: -2px; z-index: 1; }
+    .ttile b { font-weight: 700; }
+    .ttile span { font-size: .82em; font-weight: 500; }
+    .tmap__vids { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-content: center; padding: 10px; overflow-y: auto; background: #1b1b1d; }
+    .tmap__vids[hidden] { display: none; }
+    .tvid { color: var(--text); text-decoration: none; }
+    .tvid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); }
+    .tvid b { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.3; }
+    .tvid span { display: block; margin-top: 4px; color: var(--muted); font-size: .85rem; }
+    .tkey { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; color: var(--muted); font-size: .88rem; }
+    .scene__inner > .tkey { margin-top: 14px; }
+    .tkey__scale { display: inline-flex; align-items: center; gap: 8px; }
+    .tkey__scale i { width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #a33a3a, #4b5660, #1a7f43); }
+    .ttip { position: fixed; left: 0; top: 0; z-index: 60; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r); background: #101011; color: var(--text); font-size: .85rem; line-height: 1.45; text-align: left; pointer-events: none; opacity: 0; }
+    .ttip.is-on { opacity: 1; }
+    .ttip b { display: block; font-size: 1rem; }
+
+    /* Word map: title words, linked when the same titles use both */
+    .wmap__grid { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 8px; }
+    .wmap__area { position: relative; height: clamp(300px, 54vh, 560px); border-radius: 8px; background: #151517; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .wmap__area.is-drag { cursor: grabbing; }
+    .wmap__area.is-near { touch-action: none; }
+    .wmap__area svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .wmap__area line { stroke: #fff; stroke-opacity: .1; transition: stroke-opacity .3s; }
+    .wmap__area.is-sel line { stroke-opacity: .03; }
+    .wmap__area.is-sel line.is-lit { stroke-opacity: .6; }
+    .wnode { position: absolute; left: 0; top: 0; padding: .32em .75em; border: 0; border-radius: 999px; color: #fff; font-family: var(--f-sans); font-weight: 700; line-height: 1.15; white-space: nowrap; cursor: pointer; transition: opacity .3s, filter .15s; }
+    .wnode:hover, .wnode:focus-visible { filter: brightness(1.22); outline: 2px solid #fff; z-index: 2; }
+    .wmap__area.is-sel .wnode { opacity: .14; }
+    .wmap__area.is-sel .wnode.is-lit { opacity: 1; z-index: 1; }
+    .wmap__area.is-sel .wnode.is-on { outline: 3px solid #fff; z-index: 3; }
+    .wzoom { display: flex; gap: 6px; margin-left: auto; }
+    .wzoom button { width: 28px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: #202023; color: var(--text); font: 700 1.1rem var(--f-sans); cursor: pointer; }
+    .wcard { display: flex; flex-direction: column; justify-content: center; padding: 14px; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+    .wcard b { display: block; color: var(--text); font-family: var(--f-display); font-size: 1.9rem; line-height: 1.1; text-transform: uppercase; }
+    .wcard a { display: block; margin-top: 14px; color: var(--text); font-weight: 600; text-decoration: none; }
+    .wcard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 8px; object-fit: cover; border-radius: 8px; }
+    /* Title formats: pick one, see its best videos */
+    .fpick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .fpick button { padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: #1b1b1d; color: var(--text); font: 600 .98rem ui-monospace, Consolas, Menlo, monospace; cursor: pointer; }
+    .fpick em, .fstat em { color: #ff7b86; font-style: normal; }
+    .fpick button:hover { border-color: #fff; }
+    .fpick button[aria-pressed="true"] { border-color: var(--accent); background: rgba(var(--accent-rgb), .16); }
+    .scene__inner > .fmtbox { margin-top: 18px; padding: 18px 20px 22px; }
+    .fstat { margin: 0 0 16px; color: var(--muted); }
+    .fstat b { margin-right: 6px; color: var(--text); font-family: var(--f-display); font-size: 1.9rem; line-height: 1; }
+    .fvids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; min-height: clamp(210px, 34vh, 290px); align-content: start; }
+    .fvids .tvid b, .tmap__vids .tvid b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
     .scene__inner > .steps { margin-top: clamp(28px, 5vh, 52px); }
@@ -69,6 +125,30 @@
     .steps .is-you span { color: var(--text); }
 
     @media (max-width: 760px) {
+      .tmap__area { height: clamp(300px, 52vh, 480px); }
+      .tmap__vids { grid-template-columns: 1fr; gap: 12px; align-content: start; }
+      .tvid { display: grid; grid-template-columns: 42% 1fr; column-gap: 12px; align-content: center; }
+      .tvid img { grid-row: 1 / span 2; }
+      .tvid b { margin: 0; align-self: end; font-size: .9rem; }
+      .wmap .tmap__bar > span:first-child { display: none; }
+      .fpick { gap: 7px; }
+      .fpick button { padding: 8px 11px; font-size: .74rem; }
+      .scene__inner > .fmtbox { margin-top: 14px; padding: 12px; }
+      .fstat { margin-bottom: 10px; font-size: .82rem; }
+      .fstat b { font-size: 1.4rem; }
+      .fvids { grid-template-columns: 1fr; gap: 10px; min-height: 250px; }
+      .fvids .tvid b { -webkit-line-clamp: 2; }
+      .tkey { flex-wrap: nowrap; gap: 14px; font-size: .68rem; white-space: nowrap; }
+      .tkey__scale { gap: 5px; }
+      .tkey__scale i { width: 34px; }
+      .wmap__grid { grid-template-columns: 1fr; gap: 4px; }
+      .wmap__area { height: clamp(225px, 36vh, 420px); }
+      .wcard { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; align-items: center; height: 92px; padding: 6px 8px; font-size: .78rem; overflow: hidden; }
+      .wcard b { font-size: 1.3rem; }
+      .wcard a { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: center; margin: 0; font-size: .74rem; line-height: 1.25; max-height: 80px; overflow: hidden; }
+      .wcard img { margin: 0; }
+      .wcard a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+      .wcard > p:only-child { grid-column: 1 / -1; text-align: center; }
       .refs .views { margin: 0; text-align: left; }
       .cards, .steps { grid-template-columns: 1fr; gap: 12px; }
       .card { display: grid; grid-template-columns: 42% 1fr; align-content: center; }
@@ -76,8 +156,6 @@
       .card__x { padding: 12px 14px 0; font-size: 1.8rem; }
       .card__x small { font-size: .72rem; }
       .card__t { padding: 6px 14px 12px; font-size: 1rem; }
-      .chips { gap: 10px; }
-      .chips li { padding: 11px 18px; }
       .steps li { padding: 18px; }
     }
   </style>
@@ -96,7 +174,7 @@
         decoding="async">
     </a>
     <ol class="sprog" id="sprog" aria-label="Story progress"></ol>
-    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">07</span></p>
+    <p class="scount" aria-hidden="true"><b id="scountNow">01</b> / <span id="scountTotal">09</span></p>
   </header>
 
   <main class="story" id="story">
@@ -171,7 +249,20 @@
       </div>
     </section>
 
-    <!-- ============ 4 · IDEAS ============ -->
+    <!-- ============ 4 · TOPIC MAP ============ -->
+    <section class="scene" id="topics" data-glow="50 60 .14">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-md" data-words>What people watch <span class="outline">in your niche.</span></h2>
+        <!-- ✎ their niche. Topics: assets/clients/niche-life-coaching-topics.js -->
+        <div class="tmap" data-stay data-in="pop">
+          <div class="tmap__bar"><span id="tmapName">Mindset Coaching</span><span class="tmap__hint">Click a topic</span><button class="tmap__back" id="tmapBack" type="button" hidden>&larr; All topics</button></div>
+          <div class="tmap__area" id="tmapArea"><div class="tmap__vids" id="tmapVids" hidden></div></div>
+        </div>
+        <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below usual <i></i> Above usual</span></p>
+      </div>
+    </section>
+
+    <!-- ============ 5 · IDEAS ============ -->
     <section class="scene" id="ideas" data-glow="50 60 .18">
       <div class="scene__inner scene__inner--wide">
         <h2 class="display s-lg" data-words>3 video ideas <span class="outline">for you.</span></h2>
@@ -205,22 +296,36 @@
       </div>
     </section>
 
-    <!-- ============ 5 · WORDS ============ -->
-    <section class="scene" id="words" data-glow="70 30 .16">
+    <!-- ============ 6 · WORD MAP ============ -->
+    <section class="scene" id="words" data-glow="50 60 .14">
       <div class="scene__inner scene__inner--wide">
-        <h2 class="display s-lg" data-words>Title words that work.</h2>
-        <!-- ✎ the top 5 words by median outlier score -->
-        <ul class="chips">
-          <li data-in="pop">Focus</li>
-          <li data-in="pop">Every day</li>
-          <li data-in="pop">Discipline</li>
-          <li data-in="pop">Real reason</li>
-          <li data-in="pop">Yourself</li>
-        </ul>
+        <h2 class="display s-md" data-words>Title words <span class="outline">that go together.</span></h2>
+        <!-- ✎ words: assets/clients/niche-life-coaching-words.js -->
+        <div class="tmap wmap" data-stay data-in="pop">
+          <div class="tmap__bar"><span>Mindset Coaching</span><span class="wzoom"><button type="button" data-z="1.35" aria-label="Zoom in">+</button><button type="button" data-z="0.74" aria-label="Zoom out">&minus;</button></span><span class="tmap__hint">Click a word</span><button class="tmap__back" id="wmapBack" type="button" hidden>&larr; All words</button></div>
+          <div class="wmap__grid">
+            <div class="wmap__area" id="wmapArea"><svg aria-hidden="true"></svg></div>
+            <div class="wcard" id="wcard" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="tkey" data-in><span>Bigger word = used more</span><span class="tkey__scale">Below usual <i></i> Above usual</span></p>
       </div>
     </section>
 
-    <!-- ============ 6 · THE PROCESS ============ -->
+    <!-- ============ 7 · TITLE FORMATS ============ -->
+    <section class="scene" id="formats" data-glow="50 60 .14">
+      <div class="scene__inner scene__inner--wide">
+        <h2 class="display s-md" data-words>Title formats <span class="outline">that work.</span></h2>
+        <!-- ✎ formats: assets/clients/niche-life-coaching-formats.js -->
+        <div class="fpick" id="fpick" data-stay data-in="pop"></div>
+        <div class="tmap fmtbox" data-stay data-in="pop">
+          <p class="fstat" id="fstat" aria-live="polite"></p>
+          <div class="fvids" id="fvids"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8 · THE PROCESS ============ -->
     <section class="scene" id="offer" data-glow="50 40 .16">
       <div class="scene__inner scene__inner--wide">
         <h2 class="display s-lg" data-words>You record. <span class="outline">We do the rest.</span></h2>
@@ -232,7 +337,7 @@
       </div>
     </section>
 
-    <!-- ============ 7 · NEXT STEP ============ -->
+    <!-- ============ 9 · NEXT STEP ============ -->
     <section class="scene scene--cta" id="next" data-glow="50 58 .22">
       <div class="scene__inner">
         <h2 class="display s-md" data-words>Your first video <span class="outline">is free.</span></h2>
@@ -411,6 +516,357 @@
         current = null;
         tip.classList.remove('is-on');
       });
+    })();
+  </script>
+  <script src="assets/clients/niche-life-coaching-topics.js"></script>
+  <script>
+    // Topic map: a squarified treemap of window.TOPICS. Box area = total views of the
+    // topic's videos. The % = the median video's views vs its channel's usual views.
+    (function () {
+      var area = document.getElementById('tmapArea'), vids = document.getElementById('tmapVids');
+      var back = document.getElementById('tmapBack'), nameEl = document.getElementById('tmapName');
+      if (!area || !window.RESEARCH || !window.TOPICS) return;
+      var scene = area.closest('.scene'), niche = nameEl.textContent, GAP = 3;
+      var byId = {};
+      window.RESEARCH.forEach(function (r) { byId[r[0]] = r; });
+      var topics = window.TOPICS.map(function (t) {
+        var rows = t[1].map(function (id) { return byId[id]; }).filter(Boolean);
+        var m = rows.map(function (r) { return r[4]; }).sort(function (a, b) { return a - b; });
+        var h = m.length >> 1, med = m.length % 2 ? m[h] : (m[h - 1] + m[h]) / 2;
+        return { name: t[0], rows: rows, pct: Math.round((med - 1) * 100), views: rows.reduce(function (s, r) { return s + r[7]; }, 0) };
+      }).sort(function (a, b) { return b.views - a.views; });
+
+      var fmt = function (n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n); };
+      var pct = function (p) { return (p > 0 ? '+' : p < 0 ? '\u2212' : '') + Math.abs(p) + '%'; };
+      var LOW = [163, 58, 58], MID = [75, 86, 96], HIGH = [26, 127, 67];
+      function color(p) {
+        var to = p < 0 ? LOW : HIGH, k = Math.min(1, Math.abs(p) / 50);
+        return 'rgb(' + MID.map(function (v, i) { return Math.round(v + (to[i] - v) * k); }).join(',') + ')';
+      }
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+
+      // Squarified layout: fill the short side row by row, keeping boxes near square.
+      function squarify(items, W, H) {
+        var total = items.reduce(function (s, t) { return s + t.views; }, 0), scale = W * H / total;
+        var x = 0, y = 0, w = W, h = H, out = [], i = 0;
+        while (i < items.length) {
+          var side = Math.min(w, h), row = [], sum = 0, worst = Infinity;
+          while (i < items.length) {
+            var a = items[i].views * scale, s = sum + a;
+            var big = Math.max(a, row.length ? row[0].a : a), small = a;
+            var ratio = Math.max(side * side * big / (s * s), s * s / (side * side * small));
+            if (ratio > worst) break;
+            row.push({ t: items[i], a: a }); sum = s; worst = ratio; i++;
+          }
+          var thick = sum / side, at = 0;
+          row.forEach(function (r) {
+            var len = r.a / thick;
+            out.push(w >= h ? { t: r.t, x: x, y: y + at, w: thick, h: len } : { t: r.t, x: x + at, y: y, w: len, h: thick });
+            at += len;
+          });
+          if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; }
+        }
+        return out;
+      }
+
+      var tip = el('div', 'ttip'); tip.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(tip);
+      function showTip(t, x, y) {
+        tip.textContent = '';
+        tip.appendChild(el('b', '', t.name + '  ' + pct(t.pct)));
+        tip.appendChild(el('div', '', fmt(t.views) + ' views, ' + t.rows.length + ' videos'));
+        tip.classList.add('is-on');
+        var left = Math.min(x + 16, innerWidth - tip.offsetWidth - 8), top = Math.min(y + 16, innerHeight - tip.offsetHeight - 8);
+        tip.style.transform = 'translate(' + Math.max(8, left) + 'px,' + Math.max(8, top) + 'px)';
+      }
+      function hideTip() { tip.classList.remove('is-on'); }
+
+      var tiles = topics.map(function (t) {
+        var b = el('button', 'ttile');
+        b.type = 'button';
+        b.style.background = color(t.pct);
+        b.setAttribute('aria-label', t.name + ': ' + pct(t.pct) + ' vs usual views, ' + fmt(t.views) + ' views, ' + t.rows.length + ' videos');
+        b.appendChild(el('b', '', t.name));
+        b.appendChild(el('span', '', pct(t.pct)));
+        b.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') showTip(t, e.clientX, e.clientY); });
+        b.addEventListener('pointerleave', hideTip);
+        b.addEventListener('focus', function () {
+          if (!b.matches(':focus-visible')) return;
+          var r = b.getBoundingClientRect(); showTip(t, r.left, r.top + r.height / 2);
+        });
+        b.addEventListener('blur', hideTip);
+        b.addEventListener('click', function () { open(t); });
+        area.insertBefore(b, vids);
+        return b;
+      });
+
+      function layout() {
+        var W = area.clientWidth, H = area.clientHeight;
+        if (!W || !H) return;
+        squarify(topics, W, H).forEach(function (r) {
+          var b = tiles[topics.indexOf(r.t)], name = b.firstChild, val = b.lastChild;
+          var w = Math.max(4, r.w - GAP), h = Math.max(4, r.h - GAP);
+          b.style.left = r.x + GAP / 2 + 'px'; b.style.top = r.y + GAP / 2 + 'px';
+          b.style.width = w + 'px'; b.style.height = h + 'px';
+          // The biggest text that fits; a box too small for its name shows it on hover.
+          name.style.display = val.style.display = '';
+          var size = Math.min(26, Math.sqrt(w * h) / 7.5);
+          for (size = Math.max(11, Math.floor(size)); size >= 11; size--) {
+            b.style.fontSize = size + 'px';
+            if (name.scrollWidth <= w - 6 && name.offsetWidth <= w - 6 && name.offsetHeight + val.offsetHeight <= h - 6) return;
+          }
+          name.style.display = val.style.display = 'none';
+        });
+      }
+
+      function open(t) {
+        hideTip();
+        vids.textContent = '';
+        t.rows.slice().sort(function (a, b) { return b[7] - a[7]; }).slice(0, 3).forEach(function (r) {
+          var a = el('a', 'tvid');
+          a.href = 'https://www.youtube.com/watch?v=' + r[0]; a.target = '_blank'; a.rel = 'noopener';
+          var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + r[0] + '/mqdefault.jpg'; img.alt = ''; img.width = 320; img.height = 180;
+          a.appendChild(img);
+          a.appendChild(el('b', '', r[1]));
+          a.appendChild(el('span', '', fmt(r[7]) + ' views'));
+          vids.appendChild(a);
+        });
+        nameEl.textContent = t.name + ' ' + pct(t.pct);
+        vids.hidden = false; back.hidden = false; vids.scrollTop = 0;
+        tiles.forEach(function (b) { b.tabIndex = -1; });
+        last = tiles[topics.indexOf(t)];
+        back.focus({ preventScroll: true });
+      }
+      var last = null;
+      function close(refocus) {
+        vids.hidden = true; back.hidden = true; nameEl.textContent = niche;
+        tiles.forEach(function (b) { b.tabIndex = 0; });
+        if (refocus && last) last.focus({ preventScroll: true });
+      }
+      back.addEventListener('click', function () { close(true); });
+
+      layout();
+      if (window.ResizeObserver) new ResizeObserver(layout).observe(area); else window.addEventListener('resize', layout);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      new MutationObserver(function () {
+        if (scene.classList.contains('is-active')) layout(); else { hideTip(); close(false); }
+      }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+    })();
+  </script>
+  <script src="assets/clients/niche-life-coaching-words.js"></script>
+  <script>
+    // Word map: two words are linked when at least 2 titles use both. Click a word to
+    // move there and light up its links; drag to look around, + and - to zoom.
+    (function () {
+      var area = document.getElementById('wmapArea'), card = document.getElementById('wcard'), back = document.getElementById('wmapBack');
+      if (!area || !window.RESEARCH || !window.WORDS) return;
+      var svg = area.querySelector('svg'), scene = area.closest('.scene'), byId = {};
+      window.RESEARCH.forEach(function (r) { byId[r[0]] = r; });
+      var all = window.WORDS.map(function (w) {
+        var rows = w[1].map(function (id) { return byId[id]; }).filter(Boolean);
+        var m = rows.map(function (r) { return r[4]; }).sort(function (a, b) { return a - b; });
+        var h = m.length >> 1, med = m.length % 2 ? m[h] : (m[h - 1] + m[h]) / 2;
+        return { name: w[0], ids: w[1], rows: rows, n: rows.length, pct: Math.round((med - 1) * 100) };
+      }).sort(function (a, b) { return b.n - a.n; });
+      var pct = function (p) { return (p > 0 ? '+' : p < 0 ? '\u2212' : '') + Math.abs(p) + '%'; };
+      function color(p) {
+        var to = p < 0 ? [163, 58, 58] : [26, 127, 67], k = Math.min(1, Math.abs(p) / 50);
+        return 'rgb(' + [75, 86, 96].map(function (v, i) { return Math.round(v + (to[i] - v) * k); }).join(',') + ')';
+      }
+      all.forEach(function (n) {
+        var b = n.el = document.createElement('button');
+        b.type = 'button'; b.className = 'wnode'; b.textContent = n.name;
+        b.style.background = color(n.pct);
+        b.addEventListener('click', function () { if (!moved) select(n); });
+        area.appendChild(b);
+      });
+
+      var nodes = [], links = [], sel = null, moved = false, W = 0, H = 0, raf = 0;
+      var cam = { x: 0, y: 0, k: 1 };
+
+      function build() {
+        if (area.clientWidth === W && area.clientHeight === H) return;
+        W = area.clientWidth; H = area.clientHeight;
+        if (!W || !H) return;
+        // Small screens get fewer words, so they stay readable.
+        var small = W < 500, max = Math.max(12, Math.floor(W * H / 5200));
+        nodes = all.slice(0, max); links = []; svg.textContent = '';
+        for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+          var both = nodes[i].ids.filter(function (id) { return nodes[j].ids.indexOf(id) >= 0; }).length;
+          if (both >= 2) links.push({ a: nodes[i], b: nodes[j], n: both });
+        }
+        nodes = nodes.filter(function (n) { return links.some(function (l) { return l.a === n || l.b === n; }); });
+        all.forEach(function (n) { n.el.style.display = nodes.indexOf(n) < 0 ? 'none' : ''; });
+        links.forEach(function (l) {
+          l.el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.el.setAttribute('stroke-width', Math.min(5, l.n * .6));
+          svg.appendChild(l.el);
+        });
+        nodes.forEach(function (n, i) {
+          n.el.style.fontSize = Math.round(Math.min(small ? 20 : 30, (small ? 9 : 10) + Math.sqrt(n.n) * (small ? 1 : 1.8))) + 'px';
+          n.w = n.el.offsetWidth; n.h = n.el.offsetHeight;
+          var a = i * 2.4, r = Math.sqrt(i / nodes.length) * .45;
+          n.x = W / 2 + Math.cos(a) * r * W; n.y = H / 2 + Math.sin(a) * r * H;
+        });
+        // Linked words pull together, all words push apart, nothing overlaps.
+        var gap = small ? 5 : 12, asp = W / H;
+        for (var s = 0; s < 420; s++) {
+          var heat = 1 - s / 420;
+          links.forEach(function (l) {
+            var hub = l.a === nodes[0] ? .004 : .03, dx = l.b.x - l.a.x, dy = l.b.y - l.a.y;
+            l.a.x += dx * hub * heat * .5; l.a.y += dy * hub * heat * .5; l.b.x -= dx * hub * heat; l.b.y -= dy * hub * heat;
+          });
+          for (var p = 0; p < nodes.length; p++) for (var q = p + 1; q < nodes.length; q++) {
+            var A = nodes[p], B = nodes[q], ex = B.x - A.x || .1, ey = B.y - A.y || .1;
+            var d2 = ex * ex / asp + ey * ey * asp + 60, f = heat * W * H / (small ? 150 : 330) / d2;
+            ex *= f / 12; ey *= f / 12;
+            A.x -= ex; A.y -= ey; B.x += ex; B.y += ey;
+            var ox = (A.w + B.w) / 2 + gap - Math.abs(B.x - A.x), oy = (A.h + B.h) / 2 + gap - Math.abs(B.y - A.y);
+            if (ox > 0 && oy > 0) {
+              if (ox < oy) { ox *= B.x > A.x ? .5 : -.5; A.x -= ox; B.x += ox; }
+              else { oy *= B.y > A.y ? .5 : -.5; A.y -= oy; B.y += oy; }
+            }
+          }
+          nodes[0].x = W / 2; nodes[0].y = H / 2;
+          nodes.forEach(function (n) {
+            n.x = Math.min(W - n.w / 2 - 8, Math.max(n.w / 2 + 8, n.x));
+            n.y = Math.min(H - n.h / 2 - 8, Math.max(n.h / 2 + 8, n.y));
+          });
+        }
+        if (sel && nodes.indexOf(sel) < 0) sel = null;
+        select(sel, true);
+      }
+
+      // Positions zoom, the text does not, so words never get blurry or tiny.
+      function draw() {
+        var X = function (n) { return (n.x - cam.x) * cam.k + W / 2; }, Y = function (n) { return (n.y - cam.y) * cam.k + H / 2; };
+        nodes.forEach(function (n) { n.el.style.transform = 'translate(' + (X(n) - n.w / 2) + 'px,' + (Y(n) - n.h / 2) + 'px)'; });
+        links.forEach(function (l) {
+          l.el.setAttribute('x1', X(l.a)); l.el.setAttribute('y1', Y(l.a)); l.el.setAttribute('x2', X(l.b)); l.el.setAttribute('y2', Y(l.b));
+        });
+        area.classList.toggle('is-near', cam.k > 1.01);
+      }
+      function fly(to, now) {
+        cancelAnimationFrame(raf);
+        var from = { x: cam.x, y: cam.y, k: cam.k }, t0 = 0;
+        if (now || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { cam = to; draw(); return; }
+        raf = requestAnimationFrame(function step(t) {
+          t0 = t0 || t;
+          var p = Math.min(1, (t - t0) / 550), e = 1 - Math.pow(1 - p, 3);
+          cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, k: from.k + (to.k - from.k) * e };
+          draw();
+          if (p < 1) raf = requestAnimationFrame(step);
+        });
+      }
+
+      function add(parent, tag, text) {
+        var e = document.createElement(tag); e.textContent = text; parent.appendChild(e); return e;
+      }
+      function select(n, now) {
+        sel = n;
+        var lit = n ? [n] : [];
+        links.forEach(function (l) {
+          var on = !!n && (l.a === n || l.b === n);
+          l.el.classList.toggle('is-lit', on);
+          if (on) lit.push(l.a === n ? l.b : l.a);
+        });
+        area.classList.toggle('is-sel', !!n);
+        nodes.forEach(function (m) { m.el.classList.toggle('is-lit', lit.indexOf(m) >= 0); m.el.classList.toggle('is-on', m === n); m.el.setAttribute('aria-pressed', m === n); });
+        back.hidden = !n; card.textContent = '';
+        if (!n) {
+          add(card, 'p', 'Click a word to see which words it is used with, and the best video using it.');
+          fly({ x: W / 2, y: H / 2, k: 1 }, now);
+          return;
+        }
+        var info = add(card, 'div', '');
+        add(info, 'b', n.name);
+        add(info, 'span', pct(n.pct) + ' vs usual views, in ' + n.n + ' titles');
+        var top = n.rows.slice().sort(function (a, b) { return b[4] - a[4]; })[0];
+        var a = add(card, 'a', ''); a.href = 'https://www.youtube.com/watch?v=' + top[0]; a.target = '_blank'; a.rel = 'noopener';
+        var img = add(a, 'img', ''); img.src = 'https://i.ytimg.com/vi/' + top[0] + '/mqdefault.jpg'; img.alt = ''; img.width = 320; img.height = 180;
+        add(a, 'span', top[1]);
+        // Centre on the word, zoomed so that every linked word stays in view.
+        var k = 1.9;
+        lit.forEach(function (m) {
+          if (m === n) return;
+          k = Math.min(k, (W / 2 - m.w / 2 - 6) / Math.abs(m.x - n.x || 1), (H / 2 - m.h / 2 - 6) / Math.abs(m.y - n.y || 1));
+        });
+        if (k >= 1) fly({ x: n.x, y: n.y, k: k }, now);
+        else fly({ x: W / 2, y: H / 2, k: 1 }, now); // links reach across the map: show all of it
+      }
+      back.addEventListener('click', function () { select(null); });
+      scene.querySelector('.wzoom').addEventListener('click', function (e) {
+        var z = +e.target.getAttribute('data-z');
+        if (!z) return;
+        var k = Math.min(3, Math.max(1, cam.k * z));
+        fly(k === 1 ? { x: W / 2, y: H / 2, k: 1 } : { x: cam.x, y: cam.y, k: k });
+      });
+
+      // Drag to look around
+      var from = null;
+      area.addEventListener('pointerdown', function (e) {
+        moved = false;
+        if (e.button || (e.pointerType !== 'mouse' && cam.k <= 1.01)) return;
+        from = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!from || e.pointerId !== from.id) return;
+        var dx = e.clientX - from.x, dy = e.clientY - from.y;
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        moved = true; cancelAnimationFrame(raf); area.classList.add('is-drag');
+        cam.x = Math.min(W, Math.max(0, from.cx - dx / cam.k)); cam.y = Math.min(H, Math.max(0, from.cy - dy / cam.k));
+        draw();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (t) {
+        window.addEventListener(t, function () { from = null; area.classList.remove('is-drag'); });
+      });
+      // Zoomed in, a swipe moves the map; otherwise it moves the story as usual.
+      area.addEventListener('touchstart', function (e) { if (cam.k > 1.01) e.stopPropagation(); }, { passive: true });
+
+      build();
+      if (window.ResizeObserver) new ResizeObserver(build).observe(area); else window.addEventListener('resize', build);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { W = 0; build(); });
+      new MutationObserver(function () { if (!scene.classList.contains('is-active') && sel) select(null, true); })
+        .observe(scene, { attributes: true, attributeFilter: ['class'] });
+    })();
+  </script>
+  <script src="assets/clients/niche-life-coaching-formats.js"></script>
+  <script>
+    // Title formats: one button per format, with its three best videos.
+    (function () {
+      var pick = document.getElementById('fpick'), stat = document.getElementById('fstat'), box = document.getElementById('fvids');
+      if (!pick || !window.RESEARCH || !window.FORMATS) return;
+      var byId = {};
+      window.RESEARCH.forEach(function (r) { byId[r[0]] = r; });
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      function show(i) {
+        Array.prototype.forEach.call(pick.children, function (b, k) { b.setAttribute('aria-pressed', k === i); });
+        var rows = window.FORMATS[i][1].map(function (id) { return byId[id]; }).filter(Boolean).sort(function (a, b) { return b[4] - a[4]; });
+        var h = rows.length >> 1, med = rows.length % 2 ? rows[h][4] : (rows[h - 1][4] + rows[h][4]) / 2, p = Math.round((med - 1) * 100);
+        stat.textContent = '';
+        stat.appendChild(el('b', (p > 0 ? '+' : '') + p + '%'));
+        stat.appendChild(document.createTextNode('vs usual views, in ' + rows.length + (rows.length === 1 ? ' title' : ' titles')));
+        box.textContent = '';
+        rows.slice(0, 3).forEach(function (r) {
+          var a = el('a'); a.className = 'tvid'; a.href = 'https://www.youtube.com/watch?v=' + r[0]; a.target = '_blank'; a.rel = 'noopener';
+          var img = el('img'); img.src = 'https://i.ytimg.com/vi/' + r[0] + '/mqdefault.jpg'; img.alt = ''; img.width = 320; img.height = 180;
+          a.appendChild(img); a.appendChild(el('b', r[1]));
+          a.appendChild(el('span', (r[4] >= 10 ? Math.floor(r[4]) : r[4]) + '\u00d7 the usual views'));
+          box.appendChild(a);
+        });
+      }
+      window.FORMATS.forEach(function (f, i) {
+        var b = el('button'); b.type = 'button';
+        f[0].split(/(\[[^\]]+\])/).forEach(function (s) { if (s) b.appendChild(s[0] === '[' ? el('em', s) : document.createTextNode(s)); });
+        b.addEventListener('click', function () { show(i); });
+        pick.appendChild(b);
+      });
+      show(0);
     })();
   </script>
   <script src="story.js"></script>
