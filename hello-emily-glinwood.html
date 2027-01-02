@@ -3,7 +3,7 @@
 
 <!--
   CLIENT STORY PAGE: a short personal note, one scene per screen (the standard
-  8-slide version). Built by "niche site runs/template/build.py" from page.html:
+  7-slide version). Built by "niche site runs/template/build.py" from page.html:
   change the design there and rebuild, not in one page. How the animation is
   driven (data-in, data-words, data-draw, data-wait...) is explained at the top of story.js.
 -->
@@ -213,38 +213,6 @@
   <main class="story" id="story">
     <div class="story__glow" aria-hidden="true"></div>
 
-    <!-- ============ 1 · HELLO ============ -->
-    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
-      <div class="scene__inner">
-        <!-- ✎ their YouTube profile picture -->
-        <a class="hello__pic" href="https://www.youtube.com/@TheFirehorsePodcast" target="_blank" rel="noopener"
-          data-in="pop" aria-label="The Firehorse Podcast on YouTube">
-          <img src="assets/clients/emily-glinwood.jpg" alt="" width="320" height="320" decoding="async"
-            fetchpriority="high">
-        </a>
-
-        <!-- ✎ the name's colors, picked from their profile picture -->
-        <h1 class="hello display" style="--name-ink: #F1EEE8; --name-line: #BDB6AA;">
-          <span class="hello__line" data-draw="fill">Hello,</span>
-          <!-- ✎ first name -->
-          <span class="hello__line outline" data-draw="outline">Emily.</span>
-        </h1>
-      </div>
-    </section>
-
-    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
-    <section class="scene" id="proof" data-glow="50 70 .16">
-      <div class="scene__inner scene__inner--wide">
-        <!-- the client closest to their niche -->
-        <h2 class="display s-lg" data-words>We&rsquo;ve worked with Andy Elliott.</h2>
-
-        <!-- profile picture only: none of the videos are shown -->
-        <a class="refpic" href="https://www.youtube.com/@AndyElliottOfficial" target="_blank" rel="noopener" aria-label="Andy Elliott on YouTube" data-in="pop" data-wait="150">
-          <img src="assets/clients/case-andy-elliott.jpg" alt="Andy Elliott" width="640" height="640" decoding="async">
-        </a>
-      </div>
-    </section>
-
     <!-- ============ 3 · THE RESEARCH ============ -->
     <section class="scene scene--research" id="research" data-glow="50 50 .18">
       <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
@@ -327,6 +295,19 @@
             <b class="fstep__t">SEO</b>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
+      <div class="scene__inner scene__inner--wide">
+        <!-- the client closest to their niche -->
+        <h2 class="display s-lg" data-words>We&rsquo;ve worked with Andy Elliott.</h2>
+
+        <!-- profile picture only: none of the videos are shown -->
+        <a class="refpic" href="https://www.youtube.com/@AndyElliottOfficial" target="_blank" rel="noopener" aria-label="Andy Elliott on YouTube" data-in="pop" data-wait="150">
+          <img src="assets/clients/case-andy-elliott.jpg" alt="Andy Elliott" width="640" height="640" decoding="async">
+        </a>
       </div>
     </section>
 

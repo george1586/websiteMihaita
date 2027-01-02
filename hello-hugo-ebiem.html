@@ -3,7 +3,7 @@
 
 <!--
   CLIENT STORY PAGE: a short personal note, one scene per screen (the standard
-  8-slide version). Built by "niche site runs/template/build.py" from page.html:
+  7-slide version). Built by "niche site runs/template/build.py" from page.html:
   change the design there and rebuild, not in one page. How the animation is
   driven (data-in, data-words, data-draw, data-wait...) is explained at the top of story.js.
 -->
@@ -213,61 +213,6 @@
   <main class="story" id="story">
     <div class="story__glow" aria-hidden="true"></div>
 
-    <!-- ============ 1 · HELLO ============ -->
-    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
-      <div class="scene__inner">
-        <!-- ✎ their YouTube profile picture -->
-        <a class="hello__pic" href="https://www.linkedin.com/in/hugoebiem/" target="_blank" rel="noopener"
-          data-in="pop" aria-label="Hugo Ebiem on LinkedIn">
-          <img src="assets/clients/letter-h-5.png" alt="" width="320" height="320" decoding="async"
-            fetchpriority="high">
-        </a>
-
-        <!-- ✎ the name's colors, picked from their profile picture -->
-        <h1 class="hello display" style="--name-ink: #C4DAE9; --name-line: #7AACCD;">
-          <span class="hello__line" data-draw="fill">Hello,</span>
-          <!-- ✎ first name -->
-          <span class="hello__line outline" data-draw="outline">Hugo.</span>
-        </h1>
-      </div>
-    </section>
-
-    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
-    <section class="scene" id="proof" data-glow="50 70 .16">
-      <div class="scene__inner scene__inner--wide">
-        <!-- the client closest to their niche -->
-        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
-
-        <!-- the players only load when clicked, and stop when the scene is left -->
-        <div class="refs" data-in="pop" data-wait="150">
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="OAMrQWungRc" aria-label="Play: 8 Offers PRINTING Clients Right Now">
-              <img src="https://i.ytimg.com/vi/OAMrQWungRc/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">12:43</span>
-            </button>
-            <figcaption class="views">14K+ views</figcaption>
-          </figure>
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="Dh2vndx5fDw" aria-label="Play: How I Build $1,000,000 Offers Nobody Can Compete With">
-              <img src="https://i.ytimg.com/vi/Dh2vndx5fDw/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">14:40</span>
-            </button>
-            <figcaption class="views">8K+ views</figcaption>
-          </figure>
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="isiQZCSEmaw" aria-label="Play: Starting From Zero: How I&rsquo;d Build a $100k/mo AI Agency Today">
-              <img src="https://i.ytimg.com/vi/isiQZCSEmaw/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">34:52</span>
-            </button>
-            <figcaption class="views">14K+ views</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ 3 · THE RESEARCH ============ -->
     <section class="scene scene--research" id="research" data-glow="50 50 .18">
       <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
@@ -350,6 +295,42 @@
             <b class="fstep__t">SEO</b>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
+      <div class="scene__inner scene__inner--wide">
+        <!-- the client closest to their niche -->
+        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
+
+        <!-- the players only load when clicked, and stop when the scene is left -->
+        <div class="refs" data-in="pop" data-wait="150">
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="OAMrQWungRc" aria-label="Play: 8 Offers PRINTING Clients Right Now">
+              <img src="https://i.ytimg.com/vi/OAMrQWungRc/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">12:43</span>
+            </button>
+            <figcaption class="views">14K+ views</figcaption>
+          </figure>
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="Dh2vndx5fDw" aria-label="Play: How I Build $1,000,000 Offers Nobody Can Compete With">
+              <img src="https://i.ytimg.com/vi/Dh2vndx5fDw/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">14:40</span>
+            </button>
+            <figcaption class="views">8K+ views</figcaption>
+          </figure>
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="isiQZCSEmaw" aria-label="Play: Starting From Zero: How I&rsquo;d Build a $100k/mo AI Agency Today">
+              <img src="https://i.ytimg.com/vi/isiQZCSEmaw/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">34:52</span>
+            </button>
+            <figcaption class="views">14K+ views</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
