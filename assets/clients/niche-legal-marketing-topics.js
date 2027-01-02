@@ -1,0 +1,26 @@
+/* Topic of each video in the Law Firm Marketing niche, for the topic map: [topic, [youtubeIds]].
+   60 videos with no clear topic are left out. Views and scores come from niche-legal-marketing-outliers.js. Built by "niche site runs/template/niche.py". */
+window.TOPICS = [
+  ["Local Service Ads", ["-3Xk97F8km4", "dfZdIzUIlfk", "DFOEgmWRQN4", "jTHz7Y6i_Lc", "_xm7-lNyk3c", "ude0MqnKKFM", "_zMYeVLuNIU", "R7VuPOdDGSg", "El_cJo1zTGU", "Qye3CWwqejQ", "DWU9-F-2aUU", "mk6K6PB1700", "YOIn5uqk8Kg"]],
+  ["Google Ads and PPC", ["Z1Nwu1vUads", "nMoQA-i0OcU", "O6gNPLX_LtY", "-6565x62CsU", "w03L7dJIOWQ", "qDyeqqRBAGw", "npgu1DOeuS4", "euCTBi7q3zE", "J0kWt5g8DxM", "O7ZKG_qg8sc", "SsXAl5tMs60"]],
+  ["AI search", ["n8hMc3tFI2E", "FgHGriL9dfM", "Opoh_HYhe3I", "s-ME8vZaXN0", "L8xjrvOxLoI", "ZHHzPSLNAUM", "6vA2_XM_BH4", "5U4v1moA9FM", "ElIJfGS1AIQ", "Bf1tQAm9cMk", "j4RwERd5YG0", "gk6M1xVD9Vg", "jqBtZxi1_go", "cI8R3Y5EpFU", "kUFiipyipew"]],
+  ["Local SEO", ["AyP6shtiDuM", "DkEAOw9xq-o", "aPLQCCHLXF0", "iNuBm70S0I4", "Wqx7lN9OyoU", "-2gTzNcGJT4", "5f9IWdpP6c8", "GRauA3meAoM", "cqIGZ2aniI0", "M3JG41ITYs0", "frbnDYFslTc"]],
+  ["Reviews", ["JCjbKfXRnTk", "hImja0I6Dlw", "hKLjLvKoyJk", "Ie7SOGJTCUg", "5PNKYx7rdsE"]],
+  ["SEO", ["754xtbxINOo", "SfTrgk3l7wo", "JzI9Wv_RsGg", "tyeuiCPSCK4", "GbAXUMBLXYw", "KJS5jYCPvhg", "okhlHl2Np5c", "lvLxBewy3Xs", "QAzdJuDoxDA", "dIsMcY9-dSo", "_k-x8PYHvN0", "V0j8D_8uYtw", "kq5rmASLZ_Q", "eVFI4x5H55w", "TBu-AhnzTGo", "uLFXfFJcL1k", "EANOpJhnlWo", "7JyFxDdD8uY", "mZmZhoCOtxg", "ggSQJ56EhY8", "mTZ1L_3SUMc", "F5E4njoQQh0", "PaoyIekz1ls", "LsHtN9muaNM", "c5Me0KpEVzA", "psbmyn7Z9JM", "PgXrYYur8VA", "DjXxun9GGfo", "FJQGrmydvE4", "EmwYRwJwKZY", "Ghv2jH8HeLA", "jKlXhkySKEs", "0x7JLhk_jrE", "CtSEbdmCwZA", "hNNhJo515js", "z72ytUz75o8", "PCcvcWDc1gA", "sGsAp5ekO3k"]],
+  ["Client intake", ["FyVxq8vazeo", "fUkooizVWLw", "HMEY2gsf9zw", "yTxwDmb39eU", "Su4-6LQ1osw", "taa6b_R-kdw", "KTp-v9HXWxw", "eb2U_qGneYo", "Z3vlQW0kN5g", "Yse7XnxlD_o", "gHFpIGgN6fg", "OvqXhU_MAX0", "b-iPkitW-Uk", "I1btVTYspA8", "kDm9L11XYUk", "pgnGkWyAgZ8", "fstpHWHIYXQ", "IaWYpC3hd5U", "9jY-i6cF3RA"]],
+  ["Referrals", ["KfrNcSBJu_Q", "QV0zIRxh77I", "B8tpQeea_x0", "WZ-L_kaZ-VQ", "68Ir5UQ32hE"]],
+  ["Social media", ["MeovjGfW-Ds", "FGS06CA84G8", "h0_C32zQuHU", "XIQKnoXpfE4", "RAMOyNzsRbs", "icqKIS6MSw4", "8EktxtdDd1s", "rpITKyBu5RM", "qp_rlIfQYa4", "LkTBh2phb7o", "qc_Tn8Q6DAs", "4-iXq1mOlHo", "qK0_rdbcWUY"]],
+  ["Paid ads", ["3S2dgn_bIsU", "kIrDai0hphY", "MiRaYEOt3DE", "ClIWZK_goI8", "iWRRJjqpY0g", "ErVlBurrKZI", "JuV3Uy6fNiQ", "g8DrldjU8xE", "ttAMRWEl8c4"]],
+  ["Websites", ["tfKsknklbbU", "6Sp39TGG59c", "zcLxOiSxO6M", "1-8bGV7IDCw", "isbO9TADmNw", "ajOp7H6tgyA", "L0xQmhbqCFk", "sYjsXN6FDCM", "bC6x0JxwjaE", "qHN1lid7wvQ", "hKBEnxRiJOg"]],
+  ["Content writing", ["MdeEKnt2YPY", "n4Mni68Kl6o", "m9DcJ5Z4sHQ", "F_g6wDkWe7M", "8-NTAeonbdc"]],
+  ["AI tools", ["d5jMkLY2pRE", "xJO0D5osWHE", "rX0ovvjD5R4", "pVktG6S66no", "9ER6Sqf0CSk", "s7CSwwikXOs", "15uqa_COxRs", "C4s4zi4QcEo", "01HnCYu6aNI", "kgMZSzQjeHg", "L2_1MJvsJ1k", "q_XPbjCNxRo", "hADSoUcdD8M", "z5fXGihgeg4", "0vstQPLUSqI", "K6SW84Jf-ZE", "k7qBOCG0zCo", "CAcEn31BVcE", "460xb3ElOGo", "_w54G16sDrI", "G99ggZf7h8k", "JIbaIkhRnrE", "0DoxL7dtpFk", "R99P3DZN_H4", "oL176RezL-o", "igdoawDAQgE"]],
+  ["Starting a firm", ["WeNm26J6NCo", "wQcPBrtGgYY", "rSEHSgkuLrw", "oOOZ56QFh2I", "YiYLmLKg4Qw", "TnG6M6Giz5U", "9v5DOljeJDA", "aRYEJCIeW_s", "v67Qc0v-TlI", "8mZHcb28MaY", "2oqjwNeP-kM", "lvuexZhy48k", "5FPgazXGEgw", "AvKWbXDjVak", "AeOPILNkQks", "IM44bFYT7WI", "Sca0kWvHJwU", "oc-XEETl3ik", "HRAIQURIHh8", "vEeW25XYbM0"]],
+  ["Sales and leads", ["WNOBE2xcW_E", "pZYkQmm7Se0", "S6wCYBlh0a0", "m7wROmITLew", "fAJAJdTp1_0", "_pBHr3jYfvk", "RNwBtEy_7hg", "eamjgDyBkNI", "jho0E4uWIN0", "jnFKB7QzidA", "EqJBkNonyc4", "aU5pmFFn_h4", "dKjOpr661Hs", "8pwWYpRgrMs", "LuZd3GGEQKY", "LpBAUy0Kqfs", "mu5N61XqDnk", "O5_ElIOHx1E", "7oGRzCLivrU", "4VaJOyF5zUU", "jxgR71QilZc"]],
+  ["Profit and money", ["Oaxybofdyy8", "BuvlvU4crrg", "IxUhxV0a9jg", "FFFoC4jEV_c", "sWnJMAUIZfs", "JHxuPM0vL_Y", "v6_zwHMR67s", "7i-kEYMzXzE", "1nEgqQ5LtUI", "DjI6e-VTwew", "CojiyGbUOLU"]],
+  ["Hiring and team", ["B6Q2jN5bVdc", "PO9tDji-RyE", "UE_wznLKax8", "glpDorWl438", "e20V01qdpdM", "BTTC9EsDrXQ", "RMkaA4J6upc", "y0kokYUNoLs", "N4JIgBen4W0", "5W3IKHxpG2s"]],
+  ["Selling a firm", ["_EQUkYl5OOg", "jUxuvIF5j-Y", "fJAymZnhy78", "Oo9ZOIWzR28"]],
+  ["Time and workload", ["8vdVJTgSQIA", "UJQlglC2AvY", "hOn-EeMGjKg", "0NkgfJjnoFk", "p7AdDVnMnMc", "EOQ65FmnJ34", "pEcoZeVTPQA", "snCWr6TZYoc", "bMLU76_RiXg", "67l1x2BYUSg", "VcLUq64Rxxs"]],
+  ["Software", ["IV_i8GtVdIo", "RKS1EWsGhFg", "sh3Jw8m93uQ", "lnEo7Siwjvs", "dkJdKlPufOA", "vzl2EBkD4SM", "6vTLN69D1No", "SnEH1kW3x5I"]],
+  ["Firm growth", ["sXLrmTz_l5o", "p96TNguLdtg", "5BQGDVpYdkI", "FqbKQ2yPzJE", "lBYvbkbNxDc", "qDrLzlCzGrw", "lqOULdhvvrU", "_S5JFLf5vHE", "jHVHtE8HQ0U", "vxEr5LEzbE4", "J-4ZcTH9pY8", "ZolZYqCSXPA", "yw6X7g31kFE", "-zCqiHmVz48", "t23IWsvPgM4", "k2BS4LApeHc", "emM-OEF5bEk", "l8StI7__75g", "-mcHvEpzE1Q", "FeTNLXlwB6A", "pThOjFTsHEs", "hGHZKeSl-xM"]],
+  ["Marketing strategy", ["GrjFoBHfzUo", "_pqHtIKZr78", "nG19TCZIXaA", "zmsLcxeUxQs", "jZJvlc-bky0", "HLh8c3IpnYE", "-rJXAVzYtIQ", "qMQrokpS0bk", "9jRzx87hMjs", "trZ_oVcU9Ok", "pDSOkfX_Lwc", "TMA56JuuZ4I", "tvSk2s1iA20"]]
+];

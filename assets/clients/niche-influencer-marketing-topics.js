@@ -1,0 +1,22 @@
+/* Topic of each video in the Influencer Marketing niche, for the topic map: [topic, [youtubeIds]].
+   18 videos with no clear topic are left out. Views and scores come from niche-influencer-marketing-outliers.js. Built by "niche site runs/template/niche.py". */
+window.TOPICS = [
+  ["TikTok Shop", ["GGs0JPYkGsc", "5uDWpnqJwIk", "CzY-ZGkZQmU", "iSI0Yz2Rjv8", "EO3HuqT5X3E", "RBoaX9oWmgI", "ZOylcXDhTI4", "RuhCfBfz8Fo", "5Evq4BjzXR8", "U3-7SyOleMM", "F0v__0Qrflc", "dmodL2Al9p0", "FS_wA6wpw7o", "-m5_T9m-N6k", "UMm93cWkGjM", "3rEXumkmN30", "g1ExdoZvaGE", "vvyUAi1v91Q", "sW1NSItWyzY", "s2fwcCJMC4Q", "6VV7cd5_8QE", "s8aXWmwggBg", "ej6kApbu2vM", "x433QbOEEeE", "r0SRSl4U1rg"]],
+  ["Trends", ["8X_d3Rdihko", "pR1ZnRGFKdI", "18PRpLZ4kBY", "p5n-0DOsbHE", "oes7htaeNnw", "99TIYmXdGig", "XeHoOkUR_cc", "adu7Gm6uPDc", "s2kjVGdsY6Q", "SHnYrOF4tEw", "-3Vmo14it-U", "UFVK1VyYEqQ"]],
+  ["Black Friday", ["DswvyNgs7No", "qhBmzmhi2Jg", "NTP5OA44998", "yiDJudndgKc", "A98XjYgZuT8", "9Tydm4W50Jo", "pokhOFTrQkk", "QW5ZynvuNr4", "42rqSL4h654"]],
+  ["Agencies", ["OFZ063-4d7o", "GoXZtPFETx0", "F2UCCm5Eyn4", "Q75n7vUmhrM", "aDvjx6GkS5E", "Eay2QY2ouok", "Y6LvZelRQvI", "3iEI9hK-p6I"]],
+  ["Fake followers", ["APjSUUwvcmA", "M-xZUZBFRlE", "EAIIasONCP8", "QSB_FIQYnOA", "hr8nPDgH1Yc", "H-w7lGCyx_o", "chNdX05EeL4"]],
+  ["AI and automation", ["vb25jM2b4gw", "2edEU_INcAs", "_tG2Ktr3Jrk", "HMtHXAQiRn8", "-MEzh9SnnCA", "ip01W1W3lEQ", "kRDCtclb8pk", "XWq3JwinIWg", "jVBQUb_HByA", "R9nFpjqBkmc"]],
+  ["Affiliate marketing", ["piL4lBJv0uA", "VE2Y9xSY7zM", "zSubLd3wRp4", "ksnE8mjKrE8", "gmOA2uyjhsQ", "B1tvE9vvIxw", "S8vn3mqVN7g", "K2DQGI_qf38", "P8rTAfvrEXg"]],
+  ["UGC", ["3S_pnVPG-2U", "aVGqc47csMw", "YCnIZN1Cyqo", "2RgB8nK3L94", "nvxE4RPxqCg", "XSx1eUToYMM", "LVgDOmvoZTA", "umtcCVDNZ8M"]],
+  ["Micro influencers", ["e5JMzyPJ7-I", "QQ2Mbq9NvAQ", "6n-3q6rV0Zg", "4WeM3F97Xm4", "6Jh3r4Ms3DU", "zqXgERxHbIs", "2v0lBjVKPGU", "4R8JqM1ZyRk", "X7nPDxY_Tt0", "hMkiu95sHBo", "RKv3I7K0msI"]],
+  ["Brand ambassadors", ["ocrnXpU-KPw", "QhvUGAh8RB0", "lqN4n8oBzk0", "urFsPs94px0", "I7nRT0xjKic", "r_q4dKSjZvA", "pkZ0ch8Rt0Q"]],
+  ["ROI and metrics", ["FakpRdHNpKY", "UxyxyWPZBkk", "8ttX8R-88PY", "iT_iFOPdd5I", "9DBXf-ESMCE", "IY1vmx-eNxY", "QcVWtm8jt70", "TevLiF3vHXs", "uyVluJXmW9Y", "oD25AfKINAE", "8ix8hluYLTE", "kf_d15S8OfM", "fKFoadsg-08", "fmGz4irKwDY", "9rbM-GF7n54", "nHoPMPm42-Y", "atAN7SGVI9Y"]],
+  ["Finding creators", ["z4DudkRBTUE", "6M5Homu2KlY", "pIkl5S5W8aE", "bJm42b8m46E", "7lnpkHpsMQk", "E2_hu6jqX9Y", "mKy0kwgvSUc", "IB5nkVs339s", "gEtzg36viOY", "Qn-kapugDFI", "7BPV1I0MfuA", "3q1zGWnsgl0", "LxBO7myVO4c", "oNFkYymhvPs", "qTAS4brLiFQ", "nS1NK0DoWjM", "XRcichqGIis", "SHzRJ3NkBoE"]],
+  ["Tools and platforms", ["AR9663YwvTo", "OHzp2JpyOwM", "CCymJUmOODI", "BqzSYxI82xc", "Vb_w1Pgjh_0", "PuX4emuLqHI", "tOQUVFeeEx0", "nCsw0RVIbzg", "I_ycG7lWltw", "S6f5E6GmqjE", "ewP2VGZO1g0", "5-A82s0pH04", "4OjuKVr2a7c", "Rgo2ivTKINk", "hdqzLKbYhbY", "7s73rxIwLa8", "ILMJmwKQjWE", "VlLyGBslU-s", "Fc02DTGfGJU", "Gy0Jz8u9-y0", "XigqpNiJ_RA", "ETYyaRsEBrU", "_dAx8bPTDf8", "uNDlNvUIuOc", "XJgSJpFLDCY", "f0xBZB7tFtI", "NHAuN7awgDg", "cjBBdwLvNcg", "hhEyj-cjwEU"]],
+  ["Briefs and legal", ["zliKRuXYWpQ", "4mT4MaeRpew", "o3W8GDZVoZI", "BQF_o7s_vGM", "NMEuM5CTvzA", "7kBsFQ83lXM", "mkhgKBgB9c8", "cRCbXX36j6Y", "N_u9C-rx7dQ"]],
+  ["Team and scaling", ["tWnCrfT-S6s", "yL09upiGz1w", "zR7_ZIIxWXY", "3TCqka9s-nY", "-8h997gPUKo", "CE2vaMZmQ9k", "fpq9m3pMyTY", "-2v4eXcMtKE", "7WWZaVJ8PMg", "fC7PNrxDINQ", "PyADJGHDOkU", "xCTA8HP0eeU"]],
+  ["Social and content", ["ih3tHOwDKEs", "2YeVGUmHiag", "FtV2tiRW3z4", "GSkeIhaCsFQ", "uRWDg5aNYKk", "wPUQegcc3Cs", "mE6qSvTN42M", "29deVUBPGOk", "zEGuztQ8TDk", "oWn4qTLaCGU", "kcnZ_22odRI", "VPwuIyjZOOc", "i5kqrDbkAi4", "7CJLSGX_Q44", "ekKcKqqE5Vw", "kzjifBFwR-g", "r6YQwKBDafQ", "JxPgdpuGdVQ"]],
+  ["Campaigns", ["7gEUTqRnmn0", "kFr6lfv3fso", "JLAGPq3PbFg", "Hr3_2S7lvZs", "MswaHhn5aig", "6InTpHD9a9c", "UeWKM77ZZyc", "kxXxSgUx6sU", "8BJaqV9mq0I"]],
+  ["Creator marketing", ["hYozRAm1ELY", "UlXSCJSngZY", "ktVJAkXwYHk", "uqobuKROovY", "tSxSOQBc5K4", "QUFx8ftZDx0", "pduktxyM9f0", "posf9NepX6c", "YVGstQf67b8", "YZVT7lq5GmY", "aTDMouqCy78", "bVVNJsHt8iw", "nIdnyU-gYNo", "pS0mum0_Oho", "Kmy9fCKJD-A", "4q2mmTtX_nE", "j67ZsxJMx60", "0tz-as3_PmA", "UdggthcY1Ik", "oMbfj4Vwp0A", "HDZOjN3ylUg", "R_aw3BCkGsI", "RR4k7yf56WI", "So9TshPrLiw", "mNfQUhn6Q28", "n-Gs1CDCUVs", "fnhqC4fWJqs", "iYTr68LaUMI", "a1wn4wn4QTg", "GoP94Sa8nZ4", "8ITrtzbq0HQ", "IIuQPA-VuwE", "NdS8o82oLYk"]]
+];

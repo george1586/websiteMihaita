@@ -1,0 +1,7 @@
+/* Title formats in the Medical Education niche: [format, [youtubeIds of the titles that use it]].
+   Only formats with 3 or more titles that beat the usual views. Views and scores come from niche-medical-education-outliers.js. Built by "niche site runs/template/niche.py". */
+window.FORMATS = [
+  ["[x] Measurement Step by Step", ["Y8KuHm-3asw", "n_Fo5usFs7Q", "PvgCin7y82I", "0QflRJQ3CPE", "aZAszEr3dnU", "qNwXp5rwVA4", "n0dGx1d38s8", "e_fy2KN4o6E", "uiiWEwlWAx0", "mHYg3_goBGs", "JEPBdMO0GcA", "udZwWnW2IU8", "9WyDfe-uYPQ", "cD6_RFUn6aU", "YRB1SFciV2s", "sE4kuxjVKhE", "BbNQ_R_Q7Yc", "SoNHTcqq8do", "4gbXso3DJUA", "H_af45Lo6DA", "zOoYTckJUbU", "8UyS0FZXxig", "xoOy8KCVVpI", "sk3nmNZwshE", "QcYO8EnNj-Q", "t2TO2waAA-M"]],
+  ["How to Give [treatment]", ["B8nlBW0n2m8", "3a89iUcD7OQ", "kHhW16NPLd4", "wt8a5jXZsJg", "Us931t1gBIA", "G8eQrDdTn7Q", "H-rcatRc8eU", "3oC_xKkXa-g", "UjIFgoRwl0k", "MTZNsAcA-io", "dm3D2UCpvq8", "Ay1p2BNvJAs", "3KTHmfNLjqo", "MnCv2_E3UpI", "pYtmqXvUwt4", "KH0-4b6bW5E", "q8r3SOTvWTE", "fk-aP5s-jzs", "QInnNUaRE5g", "VjN3zZPGg5c", "RuD8dWI9qfg", "hFYYvVl9rmg"]],
+  ["How to Check [vital sign]", ["Y8KuHm-3asw", "n_Fo5usFs7Q", "KuotiBgfab8", "aZAszEr3dnU", "qNwXp5rwVA4", "EBjlO3T0mB8", "n0dGx1d38s8", "9TIYo4YX7Zk", "e_fy2KN4o6E", "tVmQ3lQUe4Q", "mHYg3_goBGs", "JEPBdMO0GcA", "9WyDfe-uYPQ", "cD6_RFUn6aU", "YRB1SFciV2s", "n8OoVEWFgfE", "BbNQ_R_Q7Yc", "bmR-OzB1AHE", "4gbXso3DJUA", "H_af45Lo6DA", "PgZiTtouTiU", "sk3nmNZwshE", "29M-F0CBXjI", "K6Af9lpwZL0", "YR8YGae4DMY", "Tl1XVGJgU1g", "7qnkkGa8w28", "JiPeYlKgFSI", "t2TO2waAA-M", "GIDj-vLDjQM"]]
+];

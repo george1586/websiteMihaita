@@ -235,6 +235,11 @@
   font-size: clamp(3.6rem, min(24vw, 19vh), 11rem);
 }
 
+/* names with accents are drawn taller, so the lines are a little smaller */
+.scene--channel .hello--accent {
+  font-size: clamp(3.4rem, min(24vw, 16vh), 9.6rem);
+}
+
 .scene--channel .scene__inner > .hello {
   margin-top: clamp(22px, 4vh, 40px);
 }
