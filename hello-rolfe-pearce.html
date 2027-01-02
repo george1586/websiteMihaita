@@ -271,20 +271,20 @@
     <!-- ============ 3 · THE RESEARCH ============ -->
     <section class="scene scene--research" id="research" data-glow="50 50 .18">
       <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
-           loaded from assets/clients/niche-digital-marketing-outliers.js (one row per video). They sit
+           loaded from assets/clients/niche-fostering-outliers.js (one row per video). They sit
            behind the text, grow as the mouse comes near, and show their outlier
            score when hovered. -->
       <ul class="rwall" aria-hidden="true"></ul>
       <div class="rtip" id="rtip" aria-hidden="true"></div>
 
       <div class="scene__inner rtext">
-        <h2 class="display s-lg" data-words>We studied 450 videos about <span class="outline">Digital Marketing.</span></h2>
+        <h2 class="display s-lg" data-words>We studied 500 videos about <span class="outline">Fostering.</span></h2>
       </div>
     </section>
 
     <!-- ============ 4 · TOPIC MAP ============ -->
     <section class="scene scene--topics" id="topics" data-glow="50 60 .14">
-      <!-- ✎ topics: assets/clients/niche-digital-marketing-topics.js -->
+      <!-- ✎ topics: assets/clients/niche-fostering-topics.js -->
       <div class="scene__inner scene__inner--wide topics__head" id="topicsHead">
         <h2 class="display s-tool" data-words>What people watch <span class="outline">in your niche.</span></h2>
         <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below average <i></i> Above average</span></p>
@@ -294,7 +294,7 @@
 
     <!-- ============ 5 · WORD MAP ============ -->
     <section class="scene scene--sky" id="words" data-glow="50 55 .1">
-      <!-- ✎ words: assets/clients/niche-digital-marketing-words.js -->
+      <!-- ✎ words: assets/clients/niche-fostering-words.js -->
       <div class="sky" id="sky"><canvas aria-hidden="true"></canvas></div>
       <div class="scene__inner scene__inner--wide sky__head" id="skyHead">
         <h2 class="display s-tool" data-words>Title words <span class="outline">that go together.</span></h2>
@@ -308,7 +308,7 @@
     <section class="scene" id="formats" data-glow="50 60 .14">
       <div class="scene__inner scene__inner--wide">
         <h2 class="display s-tool" data-words>Title formats <span class="outline">that work.</span></h2>
-        <!-- ✎ formats: assets/clients/niche-digital-marketing-formats.js -->
+        <!-- ✎ formats: assets/clients/niche-fostering-formats.js -->
         <div class="fpick" id="fpick" data-stay data-in="pop"></div>
         <div class="tmap fmtbox" data-stay data-in="pop">
           <p class="fstat" id="fstat" aria-live="polite"></p>
@@ -373,7 +373,7 @@
   </button>
 
   <!-- ✎ the research data for page 3 -->
-  <script src="assets/clients/niche-digital-marketing-outliers.js"></script>
+  <script src="assets/clients/niche-fostering-outliers.js"></script>
   <script>
     // Click-to-play YouTube: swap the thumbnail for the player, and take the
     // player out again when its scene is left so it stops playing.
@@ -517,7 +517,7 @@
       });
     })();
   </script>
-  <script src="assets/clients/niche-digital-marketing-topics.js"></script>
+  <script src="assets/clients/niche-fostering-topics.js"></script>
   <script>
     // Topic map: a full-screen squarified treemap of window.TOPICS. Box area = total views of the
     // topic's videos. The % = the median video's views vs its channel's usual views.
@@ -700,7 +700,7 @@
       }).observe(scene, { attributes: true, attributeFilter: ['class'] });
     })();
   </script>
-  <script src="assets/clients/niche-digital-marketing-words.js"></script>
+  <script src="assets/clients/niche-fostering-words.js"></script>
   <script>
     // Word map: a full-screen constellation. Two words are linked when at least 2 titles
     // use both. Orb size = how many titles use the word, color = how those titles do.
@@ -989,7 +989,7 @@
       }).observe(scene, { attributes: true, attributeFilter: ['class'] });
     })();
   </script>
-  <script src="assets/clients/niche-digital-marketing-formats.js"></script>
+  <script src="assets/clients/niche-fostering-formats.js"></script>
   <script>
     // Title formats: one button per format, with its three best videos.
     (function () {
