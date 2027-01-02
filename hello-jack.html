@@ -3,7 +3,7 @@
 
 <!--
   CLIENT STORY PAGE: a short personal note, one scene per screen (the standard
-  8-slide version). Built by "niche site runs/template/build.py" from page.html:
+  7-slide version). Built by "niche site runs/template/build.py" from page.html:
   change the design there and rebuild, not in one page. How the animation is
   driven (data-in, data-words, data-draw, data-wait...) is explained at the top of story.js.
 -->
@@ -213,61 +213,6 @@
   <main class="story" id="story">
     <div class="story__glow" aria-hidden="true"></div>
 
-    <!-- ============ 1 · HELLO ============ -->
-    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
-      <div class="scene__inner">
-        <!-- ✎ their YouTube profile picture -->
-        <a class="hello__pic" href="https://www.youtube.com/@jackshawbuilds" target="_blank" rel="noopener"
-          data-in="pop" aria-label="Jack Shaw on YouTube">
-          <img src="assets/clients/jack.jpg" alt="" width="320" height="320" decoding="async"
-            fetchpriority="high">
-        </a>
-
-        <!-- ✎ the name's colors, picked from their profile picture -->
-        <h1 class="hello display" style="--name-ink: #F3E6C4; --name-line: #D9B970;">
-          <span class="hello__line" data-draw="fill">Hello,</span>
-          <!-- ✎ first name -->
-          <span class="hello__line outline" data-draw="outline">Jack.</span>
-        </h1>
-      </div>
-    </section>
-
-    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
-    <section class="scene" id="proof" data-glow="50 70 .16">
-      <div class="scene__inner scene__inner--wide">
-        <!-- the client closest to their niche -->
-        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
-
-        <!-- the players only load when clicked, and stop when the scene is left -->
-        <div class="refs" data-in="pop" data-wait="150">
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="b9GrjZSQzDs" aria-label="Play: The New Rules Of Cold Email 2027">
-              <img src="https://i.ytimg.com/vi/b9GrjZSQzDs/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">11:09</span>
-            </button>
-            <figcaption class="views">22K+ views</figcaption>
-          </figure>
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="J04_XStLzP0" aria-label="Play: How to Scrape 10,000+ Ready-to-Buy Leads in 23 Minutes (using AI)">
-              <img src="https://i.ytimg.com/vi/J04_XStLzP0/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">22:58</span>
-            </button>
-            <figcaption class="views">91K+ views</figcaption>
-          </figure>
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="WnqPfIHzXI8" aria-label="Play: The Most Valuable Cold Email Training You&rsquo;ll Ever Watch">
-              <img src="https://i.ytimg.com/vi/WnqPfIHzXI8/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">28:57</span>
-            </button>
-            <figcaption class="views">10K+ views</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ 3 · THE RESEARCH ============ -->
     <section class="scene scene--research" id="research" data-glow="50 50 .18">
       <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
@@ -286,7 +231,7 @@
     <section class="scene scene--topics" id="topics" data-glow="50 60 .14">
       <!-- ✎ topics: assets/clients/jack-topics.js -->
       <div class="scene__inner scene__inner--wide topics__head" id="topicsHead">
-        <h2 class="display s-tool" data-words>What people watch <span class="outline">in your niche.</span></h2>
+        <h2 class="display s-tool" data-words>What people watch <span class="outline">in the Email Marketing niche.</span></h2>
         <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below average <i></i> Above average</span></p>
       </div>
       <div class="tfull" id="tfull"><div class="topen" id="topen" data-stay></div></div>
@@ -350,6 +295,42 @@
             <b class="fstep__t">SEO</b>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
+      <div class="scene__inner scene__inner--wide">
+        <!-- the client closest to their niche -->
+        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
+
+        <!-- the players only load when clicked, and stop when the scene is left -->
+        <div class="refs" data-in="pop" data-wait="150">
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="b9GrjZSQzDs" aria-label="Play: The New Rules Of Cold Email 2027">
+              <img src="https://i.ytimg.com/vi/b9GrjZSQzDs/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">11:09</span>
+            </button>
+            <figcaption class="views">22K+ views</figcaption>
+          </figure>
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="J04_XStLzP0" aria-label="Play: How to Scrape 10,000+ Ready-to-Buy Leads in 23 Minutes (using AI)">
+              <img src="https://i.ytimg.com/vi/J04_XStLzP0/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">22:58</span>
+            </button>
+            <figcaption class="views">91K+ views</figcaption>
+          </figure>
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="WnqPfIHzXI8" aria-label="Play: The Most Valuable Cold Email Training You&rsquo;ll Ever Watch">
+              <img src="https://i.ytimg.com/vi/WnqPfIHzXI8/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">28:57</span>
+            </button>
+            <figcaption class="views">10K+ views</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

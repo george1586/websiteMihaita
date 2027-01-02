@@ -3,7 +3,7 @@
 
 <!--
   CLIENT STORY PAGE: a short personal note, one scene per screen (the standard
-  8-slide version). Built by "niche site runs/template/build.py" from page.html:
+  7-slide version). Built by "niche site runs/template/build.py" from page.html:
   change the design there and rebuild, not in one page. How the animation is
   driven (data-in, data-words, data-draw, data-wait...) is explained at the top of story.js.
 -->
@@ -213,61 +213,6 @@
   <main class="story" id="story">
     <div class="story__glow" aria-hidden="true"></div>
 
-    <!-- ============ 1 · HELLO ============ -->
-    <section class="scene scene--channel" id="hello" data-glow="50 50 .1">
-      <div class="scene__inner">
-        <!-- ✎ their YouTube profile picture -->
-        <a class="hello__pic" href="https://www.youtube.com/@DrArianneMissimer" target="_blank" rel="noopener"
-          data-in="pop" aria-label="Dr. Arianne Missimer on YouTube">
-          <img src="assets/clients/arianne-missimer.jpg" alt="" width="320" height="320" decoding="async"
-            fetchpriority="high">
-        </a>
-
-        <!-- ✎ the name's colors, picked from their profile picture -->
-        <h1 class="hello display" style="--name-ink: #E9D2C4; --name-line: #CD9B7A;">
-          <span class="hello__line" data-draw="fill">Hello,</span>
-          <!-- ✎ first name -->
-          <span class="hello__line outline" data-draw="outline">Arianne.</span>
-        </h1>
-      </div>
-    </section>
-
-    <!-- ============ 2 · WHO WE MAKE VIDEOS FOR ============ -->
-    <section class="scene" id="proof" data-glow="50 70 .16">
-      <div class="scene__inner scene__inner--wide">
-        <!-- the client closest to their niche -->
-        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
-
-        <!-- the players only load when clicked, and stop when the scene is left -->
-        <div class="refs" data-in="pop" data-wait="150">
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="xwbm-MqoTGM" aria-label="Play: 5 Things Destroying Your Metabolism That Aren&rsquo;t Sugar">
-              <img src="https://i.ytimg.com/vi/xwbm-MqoTGM/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">32:19</span>
-            </button>
-            <figcaption class="views">67K+ views</figcaption>
-          </figure>
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="mMCLLN7bveA" aria-label="Play: 14 Health Cheat Codes That Actually Work For Women">
-              <img src="https://i.ytimg.com/vi/mMCLLN7bveA/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">15:59</span>
-            </button>
-            <figcaption class="views">94K+ views</figcaption>
-          </figure>
-          <figure class="vcard refs__v">
-            <button class="vcard__media yt-lite" type="button" data-yt-id="7F_ir6YPe5g" aria-label="Play: If You Don&rsquo;t Understand Insulin, You Don&rsquo;t Understand Fat Loss">
-              <img src="https://i.ytimg.com/vi/7F_ir6YPe5g/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
-              <span class="vcard__play" aria-hidden="true"></span>
-              <span class="ytc__len">13:08</span>
-            </button>
-            <figcaption class="views">757K+ views</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ 3 · THE RESEARCH ============ -->
     <section class="scene scene--research" id="research" data-glow="50 50 .18">
       <!-- ✎ the research behind the ideas: every video scored in the outlier sheet,
@@ -286,7 +231,7 @@
     <section class="scene scene--topics" id="topics" data-glow="50 60 .14">
       <!-- ✎ topics: assets/clients/niche-health-wellness-topics.js -->
       <div class="scene__inner scene__inner--wide topics__head" id="topicsHead">
-        <h2 class="display s-tool" data-words>What people watch <span class="outline">in your niche.</span></h2>
+        <h2 class="display s-tool" data-words>What people watch <span class="outline">in the Health &amp; Wellness niche.</span></h2>
         <p class="tkey" data-in><span>Bigger box = more views</span><span class="tkey__scale">Below average <i></i> Above average</span></p>
       </div>
       <div class="tfull" id="tfull"><div class="topen" id="topen" data-stay></div></div>
@@ -350,6 +295,42 @@
             <b class="fstep__t">SEO</b>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHO WE MAKE VIDEOS FOR ============ -->
+    <section class="scene" id="proof" data-glow="50 70 .16">
+      <div class="scene__inner scene__inner--wide">
+        <!-- the client closest to their niche -->
+        <h2 class="display s-lg" data-words>Videos we&rsquo;ve made.</h2>
+
+        <!-- the players only load when clicked, and stop when the scene is left -->
+        <div class="refs" data-in="pop" data-wait="150">
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="xwbm-MqoTGM" aria-label="Play: 5 Things Destroying Your Metabolism That Aren&rsquo;t Sugar">
+              <img src="https://i.ytimg.com/vi/xwbm-MqoTGM/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">32:19</span>
+            </button>
+            <figcaption class="views">67K+ views</figcaption>
+          </figure>
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="mMCLLN7bveA" aria-label="Play: 14 Health Cheat Codes That Actually Work For Women">
+              <img src="https://i.ytimg.com/vi/mMCLLN7bveA/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">15:59</span>
+            </button>
+            <figcaption class="views">94K+ views</figcaption>
+          </figure>
+          <figure class="vcard refs__v">
+            <button class="vcard__media yt-lite" type="button" data-yt-id="7F_ir6YPe5g" aria-label="Play: If You Don&rsquo;t Understand Insulin, You Don&rsquo;t Understand Fat Loss">
+              <img src="https://i.ytimg.com/vi/7F_ir6YPe5g/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="ytc__len">13:08</span>
+            </button>
+            <figcaption class="views">757K+ views</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
