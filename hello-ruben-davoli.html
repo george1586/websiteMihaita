@@ -824,7 +824,9 @@
         cam = null;
         // The words to show first: well connected, but not so much that the whole map lights up.
         demos = nodes.map(function (n) { return { n: n, k: links.filter(function (l) { return l.a === n || l.b === n; }).length }; })
-          .filter(function (d) { return d.k >= 3 && d.k <= 9; }).slice(0, 5).map(function (d) { return d.n; });
+          .filter(function (d) { return d.k >= 3; });
+        var few = demos.filter(function (d) { return d.k <= 9; });
+        demos = (few.length ? few : demos.sort(function (a, b) { return a.k - b.k; })).slice(0, 5).map(function (d) { return d.n; });
         if (demo) { demo = demos[0] || null; turn = 0; }
         if (sel && nodes.indexOf(sel) < 0) sel = null;
         select(sel);
