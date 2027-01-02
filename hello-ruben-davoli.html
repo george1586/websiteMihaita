@@ -106,6 +106,18 @@
     .sky.is-lit .star { opacity: .16; }
     .sky.is-lit .star.is-lit { opacity: 1; z-index: 2; }
     .sky .star.is-on { z-index: 4 !important; }
+    /* until the first click: one word is already lit with its links, and a hand taps on it */
+    .sky.is-hint .star { opacity: .5; }
+    .sky.is-hint .star.is-lit { opacity: 1; z-index: 2; }
+    .sky.is-hint .star.is-tap { z-index: 3; }
+    .star.is-tap i { position: relative; }
+    .star.is-tap i::after { content: ""; position: absolute; inset: 0; border: 2px solid #fff; border-radius: 50%; animation: tapring 1.3s ease-out infinite; }
+    .star .tap { position: absolute; left: 50%; top: 0; width: 42px; height: 42px; margin: 0; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .7)); transform-origin: 30% 10%; animation: tap 1.3s ease-in-out infinite; }
+    .tkey__do { padding: 9px 20px; border-radius: 999px; background: #fff; color: #0b0b0e; font-weight: 700; text-shadow: none; }
+    @media (max-width: 700px) { .star .tap { width: 28px; height: 28px; } }
+    @keyframes tapring { from { transform: scale(1); opacity: .95; } to { transform: scale(2.5); opacity: 0; } }
+    @keyframes tap { 0%, 55%, 100% { transform: translate(4px, 8px) scale(1); } 20% { transform: translate(0, 2px) scale(.84); } }
+    @media (prefers-reduced-motion: reduce) { .star.is-tap i::after, .star .tap { animation: none; } }
     .sky .star.is-on i { transform: scale(1.18); box-shadow: 0 0 0 3px #fff, 0 0 3em rgb(var(--c)); }
     .wzoom { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 28px; z-index: 5; display: flex; gap: 8px; }
     .wzoom button, .wcard__x { width: 38px; height: 38px; padding: 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; background: rgba(24, 24, 28, .7); color: var(--text); font: 600 1.15rem/1 var(--f-sans); cursor: pointer; }
@@ -286,7 +298,7 @@
       <div class="sky" id="sky"><canvas aria-hidden="true"></canvas></div>
       <div class="scene__inner scene__inner--wide sky__head" id="skyHead">
         <h2 class="display s-tool" data-words>Title words <span class="outline">that go together.</span></h2>
-        <p class="tkey" data-in><span>Click a word</span><span class="tkey__scale">Below usual <i></i> Above usual</span></p>
+        <p class="tkey" data-in><span class="tkey__do">Click a word</span><span class="tkey__scale">Below usual <i></i> Above usual</span></p>
       </div>
       <div class="wzoom" id="wzoom" data-stay><button type="button" data-z="0.74" aria-label="Zoom out">&minus;</button><button type="button" data-z="1.35" aria-label="Zoom in">+</button></div>
       <div class="wcard" id="wcard" aria-live="polite" data-stay></div>
@@ -716,13 +728,25 @@
 
       var nodes = [], links = [], dust = [], sel = null, hov = null, moved = false, W = 0, H = 0, small = false;
       var box = {}, cam = null, goal = null, born = 0, running = false, touchPan = false, mouse = { x: 0, y: 0 };
+      // Until the reader clicks a word, words light up in turn with a tapping hand on them.
+      var demo = null, demos = [], turn = 0, used = false, timer = 0, tap = document.createElement('span');
+      tap.innerHTML = '<svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 11.6V4.3a1.8 1.8 0 0 1 3.6 0v5l5.6 1.1a2.6 2.6 0 0 1 2 2.9l-.7 4.9a4 4 0 0 1-4 3.5h-2.9a4 4 0 0 1-3.2-1.6l-4.3-5.8a1.6 1.6 0 0 1 2.3-2.2z" fill="#fff" stroke="#0b0b0e" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+      tap = tap.firstChild;
+      function hint(on) {
+        clearInterval(timer); demo = null; turn = 0;
+        if (on && !used && demos.length) {
+          demo = demos[0];
+          timer = setInterval(function () { if (!hov) { demo = demos[++turn % demos.length]; light(); } }, 3200);
+        }
+        light();
+      }
 
       all.forEach(function (n) {
         var b = n.el = add(sky, 'button');
         b.type = 'button'; b.className = 'star'; b.style.setProperty('--c', n.c);
         b.setAttribute('aria-label', n.name + ': ' + pct(n.pct) + ' vs usual views, in ' + n.n + ' titles');
         n.orb = add(b, 'i'); add(b, 'span', n.name);
-        b.addEventListener('click', function (e) { e.stopPropagation(); if (!moved) select(n === sel ? null : n); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); if (!moved) { used = true; hint(false); select(n === sel ? null : n); } });
         b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hov = n; light(); } });
         b.addEventListener('pointerleave', function () { if (hov === n) { hov = null; light(); } });
       });
@@ -798,6 +822,10 @@
         dust = [];
         for (i = 0; i < (small ? 90 : 220); i++) dust.push({ x: Math.random() * W, y: Math.random() * H, r: .4 + Math.random() * 1.3, z: .15 + Math.random() * .5, p: Math.random() * 6 });
         cam = null;
+        // The words to show first: well connected, but not so much that the whole map lights up.
+        demos = nodes.map(function (n) { return { n: n, k: links.filter(function (l) { return l.a === n || l.b === n; }).length }; })
+          .filter(function (d) { return d.k >= 3 && d.k <= 9; }).slice(0, 5).map(function (d) { return d.n; });
+        if (demo) { demo = demos[0] || null; turn = 0; }
         if (sel && nodes.indexOf(sel) < 0) sel = null;
         select(sel);
       }
@@ -805,10 +833,14 @@
       var home = function () { return { x: W / 2, y: H / 2, k: 1, cx: W / 2, cy: H / 2 }; };
 
       function light() {
-        var on = hov || sel;
+        var on = hov || sel || demo;
         nodes.forEach(function (n) { n.lit = n === on; });
         links.forEach(function (l) { l.lit = !!on && (l.a === on || l.b === on); if (l.lit) l.a.lit = l.b.lit = true; });
-        sky.classList.toggle('is-lit', !!on);
+        sky.classList.toggle('is-lit', !!(hov || sel));
+        var show = demo && !hov && !sel;
+        sky.classList.toggle('is-hint', !!show);
+        nodes.forEach(function (n) { n.el.classList.toggle('is-tap', !!show && n === demo); });
+        if (show) demo.el.appendChild(tap); else if (tap.parentNode) tap.parentNode.removeChild(tap);
         nodes.forEach(function (n) { n.el.classList.toggle('is-lit', n.lit); n.el.classList.toggle('is-on', n === sel); n.el.setAttribute('aria-pressed', n === sel); });
         wake();
       }
@@ -878,7 +910,7 @@
           if (l.lit) { g.globalAlpha = .16 * e; g.lineWidth = 9; g.stroke(); }
           g.globalAlpha = (l.lit ? .85 : any ? .04 : .12 + Math.min(.2, l.n * .02)) * e;
           g.lineWidth = l.lit ? 2 : Math.min(2.4, .7 + l.n * .14); g.stroke();
-          if (still || (any && !l.lit)) return;
+          if (still || ((any || demo) && !l.lit)) return;
           // light travelling along the link
           for (var c = 0; c < (l.lit ? 3 : 1); c++) {
             var u = (ms / (l.lit ? 2600 : 6500) + l.s + c / 3) % 1, v = 1 - u;
@@ -951,7 +983,7 @@
         var on = scene.classList.contains('is-active');
         if (on === was) return;
         was = on;
-        if (on) { born = performance.now() + 350; wake(); } else { hov = null; select(null); cam = home(); }
+        if (on) { born = performance.now() + 350; hint(true); wake(); } else { hint(false); hov = null; select(null); cam = home(); }
       }).observe(scene, { attributes: true, attributeFilter: ['class'] });
     })();
   </script>
